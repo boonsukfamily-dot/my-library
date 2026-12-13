@@ -3,20 +3,17 @@
 *{box-sizing:border-box}body{background:#f6f5ef;color:#223f38;font:16px/1.65 system-ui;margin:auto;width:min(1030px,92%)}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:24px 0}strong{margin-right:auto;font-size:23px}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #dedfd6;border-radius:12px;padding:9px 15px}button{cursor:pointer}button:hover{border-color:#589183}.main{background:#155948;color:white;border:none}section{background:#dfeade;padding:32px;border-radius:22px;position:relative;overflow:hidden}svg{position:absolute;right:4%;top:5%;height:90%;width:33%}h1,h2,h3{line-height:1.45;margin:10px 0 18px;overflow-wrap:anywhere}section h1{width:65%}nav{margin:30px 0 14px;justify-content:space-between}nav h2{margin:0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px}#grid button{text-align:left;padding:22px;border-left:7px solid var(--c)}small{color:#527065}footer{margin:35px 0;border-top:1px solid #ddd;padding-top:18px}article,dialog{background:white;border:none;border-radius:20px;padding:clamp(18px,4vw,46px);color:inherit}dialog{width:min(620px,94%)}dialog::backdrop{background:#132f2988}textarea,form input{width:100%;margin:6px 0 15px}#paper{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;max-width:38em;margin:25px auto;height:50vh;overflow:auto;padding-right:12px}#quiz{text-align:center;padding:48px 15px;background:#fff5df;border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap}progress{width:100%;accent-color:#21715e} @media(max-width:600px){section{padding:20px}h1{font-size:23px}svg{right:1%}button{padding:8px 11px}nav input{width:100%}}
 </style>
 <header><strong>พักอ่าน · ปลัดอำเภอ</strong><button onclick="home()">ชั้นหนังสือ</button><button class=main onclick="edit(false)">＋ เพิ่มบทเรียน</button></header>
-<main id="shelf"><details style="margin-bottom:18px"><summary style="cursor:pointer">☁ ซิงก์ด้วย Google Drive · <span id="statusText">ยังไม่เชื่อมต่อ</span></summary>
-<p>ใช้บัญชีเดียวกันทั้งสองเครื่อง กดส่งหลังอ่านเสร็จ แล้วรับบนอีกเครื่องก่อนเริ่มอ่าน ข้อมูลแต่ละครั้งจะเก็บเป็นสำเนาแยกในพื้นที่แอป รวมบทเรียน บัตรคำ โน้ต และตำแหน่งอ่าน ไม่มีการรวมข้อมูลสองเครื่อง</p>
-<details><summary>ตั้งค่าครั้งแรก</summary><p>ใน <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud</a> สร้างโปรเจกต์ เปิด Google Drive API แล้วตั้งค่า Google Auth Platform → Branding และ Audience แบบ External / Testing เพิ่ม Gmail ของคุณใน Test users ตั้ง Data Access เป็น drive.appdata จากนั้นสร้าง Clients → Web application ใส่ Authorized JavaScript origins เป็น https://boonsukfamily-dot.github.io แล้วคัดลอก Client ID มาใส่ทั้งสองเครื่อง ห้ามใส่ Client Secret</p></details>
-<input style="width:100%" id="cid" placeholder="Google OAuth Client ID ลงท้ายด้วย .apps.googleusercontent.com"><nav><button onclick="connectDrive()">เชื่อมต่อ Google</button><button onclick="transfer(true)">ส่งขึ้น Drive</button><button onclick="transfer(false)">รับล่าสุด</button><button onclick="location.reload()">ตัดการเชื่อมต่อ</button></nav></details><section>
+<aside style="margin-bottom:16px"><button id="login" disabled>เข้าสู่ระบบด้วย Google</button> <small id="syncMsg" role="status">เก็บในเครื่อง · กำลังโหลด Firebase</small><details hidden id="accountPanel"><summary id="who"></summary><p id="uidLabel" style="overflow-wrap:anywhere"></p><button id="enableSync">เริ่มซิงก์</button> <button id="logout">ออกจากระบบ</button><p>ใช้เครื่องส่วนตัวเท่านั้น ข้อมูลในเครื่องยังอยู่หลังออกจากระบบ รอให้ขึ้น “ซิงก์แล้ว” ก่อนสลับเครื่อง เมื่อแก้พร้อมกันระบบจะหยุดให้เลือกข้อมูล</p></details></aside><main id="shelf"><section>
 <svg viewBox="0 0 290 180" aria-hidden="true"><circle cx="160" cy="88" r="83" fill="#f6d493"/><g transform="rotate(-8 150 90)"><path fill="#154e43" d="M27 41H263V157H27Z"/><path fill="#fff9e8" d="M35 31Q99 17 145 48Q191 17 255 31V143Q190 130 145 154Q100 130 35 143Z"/><path stroke="#d2bfa0" fill="none" stroke-width="3" d="M145 48V153M55 56Q95 51 128 68M55 74Q95 69 128 86M55 92Q95 87 128 104M55 110Q95 105 112 114M163 68Q198 51 235 56M163 86Q198 69 235 74M163 104Q198 87 235 92"/><path fill="#db724e" d="M202 28H223V84L212 74L202 84Z"/></g></svg>
 <small>อ่านต่อจากครั้งล่าสุด</small><h1 id="recent"></h1><button class=main id="resume">อ่านต่อ →</button></section>
 <nav><h2>ชั้นหนังสือของฉัน</h2><input id="search" placeholder="ค้นหาชื่อหรือเนื้อหา" oninput="list()"></nav><nav style="margin:12px 0"><select style="padding:10px;font:inherit;max-width:100%" id="groupFilter" onchange="list()"></select><button onclick="installCourse()">เพิ่มชุดฝึก ม.61–64</button></nav><div id="grid"></div>
-<footer><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></main>
+<footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></main>
 <article hidden id="reader"><nav style="margin-top:0"><button onclick="home()">← กลับ</button><button onclick="size(-2)">A−</button><button onclick="size(2)">A＋</button><button onclick="edit(true)">แก้ไข</button><button onclick="removeBook()">ลบ</button></nav><h1 id="heading"></h1>
 <button id="readBtn" onclick="mode(false)">อ่าน</button> <button id="quizBtn" onclick="mode(true)">ทบทวน</button>
 <div id="reading"><p id="refs" hidden><a href="https://cnt.onab.go.th/th/file/get/file/20220519a9d5cb3ed7a8a7bef88ea7df97d20ef0140704.pdf#page=77" target="_blank" rel="noopener">สำเนาตัวบท ม.61–64</a> · <a href="https://www.krisdika.go.th/" target="_blank" rel="noopener">ค้นฉบับล่าสุดที่กฤษฎีกา</a></p><div id="paper" tabindex="0"></div><progress id="bar" max="1"></progress><button id="done" onclick="book.done=!book.done;update();save()"></button><h3>โน้ตของฉัน</h3><textarea id="notes" rows=4 placeholder="จดสิ่งที่อยากจำ บันทึกอัตโนมัติ" oninput="book.note=this.value;save()"></textarea></div>
 <div hidden id="review"><p id="count"></p><div id="quiz"></div><nav><button onclick="card()" id="flip">ดูเฉลย</button><button id="nextCard" onclick="pos++;show()">ใบถัดไป →</button></nav><hr><form id="addCard"><input required placeholder="คำถาม" id="question"><textarea required placeholder="คำตอบ" id="answer"></textarea><button class=main>เพิ่มบัตรคำ</button> <button type=button onclick="delCard()">ลบบัตรที่แสดง</button></form></div></article>
 <dialog id="editor"><form id="entry"><h2 id="caption"></h2><input id="subject" list="subjects" placeholder="เลือกหรือพิมพ์หมวดวิชา"><datalist id="subjects"></datalist><input id="nameField" required placeholder="ชื่อหนังสือหรือบทเรียน"><label>เปิดไฟล์ข้อความ UTF-8<input type=file id="upload" accept=".txt,.md"></label><textarea required id="bodyField" rows=9 placeholder="หรือวางเนื้อหาที่นี่"></textarea><button class=main>บันทึก</button> <button type=button onclick="editor.close()">ยกเลิก</button></form></dialog>
-<script async src="https://accounts.google.com/gsi/client"></script><script>
+<script>
 const key='pak-an-v1',sample=[
 ['อ่านอย่างไรให้จำได้','ลองอ่านทีละช่วง แล้วปิดเนื้อหาและเล่าสิ่งที่จำได้ด้วยภาษาของตัวเอง จากนั้นกลับมาตรวจจุดที่ขาดไป\n\nเริ่มฝึกได้เลย\nเลือก “ทบทวน” ลองตอบในใจก่อนเปิดเฉลย แล้วเพิ่มคำถามที่คุณอยากกลับมาฝึกอีกครั้ง\n\nเมื่อเพิ่มหนังสือของคุณเอง ให้แบ่งเล่มยาวเป็นบทเพื่อให้ค้นหาได้ง่ายขึ้น','หลังอ่านจบหนึ่งช่วง ควรลองทำอะไร','ปิดเนื้อหา เล่าจากความจำ แล้วตรวจสิ่งที่ตกหล่น'],
 ['SEO กับความตั้งใจค้นหา','ลองเทียบคำค้น “วิธีชงมัทฉะ” กับ “ผงมัทฉะยี่ห้อไหนดี”\n\nคำแรกเหมาะกับบทสอนที่ระบุปริมาณและขั้นตอน ส่วนคำหลังเหมาะกับการเปรียบเทียบรสชาติ ราคา และความเหมาะสมกับแต่ละเมนู','คนค้นหา “วิธีชงมัทฉะ” อยากได้อะไร','ขั้นตอนและปริมาณที่ทำตามได้'],
@@ -24,7 +21,7 @@ const key='pak-an-v1',sample=[
 ].map(([title,text,q,a])=>({title,text,cards:[[q,a]],demo:true}))
 let db={books:course(),last:0,font:20},book,pos,editing
 try{db=JSON.parse(localStorage.getItem(key))||db}catch{alert('เปิดข้อมูลเดิมไม่ได้')}
-function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{alert('บันทึกไม่ได้ กรุณากลับชั้นหนังสือแล้วสำรองข้อมูล')}}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));window.queueSync?.()}catch{alert('บันทึกไม่ได้ กรุณากลับชั้นหนังสือแล้วสำรองข้อมูล')}}
 function home(){groups();reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'เพิ่มบทเรียนแรกของคุณ';resume.hidden=!db.books.length;list()}
 resume.onclick=()=>read(db.last)
 function list(){if(!groupFilter.options.length)groups();grid.replaceChildren();db.books.forEach((b,i)=>{
@@ -63,37 +60,82 @@ return [
 ].map(([title,text,cards],i)=>({title,text:text+'\n\nสรุปฝึกสอบ • พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 ตรวจสำเนา 13 ธ.ค. 2569 ยังไม่ได้ยืนยันฉบับล่าสุดจากกฤษฎีกา',cards,subject:'ระเบียบบริหารราชการแผ่นดิน',lesson:'district'+i}))
 }
 function installCourse(){let a=course().filter(b=>!db.books.some(x=>x.lesson===b.lesson));db.books.push(...a);save();search.value='';groups();groupFilter.value=lawGroup;list()}
-let token='',busy=false
-cid.value=localStorage.getItem('drive-id')||''
-function connectDrive(){
- let id=cid.value.trim()
- if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(id))return alert('ตรวจ Client ID ในขั้นตอนตั้งค่า')
- if(!window.google?.accounts?.oauth2)return alert('โหลด Google ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วรีเฟรช')
- localStorage.setItem('drive-id',id)
- google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/drive.appdata',prompt:'select_account',callback:r=>{token=r.access_token||'';statusText.textContent=token?'เชื่อมต่อแล้ว':'เชื่อมต่อไม่สำเร็จ'}}).requestAccessToken()
-}
-async function transfer(send){
- if(!token)return alert('เชื่อมต่อบัญชี Google ก่อน')
- if(busy)return
- busy=true;statusText.textContent='กำลังติดต่อ Drive…'
- try{
- const api='https://www.googleapis.com/drive/v3/files'
- async function request(url,opt={}){let r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Drive '+r.status+' ลองเชื่อมต่อใหม่');return r.json()}
- if(send){
- let form=new FormData()
- form.append('metadata',new Blob([JSON.stringify({name:'pak-an-v2.json',parents:['appDataFolder']})],{type:'application/json'}))
- form.append('file',new Blob([JSON.stringify(db)],{type:'application/json'}))
- await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',body:new Blob(['--pakanboundary\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',form.get('metadata'),'\r\n--pakanboundary\r\nContent-Type: application/json\r\n\r\n',form.get('file'),'\r\n--pakanboundary--\r\n'],{type:'multipart/related; boundary=pakanboundary'})})
- statusText.textContent='ส่งสำเนาแล้ว '+new Date().toLocaleTimeString()
- }else{
- let {files}=await request(api+'?'+new URLSearchParams({spaces:'appDataFolder',q:"name = 'pak-an-v2.json' and trashed = false",orderBy:'createdTime desc',pageSize:1,fields:'files(id,createdTime)'}))
- if(!files.length)throw Error('ยังไม่มีสำเนาในบัญชีนี้')
- let d=await request(api+'/'+encodeURIComponent(files[0].id)+'?alt=media')
- if(!Array.isArray(d.books)||!d.books.every(b=>typeof b.title==='string'&&typeof b.text==='string'&&Array.isArray(b.cards))||!Number.isFinite(d.font))throw Error('รูปแบบไม่ถูกต้อง')
- if(!confirm('รับข้อมูลวันที่ '+new Date(files[0].createdTime).toLocaleString('th-TH')+' แทนที่ข้อมูลเครื่องนี้ทั้งหมด? จะดาวน์โหลดสำรองของเดิมก่อน')){statusText.textContent='ยกเลิกแล้ว';return}
- backup();localStorage.setItem(key,JSON.stringify(d));db=d;search.value='';home();statusText.textContent='รับข้อมูลแล้ว'
- }
- }catch(e){statusText.textContent='ไม่สำเร็จ · '+e.message}finally{busy=false}
-}
 home()
+</script>
+<script type="module">
+const $=id=>document.getElementById(id), msg=t=>$('syncMsg').textContent=t
+try {
+ const base='https://www.gstatic.com/firebasejs/13.4.0/firebase-'
+ const [app,A,F]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js')))
+ const firebase=app.initializeApp({apiKey:'AIzaSyAtDVJ5j2U8Cfma6Ei3PBXPkMLzaUZhlHA',authDomain:'exam-3d32f.firebaseapp.com',projectId:'exam-3d32f',storageBucket:'exam-3d32f.firebasestorage.app',messagingSenderId:'717488689884',appId:'1:717488689884:web:27cfa8d14e624ea8c85a19'})
+ const auth=A.getAuth(firebase),fire=F.getFirestore(firebase)
+ let generation=0,stop=()=>{},timer
+ function pause(text){generation++;clearTimeout(timer);stop();stop=()=>{};window.queueSync=null;$('enableSync').disabled=false;msg(text)}
+ function fail(e){pause('เก็บในเครื่อง · '+(e.code||e.message))}
+ $('login').onclick=async()=>{try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){fail(e)}}
+ $('logout').onclick=async()=>{pause('หยุดซิงก์');localStorage.removeItem('syncOwner');await A.signOut(auth)}
+ function start(user){
+  pause('กำลังตรวจข้อมูล…')
+  const g=generation,ref=F.doc(fire,'users',user.uid,'library','state')
+  let rev=0,last='',busy=false,first=true
+  $('enableSync').disabled=true
+  function schedule(){
+   if(g!==generation)return
+   clearTimeout(timer);msg('รอส่งข้อมูล…');timer=setTimeout(write,900)
+  }
+  async function write(){
+   if(busy||g!==generation)return
+   const data=JSON.stringify(db),expected=rev
+   if(data===last)return msg('ซิงก์แล้ว')
+   if(new Blob([data]).size>1000000)return pause('ข้อมูลเกินขนาดซิงก์ · เก็บในเครื่อง')
+   busy=true
+   try{
+    await F.runTransaction(fire,async tx=>{
+     const snapshot=await tx.get(ref)
+     if(g!==generation|| (snapshot.exists()?snapshot.data().rev:0)!==expected)throw Error('ข้อมูลต่างกัน · กดเริ่มซิงก์ใหม่')
+     tx.set(ref,{rev:expected+1,data})
+    })
+    if(g!==generation)return
+    rev=expected+1;last=data;busy=false
+    if(JSON.stringify(db)!==last)schedule();else msg('ซิงก์แล้ว')
+   }catch(e){if(g===generation)fail(e)}
+  }
+  stop=F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+   if(g!==generation||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return
+   try{
+    const cloud=snap.data(),current=JSON.stringify(db)
+    if(!first&&cloud?.rev===rev)return
+    if(!first&&(busy||current!==last||!reader.hidden||editor.open)){
+     if(busy&&cloud?.rev===rev+1)return
+     return pause('อีกเครื่องมีการเปลี่ยนแปลง · กลับชั้นหนังสือแล้วเริ่มซิงก์ใหม่')
+    }
+    if(!cloud){
+     if(!first||!confirm('ส่งข้อมูลในเครื่องนี้ไปยังบัญชี '+user.email+' ครั้งแรกหรือไม่?'))return pause('เก็บในเครื่อง')
+    }else{
+     rev=cloud.rev;last=cloud.data
+     const remote=JSON.parse(last)
+     if(!Number.isSafeInteger(rev)||rev<1||!Array.isArray(remote.books))throw Error('รูปแบบข้อมูลผิด')
+     if(last!==current){
+      const useCloud=!first||confirm('ใช้ข้อมูลบนคลาวด์ '+remote.books.length+' บทแทนเครื่องนี้? ระบบเก็บสำเนาก่อนเปลี่ยน กดยกเลิกเพื่อดูตัวเลือกส่งจากเครื่อง')
+      if(useCloud){
+       localStorage.setItem(key+'-before-sync',current)
+       localStorage.setItem(key,last);db=remote;home()
+      }else if(!confirm('แทนที่ข้อมูลบนคลาวด์ด้วยข้อมูลเครื่องนี้ทั้งหมด?'))return pause('เก็บในเครื่อง')
+      else localStorage.setItem(key+'-before-sync',last)
+     }
+    }
+    first=false;localStorage.setItem('syncOwner',user.uid);window.queueSync=schedule
+    if(last!==JSON.stringify(db))schedule();else msg('ซิงก์แล้ว')
+   }catch(e){fail(e)}
+  },e=>{if(g===generation)fail(e)})
+ }
+ A.onAuthStateChanged(auth,u=>{
+  pause('เก็บในเครื่อง');$('login').disabled=false;$('login').hidden=!!u;$('accountPanel').hidden=!u
+  if(!u)return
+  $('who').textContent=u.email+' · จัดการการซิงก์';$('uidLabel').textContent='UID · '+u.uid
+  $('enableSync').onclick=()=>start(u)
+  if(localStorage.getItem('syncOwner')===u.uid)start(u)
+  else msg('เข้าสู่ระบบแล้ว · ยังไม่ซิงก์')
+ })
+}catch(e){msg('โหลด Firebase ไม่สำเร็จ · เก็บในเครื่อง')}
 </script></html>
