@@ -1,0 +1,48 @@
+<!doctype html><html lang="th"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>พักอ่าน • ห้องหนังสือ</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#223f38;font:16px/1.65 system-ui;margin:auto;width:min(1030px,92%)}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:24px 0}strong{margin-right:auto;font-size:23px}button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #dedfd6;border-radius:12px;padding:9px 15px}button{cursor:pointer}button:hover{border-color:#589183}.main{background:#155948;color:white;border:none}section{background:#dfeade;padding:32px;border-radius:22px;position:relative;overflow:hidden}svg{position:absolute;right:4%;top:5%;height:90%;width:33%}h1,h2,h3{line-height:1.45;margin:10px 0 18px;overflow-wrap:anywhere}section h1{width:65%}nav{margin:30px 0 14px;justify-content:space-between}nav h2{margin:0}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px}#grid button{text-align:left;padding:22px;border-left:7px solid var(--c)}small{color:#527065}footer{margin:35px 0;border-top:1px solid #ddd;padding-top:18px}article,dialog{background:white;border:none;border-radius:20px;padding:clamp(18px,4vw,46px);color:inherit}dialog{width:min(620px,94%)}dialog::backdrop{background:#132f2988}textarea,form input{width:100%;margin:6px 0 15px}#paper{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;max-width:38em;margin:25px auto;height:50vh;overflow:auto;padding-right:12px}#quiz{text-align:center;padding:48px 15px;background:#fff5df;border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap}progress{width:100%;accent-color:#21715e} @media(max-width:600px){section{padding:20px}h1{font-size:23px}svg{right:1%}button{padding:8px 11px}nav input{width:100%}}
+</style>
+<header><strong>◩ พักอ่าน</strong><button onclick="home()">ชั้นหนังสือ</button><button class=main onclick="edit(false)">＋ เพิ่มบทเรียน</button></header>
+<main id="shelf"><section>
+<svg viewBox="0 0 290 180" aria-hidden="true"><circle cx="160" cy="88" r="83" fill="#f6d493"/><g transform="rotate(-8 150 90)"><path fill="#154e43" d="M27 41H263V157H27Z"/><path fill="#fff9e8" d="M35 31Q99 17 145 48Q191 17 255 31V143Q190 130 145 154Q100 130 35 143Z"/><path stroke="#d2bfa0" fill="none" stroke-width="3" d="M145 48V153M55 56Q95 51 128 68M55 74Q95 69 128 86M55 92Q95 87 128 104M55 110Q95 105 112 114M163 68Q198 51 235 56M163 86Q198 69 235 74M163 104Q198 87 235 92"/><path fill="#db724e" d="M202 28H223V84L212 74L202 84Z"/></g></svg>
+<small>อ่านต่อจากครั้งล่าสุด</small><h1 id="recent"></h1><button class=main id="resume">อ่านต่อ →</button></section>
+<nav><h2>ชั้นหนังสือของฉัน</h2><input id="search" placeholder="ค้นหาชื่อหรือเนื้อหา" oninput="list()"></nav><div id="grid"></div>
+<footer><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></main>
+<article hidden id="reader"><nav style="margin-top:0"><button onclick="home()">← กลับ</button><button onclick="size(-2)">A−</button><button onclick="size(2)">A＋</button><button onclick="edit(true)">แก้ไข</button><button onclick="removeBook()">ลบ</button></nav><h1 id="heading"></h1>
+<button id="readBtn" onclick="mode(false)">อ่าน</button> <button id="quizBtn" onclick="mode(true)">ทบทวน</button>
+<div id="reading"><div id="paper" tabindex="0"></div><progress id="bar" max="1"></progress><button id="done" onclick="book.done=!book.done;update();save()"></button><h3>โน้ตของฉัน</h3><textarea id="notes" rows=4 placeholder="จดสิ่งที่อยากจำ บันทึกอัตโนมัติ" oninput="book.note=this.value;save()"></textarea></div>
+<div hidden id="review"><p id="count"></p><div id="quiz"></div><nav><button onclick="card()" id="flip">ดูเฉลย</button><button id="nextCard" onclick="pos++;show()">ใบถัดไป →</button></nav><hr><form id="addCard"><input required placeholder="คำถาม" id="question"><textarea required placeholder="คำตอบ" id="answer"></textarea><button class=main>เพิ่มบัตรคำ</button> <button type=button onclick="delCard()">ลบบัตรที่แสดง</button></form></div></article>
+<dialog id="editor"><form id="entry"><h2 id="caption"></h2><input id="nameField" required placeholder="ชื่อหนังสือหรือบทเรียน"><label>เปิดไฟล์ข้อความ UTF-8<input type=file id="upload" accept=".txt,.md"></label><textarea required id="bodyField" rows=9 placeholder="หรือวางเนื้อหาที่นี่"></textarea><button class=main>บันทึก</button> <button type=button onclick="editor.close()">ยกเลิก</button></form></dialog>
+<script>
+const key='pak-an-v1',sample=[
+['อ่านอย่างไรให้จำได้','ลองอ่านทีละช่วง แล้วปิดเนื้อหาและเล่าสิ่งที่จำได้ด้วยภาษาของตัวเอง จากนั้นกลับมาตรวจจุดที่ขาดไป\n\nเริ่มฝึกได้เลย\nเลือก “ทบทวน” ลองตอบในใจก่อนเปิดเฉลย แล้วเพิ่มคำถามที่คุณอยากกลับมาฝึกอีกครั้ง\n\nเมื่อเพิ่มหนังสือของคุณเอง ให้แบ่งเล่มยาวเป็นบทเพื่อให้ค้นหาได้ง่ายขึ้น','หลังอ่านจบหนึ่งช่วง ควรลองทำอะไร','ปิดเนื้อหา เล่าจากความจำ แล้วตรวจสิ่งที่ตกหล่น'],
+['SEO กับความตั้งใจค้นหา','ลองเทียบคำค้น “วิธีชงมัทฉะ” กับ “ผงมัทฉะยี่ห้อไหนดี”\n\nคำแรกเหมาะกับบทสอนที่ระบุปริมาณและขั้นตอน ส่วนคำหลังเหมาะกับการเปรียบเทียบรสชาติ ราคา และความเหมาะสมกับแต่ละเมนู','คนค้นหา “วิธีชงมัทฉะ” อยากได้อะไร','ขั้นตอนและปริมาณที่ทำตามได้'],
+['ฝึกสรุปบทเรียน','เลือกหัวข้อหนึ่งแล้วเขียนโน้ตสามบรรทัด\n\n1. วันนี้ได้รู้อะไร\n2. ยกตัวอย่างได้อย่างไร\n3. ยังสงสัยเรื่องไหน\n\nเปลี่ยนข้อสุดท้ายเป็นบัตรคำเมื่อพบคำตอบ','จะนำข้อสงสัยไปทบทวนได้อย่างไร','เขียนเป็นคำถามและบันทึกคำตอบลงในบัตรคำ']
+].map(([title,text,q,a])=>({title,text,cards:[[q,a]],demo:true}))
+let db={books:sample,last:0,font:20},book,pos,editing
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{alert('เปิดข้อมูลเดิมไม่ได้')}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{alert('บันทึกไม่ได้ กรุณากลับชั้นหนังสือแล้วสำรองข้อมูล')}}
+function home(){reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'เพิ่มบทเรียนแรกของคุณ';resume.hidden=!db.books.length;list()}
+resume.onclick=()=>read(db.last)
+function list(){grid.replaceChildren();db.books.forEach((b,i)=>{
+if(!(b.title+b.text).toLowerCase().includes(search.value.trim().toLowerCase()))return
+let el=document.createElement('button');el.style.setProperty('--c',['#498976','#df9466','#9992bf'][i%3])
+for(let [tag,t] of [['small',b.demo?'บทเรียนตัวอย่าง':'บทเรียนของฉัน'],['h3',b.title],['small',(b.done?'อ่านจบแล้ว':b.percent? 'อ่านแล้ว '+b.percent+'%':'ยังอ่านไม่จบ')+' · '+b.cards.length+' บัตรคำ']]){let node=document.createElement(tag);node.textContent=t;el.append(node)}
+el.onclick=()=>read(i);grid.append(el)});if(!grid.children.length)grid.textContent='ไม่พบบทเรียน'}
+function read(i){book=db.books[i];db.last=i;shelf.hidden=true;reader.hidden=false;heading.textContent=book.title;notes.value=book.note||'';paper.textContent=book.text;pos=0;addCard.reset();mode(false);size(0);paper.scrollTop=book.scroll||0;update();window.scrollTo(0,0)}
+function update(){done.textContent=book.done?'✓ อ่านจบแล้ว · ยกเลิก':'ทำเครื่องหมายว่าอ่านจบ';bar.value=book.done?1:(book.percent||0)/100}
+paper.onscroll=()=>{if(reader.hidden||reading.hidden)return;book.scroll=paper.scrollTop;book.percent=Math.round(100*paper.scrollTop/Math.max(1,paper.scrollHeight-paper.clientHeight));update();save()}
+function size(n){db.font=Math.min(34,Math.max(14,db.font+n));paper.style.fontSize=db.font+'px';save()}
+function mode(v){reading.hidden=v;review.hidden=!v;readBtn.className=v?'':'main';quizBtn.className=v?'main':'';if(v)show()}
+function show(){let a=book.cards;pos%=a.length||1;count.textContent=a.length?'บัตรที่ '+(pos+1)+' / '+a.length:'';quiz.textContent=a[pos]?.[0]||'เพิ่มบัตรคำใบแรกด้านล่าง';flip.hidden=!a.length;nextCard.hidden=a.length<2;flip.textContent='ดูเฉลย'}
+function card(){if(flip.textContent==='ดูเฉลย'){quiz.textContent=book.cards[pos][1];flip.textContent='ดูคำถาม'}else show()}
+addCard.onsubmit=e=>{e.preventDefault();pos=book.cards.push([question.value,answer.value])-1;save();show();addCard.reset()}
+function delCard(){if(book.cards.length&&confirm('ลบบัตรคำนี้?')){book.cards.splice(pos,1);save();show()}}
+function edit(v){editing=v;entry.reset();caption.textContent=v?'แก้ไขบทเรียน':'เพิ่มบทเรียน';if(v){nameField.value=book.title;bodyField.value=book.text}editor.showModal()}
+upload.onchange=async()=>{let f=upload.files[0];if(f){bodyField.value=await f.text();if(!nameField.value)nameField.value=f.name.replace(/\.[^.]+$/,'')}}
+entry.onsubmit=e=>{e.preventDefault();let data={title:nameField.value,text:bodyField.value,demo:false};if(editing)Object.assign(book,data);else db.books.unshift({...data,cards:[]});editor.close();search.value='';read(editing?db.last:0)}
+function removeBook(){if(confirm('ลบบทเรียนนี้พร้อมโน้ตและบัตรคำ?')){db.books.splice(db.last,1);db.last=0;save();home()}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='pak-an-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+restore.onchange=async()=>{try{let d=JSON.parse(await restore.files[0].text());if(!Array.isArray(d.books)||!d.books.every(b=>typeof b.title==='string'&&typeof b.text==='string'&&Array.isArray(b.cards)&&b.cards.every(c=>Array.isArray(c)&&c.length===2&&c.every(x=>typeof x==='string')))||!Number.isFinite(d.font))throw Error();if(confirm('แทนที่ข้อมูลทั้งหมดด้วยไฟล์สำรองนี้?')){db=d;if(!Number.isInteger(db.last)||!db.books[db.last])db.last=0;save();home()}}catch{alert('ไฟล์สำรองไม่ถูกต้อง')}restore.value=''}
+home()
+</script></html>
