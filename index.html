@@ -40,13 +40,20 @@ progress{width:100%;height:7px;accent-color:#ff7527}#refs{font-size:14px;margin-
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}textarea,form input{width:100%;margin:5px 0 12px}textarea{resize:vertical}#quiz{padding:34px 14px;background:var(--soft);text-align:center;white-space:pre-wrap;border-radius:14px;font-size:20px}
 dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::backdrop{background:#000b}#choices button{display:block;margin-bottom:8px;text-align:left;width:100%}#choices .yes{border-color:#17bd80;background:#14bb7822}#choices .no{border-color:#fa4451;background:#fb35451f}#reason,#subitems{white-space:pre-line}#exam-20{border-color:var(--line)!important}.study details{margin-top:18px}#testBox nav{justify-content:space-between}.row{justify-content:space-between}#lessonNav{font-size:14px}.hint{margin:8px 0;color:var(--mut);font-size:13px}
 @media(max-width:740px){.topic{padding:15px}.topicHead h3{font-size:15px}.topicHead{gap:9px}.seal{width:34px;height:34px}#grid{gap:10px}body{font-size:15px}header{gap:3px}header button{font-size:13px;padding:6px}header .brand{font-size:17px}.metrics div{padding:8px 12px}}
-@media(max-width:540px){#grid{grid-template-columns:1fr}.topic{min-height:0;gap:10px}.topicHead{align-items:center}.topicHead h3{font-size:17px}.metrics{gap:8px}.tools{gap:7px}.tools button{padding:7px 10px}#lessonNav button{padding:7px 10px}#paper{max-height:60vh}.panel{padding:13px}.point{padding-left:32px}.row{gap:6px}header{margin-bottom:12px}.badge{font-size:13px}#search{width:100%}}</style></head><body>
+@media(max-width:540px){#grid{grid-template-columns:1fr}.topic{min-height:0;gap:10px}.topicHead{align-items:center}.topicHead h3{font-size:17px}.metrics{gap:8px}.tools{gap:7px}.tools button{padding:7px 10px}#lessonNav button{padding:7px 10px}#paper{max-height:60vh}.panel{padding:13px}.point{padding-left:32px}.row{gap:6px}header{margin-bottom:12px}.badge{font-size:13px}#search{width:100%}}#grid.catalog>.topic:only-child{grid-column:1/-1;min-height:135px}
+#grid.contents{grid-template-columns:minmax(0,1fr);gap:8px}
+.contents .topic{min-height:0;padding:14px 17px;gap:6px}
+.contents .topicHead{align-items:center}.contents .seal{height:32px;width:32px}
+.contents .meta{padding-left:45px;color:var(--mut)}
+.contents h3{margin:0}.contents h2{margin:15px 0 2px;color:var(--accent);font-size:17px}
+.contents .lawTitle{font-size:20px;color:var(--txt);margin-top:4px}
+</style></head><body>
 <header><button class="brand" onclick="libraryPage()">⚖ กฎหมายไทย</button><button id="theme" aria-label="สลับโหมดสี" onclick="toggleTheme()">☼</button><button id="favorites" aria-label="บทเรียนติดดาว" onclick="showStars()">☆ 0</button><button id="accountToggle" title="เข้าสู่ระบบและซิงก์" onclick="accountArea.hidden=!accountArea.hidden">บัญชี</button></header>
 <aside id="accountArea" hidden><button id="login" disabled>เข้าสู่ระบบด้วย Google</button> <small id="syncMsg" role="status">เก็บในเครื่อง · กำลังโหลด Firebase</small><details hidden id="accountPanel"><summary id="who"></summary><p id="uidLabel" style="overflow-wrap:anywhere"></p><button id="enableSync">เริ่มซิงก์</button> <button id="logout">ออกจากระบบ</button><p>ใช้เครื่องส่วนตัวเท่านั้น ข้อมูลในเครื่องยังอยู่หลังออกจากระบบ รอให้ขึ้น “ซิงก์แล้ว” ก่อนสลับเครื่อง เมื่อแก้พร้อมกันระบบจะหยุดให้เลือกข้อมูล</p></details></aside><main id="shelf"><section><h1>📚 ห้องสมุดกฎหมาย</h1><p>เตรียมสอบปลัดอำเภอ · อ่านกฎหมาย ทบทวน และจดโน้ต</p>
-<div class="metrics"><div><b id="totalGroups"></b>หมวด</div><div><b id="totalBooks"></b>บทเรียน</div><div><b id="totalCards"></b>บัตรคำ</div></div>
+<div class="metrics"><div><b id="totalGroups"></b>เล่ม</div><div><b id="totalBooks"></b>บทเรียน</div><div><b id="totalCards"></b>บัตรคำ</div></div>
 <button id="resume">อ่านต่อ · <span id="recent"></span> →</button></section>
-<div class="row" style="margin-bottom:14px"><button hidden id="backShelf" onclick="libraryPage()">← ทุกหมวด</button><input id="search" placeholder="ค้นหาชื่อบท มาตรา หรือเนื้อหา" oninput="searchAll()"><button class="main" onclick="edit(false)">＋ เพิ่มบทเรียน</button></div>
-<div id="grid"></div><details id="tools"><summary>กรองหมวดวิชาและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden><small>เตรียมสอบปลัดอำเภอ · ชุด 01</small><h2>ข้อสอบ · จากจังหวัดสู่อำเภอ</h2><small>ม.38–40 · ม.51–61/1 · ม.62–68 เฉพาะประเด็นที่คัดเลือก</small><p id="stats"></p><progress id="studyBar" max="19"></progress><nav><button class="main" id="install" onclick="installCourse()">เพิ่มบทเรียน</button><button onclick="beginTest(false)">ฝึก 10 ข้อ</button><button id="retry" onclick="beginTest(true)">แก้ข้อผิด</button></nav><small id="scoreLine"></small><div id="exam-20" role="group" aria-labelledby="exam-20-title" style="margin-top:18px;padding-top:14px;border-top:1px solid #dedfd6">
+<div class="row" style="margin-bottom:14px"><button hidden id="backShelf" onclick="libraryPage()">← ห้องสมุด</button><input id="search" placeholder="ค้นหาชื่อบท มาตรา หรือเนื้อหา" oninput="searchAll()"><button class="main" onclick="edit(false)">＋ เพิ่มบทเรียน</button></div>
+<div id="grid"></div><details id="tools"><summary>กรองตามเล่มและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="activeGroup=this.value;searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden><small>เตรียมสอบปลัดอำเภอ · ชุด 01</small><h2>ข้อสอบ · จากจังหวัดสู่อำเภอ</h2><small>ม.38–40 · ม.51–61/1 · ม.62–68 เฉพาะประเด็นที่คัดเลือก</small><p id="stats"></p><progress id="studyBar" max="19"></progress><nav><button class="main" id="install" onclick="installCourse()">เพิ่มบทเรียน</button><button onclick="beginTest(false)">ฝึก 10 ข้อ</button><button id="retry" onclick="beginTest(true)">แก้ข้อผิด</button></nav><small id="scoreLine"></small><div id="exam-20" role="group" aria-labelledby="exam-20-title" style="margin-top:18px;padding-top:14px;border-top:1px solid #dedfd6">
 <h3 id="exam-20-title" style="margin:0 0 6px">ข้อสอบจำลอง 20 ข้อ · จังหวัด–อำเภอ</h3>
 <p><small>ทำชุดข้อสอบก่อนเปิดเฉลย · แนะนำ 35 นาที · แบบฝึกบนเว็บ 10 ข้อด้านบนยังใช้ได้ตามเดิม</small></p>
 <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0">
@@ -61,7 +68,7 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 <div id="notePanel" class="panel"><b>✎ เน้นสี</b><p class="hint" id="markHint">แตะข้อความหนึ่งย่อหน้า แล้วเลือกสีที่ต้องการ</p><div class="tools"><button onclick="markText(0)"><i style="--mark:#ffc53e"></i>สำคัญ</button><button onclick="markText(1)"><i style="--mark:#55df99"></i>ออกสอบ</button><button onclick="markText(2)"><i style="--mark:#ff80b1"></i>ข้อยกเว้น</button><button onclick="markText(3)"><i style="--mark:#76baff"></i>จำ</button><button onclick="markText(-1)">ล้างสี</button></div>
 <hr><b>🗒 โน้ตส่วนตัว</b><textarea id="notes" rows="4" placeholder="จดโน้ตสำหรับบทนี้…" oninput="book.note=this.value;noteFeedback.textContent=save()?'บันทึกในเครื่องแล้ว':'บันทึกไม่สำเร็จ'"></textarea><button class="main" onclick="book.note=notes.value;if(save())noteFeedback.textContent='บันทึกในเครื่องแล้ว'">บันทึกโน้ต</button> <small id="noteFeedback">บันทึกอัตโนมัติ</small></div>
 <div hidden id="review"><p id="count"></p><div id="quiz"></div><nav><button onclick="card()" id="flip">ดูเฉลย</button><button id="nextCard" onclick="pos++;show()">ใบถัดไป →</button></nav><hr><form id="addCard"><input required placeholder="คำถาม" id="question"><textarea required placeholder="คำตอบ" id="answer"></textarea><button class=main>เพิ่มบัตรคำ</button> <button type=button onclick="delCard()">ลบบัตรที่แสดง</button></form></div></article>
-<dialog id="testBox"><nav><small id="step"></small><button onclick="testBox.close()">ปิดและเก็บผล ×</button></nav><progress id="testBar"></progress><small>โจทย์แต่งเพื่อฝึก · พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 · รอตรวจฉบับล่าสุด</small><h3 id="stem"></h3><p id="subitems"></p><div id="choices"></div><div id="reason" aria-live="polite"></div><a href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" id="sourceLink" target="_blank" rel="noopener">เปิดสำเนาตัวบท</a><nav><button id="readRelated" onclick="openRelated()">อ่านบทที่เกี่ยวข้อง</button><button class="main" id="advance" onclick="goNext()">ข้อต่อไป →</button></nav></dialog><dialog id="editor"><form id="entry"><h2 id="caption"></h2><input id="subject" list="subjects" placeholder="เลือกหรือพิมพ์หมวดวิชา"><datalist id="subjects"></datalist><input id="nameField" required placeholder="ชื่อหนังสือหรือบทเรียน"><label>เปิดไฟล์ข้อความ UTF-8<input type=file id="upload" accept=".txt,.md"></label><textarea required id="bodyField" rows=9 placeholder="หรือวางเนื้อหาที่นี่"></textarea><button class=main>บันทึก</button> <button type=button onclick="editor.close()">ยกเลิก</button></form></dialog>
+<dialog id="testBox"><nav><small id="step"></small><button onclick="testBox.close()">ปิดและเก็บผล ×</button></nav><progress id="testBar"></progress><small>โจทย์แต่งเพื่อฝึก · พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 · รอตรวจฉบับล่าสุด</small><h3 id="stem"></h3><p id="subitems"></p><div id="choices"></div><div id="reason" aria-live="polite"></div><a href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" id="sourceLink" target="_blank" rel="noopener">เปิดสำเนาตัวบท</a><nav><button id="readRelated" onclick="openRelated()">อ่านบทที่เกี่ยวข้อง</button><button class="main" id="advance" onclick="goNext()">ข้อต่อไป →</button></nav></dialog><dialog id="editor"><form id="entry"><h2 id="caption"></h2><input id="subject" list="subjects" placeholder="เลือกหรือพิมพ์ชื่อกฎหมาย / ชื่อเล่ม"><datalist id="subjects"></datalist><input id="nameField" required placeholder="ชื่อหนังสือหรือบทเรียน"><label>เปิดไฟล์ข้อความ UTF-8<input type=file id="upload" accept=".txt,.md"></label><textarea required id="bodyField" rows=9 placeholder="หรือวางเนื้อหาที่นี่"></textarea><button class=main>บันทึก</button> <button type=button onclick="editor.close()">ยกเลิก</button></form></dialog>
 <script>
 const key='pak-an-v1',sample=[
 ['อ่านอย่างไรให้จำได้','ลองอ่านทีละช่วง แล้วปิดเนื้อหาและเล่าสิ่งที่จำได้ด้วยภาษาของตัวเอง จากนั้นกลับมาตรวจจุดที่ขาดไป\n\nเริ่มฝึกได้เลย\nเลือก “ทบทวน” ลองตอบในใจก่อนเปิดเฉลย แล้วเพิ่มคำถามที่คุณอยากกลับมาฝึกอีกครั้ง\n\nเมื่อเพิ่มหนังสือของคุณเอง ให้แบ่งเล่มยาวเป็นบทเพื่อให้ค้นหาได้ง่ายขึ้น','หลังอ่านจบหนึ่งช่วง ควรลองทำอะไร','ปิดเนื้อหา เล่าจากความจำ แล้วตรวจสิ่งที่ตกหล่น'],
@@ -90,8 +97,8 @@ function tabs(exam){examPage.hidden=!exam;examTab.classList.toggle('active',exam
 function openExams(){accountArea.hidden=true;tabs(true);reader.hidden=shelf.hidden=true;refreshStudy();window.scrollTo(0,0)}
 function libraryPage(){activeGroup='';onlyStars=false;search.value='';groupFilter.value='';home()}
 function showStars(){onlyStars=!onlyStars;activeGroup='';search.value='';home()}
-function searchAll(){activeGroup='';onlyStars=false;list()}
-function home(){if(!reader.hidden&&book)accountArea.hidden=true;tabs(false);groups();reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'';resume.hidden=!db.books.length||!db.visited&&!db.books.some(b=>b.note||b.done||b.scroll);list();refreshStudy()}
+function searchAll(){onlyStars=false;list()}
+function home(){if(activeGroup&&!db.books.some(b=>category(b)===activeGroup))activeGroup="";if(!reader.hidden&&book)accountArea.hidden=true;tabs(false);groups();reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'';resume.hidden=!db.books.length||!db.visited&&!db.books.some(b=>b.note||b.done||b.scroll);list();refreshStudy()}
 resume.onclick=()=>read(db.last)
 function label(tag,value,cls=''){let x=document.createElement(tag);x.textContent=value;x.className=cls;return x}
 function starInfo(){favorites.textContent='★ '+db.books.filter(x=>x.star).length;favorites.classList.toggle('active',onlyStars);star.textContent=book?.star?'★':'☆';star.setAttribute('aria-pressed',String(!!book?.star))}
@@ -101,7 +108,7 @@ function list(){
  grid.replaceChildren();starInfo()
  let collections=new Map(),order=new Map(course().map((x,i)=>[x.lesson,i]))
  let books=db.books.map((b,i)=>({b,i})).sort((x,y)=>(order.get(x.b.lesson)??-1)-(order.get(y.b.lesson)??-1))
- for(let item of books){let name=groupOf(item.b);if(!collections.has(name))collections.set(name,[]);collections.get(name).push(item)}
+ for(let item of books){let name=category(item.b);if(!collections.has(name))collections.set(name,[]);collections.get(name).push(item)}
  totalGroups.textContent=collections.size;totalBooks.textContent=db.books.length;totalCards.textContent=db.books.reduce((n,b)=>n+b.cards.length,0)
  let query=search.value.trim().toLowerCase(),detail=!!(activeGroup||onlyStars||query||groupFilter.value)
  backShelf.hidden=!detail
@@ -109,16 +116,36 @@ function list(){
  let el=label('button','','topic');el.style.setProperty('--tone',palette[idx%4])
  let head=label('div','','topicHead'),ico=label('span','⚖︎','seal')
  head.append(ico,label('h3',title));let meta=label('div',info,'meta');meta.append(label('b','›'))
- el.append(head,label('small',sub),meta);el.onclick=fn;grid.append(el)
+ el.append(head);if(sub)el.append(label('small',sub));el.append(meta);el.onclick=fn;grid.append(el)
  }
- if(!detail){
- let names=[...new Set([...sections.map(x=>x[0]),...collections.keys()])]
- names.forEach((name,i)=>{const items=collections.get(name);if(!items)return
- tile(name,sections.find(x=>x[0]===name)?.[1]||items[0].b.title,items.length+' บท  ·  '+items.reduce((n,{b})=>n+b.cards.length,0)+' บัตรคำ  ·  อ่านจบ '+items.filter(({b})=>b.done).length,i,()=>{activeGroup=name;list();grid.scrollIntoView({block:'start'})})})
- }else books.forEach(({b,i},j)=>{
- if(activeGroup&&activeGroup!==groupOf(b)||onlyStars&&!b.star||groupFilter.value&&groupFilter.value!==category(b)||!(b.title+' '+b.text+' '+groupOf(b)).toLowerCase().includes(query))return
- tile((b.star?'★ ':'')+b.title,groupOf(b),(b.done?'อ่านจบแล้ว':b.percent?'อ่านแล้ว '+b.percent+'%':'เปิดอ่าน')+' · '+b.cards.length+' บัตรคำ',j,()=>read(i))
- })
+ grid.className=detail?'contents':'catalog'
+ const normalize=t=>t.toLowerCase().replace(/มาตรา\s*|ม\.\s*/g,'').replace(/[๐-๙]/g,x=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(x))
+ let matches=0
+ for(const [name,items] of collections){
+  const units=new Map()
+  for(const x of items){
+   const {b}=x
+   if(onlyStars&&!b.star||activeGroup&&name!==activeGroup||groupFilter.value&&groupFilter.value!==name)continue
+   const title=groupOf(b)===name?'บทเรียนเพิ่มเติม':groupOf(b)
+   if(!normalize([lawName(name),title,b.title,b.text].join(' ')).includes(normalize(query)))continue
+   if(!units.has(title))units.set(title,[])
+   units.get(title).push(x)
+  }
+  if(!units.size)continue
+  if(!detail){
+   tile(lawName(name),name===lawGroup?'การมอบอำนาจ · การบริหารจังหวัดและอำเภอ':'เปิดสารบัญ',units.size+' หมวด · '+items.length+' บท · '+items.reduce((n,{b})=>n+b.cards.length,0)+' บัตรคำ · อ่านจบ '+items.filter(({b})=>b.done).length,matches++,()=>{activeGroup=name;list();backShelf.scrollIntoView({block:'start'})})
+   continue
+  }
+  grid.append(label('h2',lawName(name),'lawTitle'))
+  const titles=[...new Set([...sections.map(x=>x[0]),...units.keys()])].filter(x=>units.has(x))
+  titles.forEach((title,j)=>{
+   if(titles.length>1||title!=='บทเรียนเพิ่มเติม')grid.append(label('h2',title))
+   for(const {b,i} of units.get(title)){
+    tile((b.star?'★ ':'')+b.title,'',(b.done?'อ่านจบแล้ว':b.percent?'อ่านแล้ว '+b.percent+'%':'เปิดอ่าน')+' · '+b.cards.length+' บัตรคำ',j,()=>read(i))
+    matches++
+   }
+  })
+ }
  if(!grid.children.length)grid.textContent=onlyStars?'ยังไม่มีบทติดดาว · กด ☆ ในหน้าอ่านเพื่อเก็บไว้':'ไม่พบบทเรียน'
 }
 function markText(color){
@@ -146,9 +173,9 @@ function layoutText(){
  paint(node,book.marks?.[index]);box.append(node);paper.append(box)
  })
 }
-function read(i){book=db.books[i];if(!book)return;accountArea.hidden=true;db.visited=true;tabs(false);refs.hidden=!book.lesson;db.last=i;shelf.hidden=true;reader.hidden=false
+function read(i){book=db.books[i];if(!book)return;if(!onlyStars&&!search.value)activeGroup=category(book);accountArea.hidden=true;db.visited=true;tabs(false);refs.hidden=!book.lesson;db.last=i;shelf.hidden=true;reader.hidden=false
  let parts=book.title.split(' • ');sectionName.textContent=parts.length>1?parts.shift().replace(/^ม\./,'มาตรา '):'บทเรียน'
- heading.textContent=parts.join(' • ');subjectName.textContent=groupOf(book);starInfo()
+ heading.textContent=parts.join(' • ');subjectName.textContent=[...new Set([lawName(category(book)),groupOf(book)])].join(' · ');starInfo()
  notes.value=book.note||'';noteFeedback.textContent='บันทึกอัตโนมัติ';layoutText()
  pos=0;addCard.reset();mode(false);size(0);paper.scrollTop=book.scroll||0;update();window.scrollTo(0,0)}
 function update(){readState.textContent=book.done?"✓ อ่านจบแล้ว":"กำลังอ่าน";done.textContent=book.done?'✓ อ่านจบแล้ว · ยกเลิก':'ทำเครื่องหมายว่าอ่านจบ';bar.value=book.done?1:(book.percent||0)/100}
@@ -159,16 +186,21 @@ function show(){let a=book.cards;pos%=a.length||1;count.textContent=a.length?'�
 function card(){if(flip.textContent==='ดูเฉลย'){quiz.textContent=book.cards[pos][1];flip.textContent='ดูคำถาม'}else show()}
 addCard.onsubmit=e=>{e.preventDefault();pos=book.cards.push([question.value,answer.value])-1;save();show();addCard.reset()}
 function delCard(){if(book.cards.length&&confirm('ลบบัตรคำนี้?')){book.cards.splice(pos,1);save();show()}}
-function edit(v){editing=v;entry.reset();caption.textContent=v?'แก้ไขบทเรียน':'เพิ่มบทเรียน';subject.value=v?category(book):groupFilter.value;if(v){nameField.value=book.title;bodyField.value=book.text}editor.showModal()}
+function edit(v){editing=v;entry.reset();caption.textContent=v?'แก้ไขบทเรียน':'เพิ่มบทเรียน';subject.value=v?category(book):(activeGroup||groupFilter.value);if(v){nameField.value=book.title;bodyField.value=book.text}editor.showModal()}
 upload.onchange=async()=>{let f=upload.files[0];if(f){bodyField.value=await f.text();if(!nameField.value)nameField.value=f.name.replace(/\.[^.]+$/,'')}}
 entry.onsubmit=e=>{e.preventDefault();let data={subject:subject.value.trim(),title:nameField.value,text:bodyField.value,demo:false};if(editing){if(book.text!==data.text)delete book.marks;Object.assign(book,data)}else db.books.unshift({...data,cards:[]});editor.close();search.value='';groups();read(editing?db.last:0)}
 function removeBook(){if(confirm('ลบบทเรียนนี้พร้อมโน้ตและบัตรคำ?')){db.books.splice(db.last,1);db.last=0;save();home()}}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='pak-an-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 restore.onchange=async()=>{try{let d=JSON.parse(await restore.files[0].text());if(!Array.isArray(d.books)||!d.books.every(b=>typeof b.title==='string'&&typeof b.text==='string'&&Array.isArray(b.cards)&&b.cards.every(c=>Array.isArray(c)&&c.length===2&&c.every(x=>typeof x==='string')))||!Number.isFinite(d.font))throw Error();if(confirm('แทนที่ข้อมูลทั้งหมดด้วยไฟล์สำรองนี้?')){db=d;if(!Number.isInteger(db.last)||!db.books[db.last])db.last=0;save();home()}}catch{alert('ไฟล์สำรองไม่ถูกต้อง')}restore.value=''}
 const lawGroup='ระเบียบบริหารราชการแผ่นดิน'
-function category(b){return b.subject||(b.demo?'ตัวอย่างเดิม':'ทั่วไป')}
+function category(b){
+ const name=(b.subject||'').trim()
+ const simple=name.replace(/\s/g,'').replace(/^(พระราชบัญญัติ|พ\.ร\.บ\.)/,'').replace(/พ\.ศ\.(2534|๒๕๓๔)$/,'')
+ return simple===lawGroup?lawGroup:name||(b.demo?'ตัวอย่างเดิม':'ทั่วไป')
+}
+function lawName(name){return name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
 function groups(){
- groupFilter.replaceChildren(new Option('ทุกหมวด',''));subjects.replaceChildren()
+ groupFilter.replaceChildren(new Option('ทุกเล่ม',''));subjects.replaceChildren()
  for(const x of new Set([lawGroup,'การปกครองท้องที่','งานทะเบียน','วิธีปฏิบัติราชการทางปกครอง','กฎหมายอื่น',...db.books.map(category)])){
  subjects.append(new Option(x,x));if(db.books.some(b=>category(b)===x))groupFilter.add(new Option(x,x))
  }
@@ -182,7 +214,7 @@ return [
 ['ม.64 • ใครแต่งตั้งผู้รักษาราชการแทน','แยกให้ได้ว่า “ตำแหน่งว่าง” หรือ “มีผู้ดำรงตำแหน่งแต่ทำงานไม่ได้”\n\n1. ตำแหน่งว่าง ผู้ว่าราชการจังหวัดแต่งตั้ง\n2. มีนายอำเภอแต่ปฏิบัติราชการไม่ได้ นายอำเภอแต่งตั้ง\n\nทั้งสองกรณี ผู้รักษาราชการแทนคือปลัดอำเภอหรือหัวหน้าส่วนราชการประจำอำเภอผู้มีอาวุโสตามระเบียบแบบแผนของทางราชการ หากไม่มีการแต่งตั้ง ให้ผู้มีอาวุโสตามเกณฑ์ดังกล่าวรักษาราชการแทน',[['ไม่มีผู้ดำรงตำแหน่งนายอำเภอ ใครแต่งตั้งผู้รักษาราชการแทน','ผู้ว่าราชการจังหวัด ตาม ม.64 วรรคหนึ่ง'],['มีนายอำเภอแต่ปฏิบัติราชการไม่ได้ ใครแต่งตั้ง','นายอำเภอ ตาม ม.64 วรรคสอง'],['หากไม่มีการแต่งตั้ง ใครรักษาราชการแทน','ปลัดอำเภอหรือหัวหน้าส่วนราชการประจำอำเภอผู้มีอาวุโสตามระเบียบแบบแผนของทางราชการ ม.64 วรรคสาม']]]
 ].map(([title,text,cards],i)=>({title,text:text+'\n\nสรุปฝึกสอบ • พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 ตรวจสำเนา 13 ธ.ค. 2569 ยังไม่ได้ยืนยันฉบับล่าสุดจากกฤษฎีกา',cards,subject:'ระเบียบบริหารราชการแผ่นดิน',lesson:'district'+i}))
 }
-function installCourse(){let a=course().filter(b=>!db.books.some(x=>x.lesson===b.lesson));db.books.push(...a);save();libraryPage();groupFilter.value=lawGroup;list();refreshStudy();grid.scrollIntoView?.({block:'start'})}
+function installCourse(){let a=course().filter(b=>!db.books.some(x=>x.lesson===b.lesson));db.books.push(...a);save();libraryPage();activeGroup=lawGroup;list();refreshStudy();grid.scrollIntoView?.({block:'start'})}
 const bank=[{"prompt":"จังหวัดกำลังปรับเส้นเขตภายในจังหวัดเดียว ฝ่ายแผนเสนอข้อสรุปดังนี้","statements":["ภูมิภาคประกอบด้วยจังหวัดและอำเภอ","จังหวัดมีฐานะนิติบุคคล","ยุบจังหวัดใช้พระราชกฤษฎีกา","เปลี่ยนเขตอำเภอใช้พระราชกฤษฎีกา","ตั้งจังหวัดใช้กฎกระทรวง"],"options":["กขค","กคง","กขง","ขงจ","กขจ"],"answerIndex":2,"reference":"ม.51, 52 และ 61","explanation":"ระดับจังหวัดใช้พระราชบัญญัติ ส่วนอำเภอใช้พระราชกฤษฎีกา","distractorNotes":["ค ลดระดับกฎหมายยุบจังหวัด","ค ผิดและขาด ข เรื่องนิติบุคคล","ก ข ง ตรงทุกประเด็น","จ ใช้กฎกระทรวงผิดระดับ","จ ต้องเปลี่ยนเป็นพระราชบัญญัติ"],"type":"Multi-Statement"},{"prompt":"ผู้ว่าฯ เตรียมประชุมคณะกรมการจังหวัด มีรองผู้ว่าฯ สามคน ตรวจรายการที่ฝ่ายเลขานุการร่าง","statements":["ผู้ว่าฯ เป็นประธาน","รองผู้ว่าฯ ทั้งสามเป็นกรมการโดยอัตโนมัติ","ปลัดจังหวัดเป็นเลขานุการ","หัวหน้าสำนักงานจังหวัดเป็นเลขานุการ","คณะนี้ให้คำปรึกษาผู้ว่าฯ"],"options":["กขง","กคจ","ขงจ","กงจ","กขจ"],"answerIndex":3,"reference":"ม.53","explanation":"รองผู้ว่าฯ ที่ได้รับมอบหมายเข้าหนึ่งคน หัวหน้าสำนักงานจังหวัดเป็นกรมการและเลขานุการ","distractorNotes":["ข นับรองทั้งหมด","ค สลับตำแหน่งเลขานุการ","ข ผิดและขาดประธาน","ก ง จ ตรงองค์ประกอบและหน้าที่","ข ข้ามเงื่อนไขการมอบหมาย"],"type":"Multi-Statement"},{"prompt":"จังหวัดจะจัดประชุมทำแผน แม้มีเวลาจำกัด ให้ตรวจความเห็นของเจ้าหน้าที่","statements":["ผู้ว่าฯ จัดประชุม","ตัดส่วนกลางที่มีที่ทำการในจังหวัดได้ทั้งหมด","ต้องคำนึงถึงความต้องการประชาชนในพื้นที่","ผู้แทนธุรกิจเอกชนเข้าร่วม","แผนกลุ่มจังหวัดไม่ใช้หลักนี้เลย"],"options":["กคง","กขง","ขคง","กคจ","คงจ"],"answerIndex":0,"reference":"ม.53/1–53/2","explanation":"ดูที่ตั้งของส่วนราชการและกลุ่มผู้เกี่ยวข้อง แผนกลุ่มจังหวัดใช้หลักเดียวกันโดยอนุโลม","distractorNotes":["ก ค ง ครบ","ข ตัดส่วนกลางผิด","ข ผิดและตัดผู้จัดประชุม","จ มองข้ามการใช้โดยอนุโลม","จ ผิดและขาดผู้จัดประชุม"],"type":"Multi-Statement"},{"prompt":"ฝ่ายตรวจราชการจัดเวทีเรื่อง ก.ธ.จ. ในจังหวัดที่มีเทศบาลหลายแห่ง ตรวจเอกสารประกอบ","statements":["ผู้ว่าฯ เป็นประธาน","มีผู้แทนภาคประชาสังคม","กรรมการกลุ่มสมาชิกสภาท้องถิ่นต้องไม่ได้ดำรงตำแหน่งผู้บริหาร","บทจัดตั้งรวมกรุงเทพฯ","มีหน้าที่สอดส่องและเสนอแนะ"],"options":["กขค","กคจ","ขคง","ขงจ","ขคจ"],"answerIndex":4,"reference":"ม.55/1","explanation":"ประธานเป็นผู้ตรวจราชการสำนักนายกรัฐมนตรีที่มีเขตอำนาจ บทจัดตั้งยกเว้นกรุงเทพฯ","distractorNotes":["ก สับสนกับคณะกรมการจังหวัด","ก ผู้ว่าฯ ไม่ได้เป็นประธานคณะนี้","ง ผิดเรื่องกรุงเทพฯ","ง ขยายพื้นที่และขาด ค","ข ค จ ครบ"],"type":"Multi-Statement"},{"prompt":"อำเภอจัดโครงการร่วมกับเทศบาลในวันเปิดตลาด ข้อใดจับคู่ภารกิจกับ ม.61/1 ถูกต้อง","statements":["(1) นำหน้าที่ ม.52/1 มาเพียงสี่ข้อ"," (2) จัดศูนย์บริการร่วม"," (3) ประสานท้องถิ่นเพื่อร่วมทำแผนชุมชน"," (3) อนุมัติงบทุกแผนได้เอง"," (1) ใช้วรรคสองของ ม.52/1 โดยอนุโลม"],"options":["กขค","ขคจ","กคจ","ขงจ","คงจ"],"answerIndex":1,"reference":"ม.61/1 (1)–(3) และ 52/1","explanation":"อำเภอรับทั้งหกข้อ การประสานแผนเป็นคนละขั้นกับการอนุมัติงบ","distractorNotes":["ก ลดหกเหลือสี่","ข ค จ ตรงภารกิจ","ก ระบุจำนวนผิด","ง เพิ่มอำนาจอนุมัติ","ง เกินขอบเขตการประสาน"],"type":"Multi-Statement"},{"prompt":"ร่างกฎหมายจะตัดทอนอำนาจบริหารราชการของผู้ว่าฯ ตาม ม.58 แม้ทุกหน่วยเห็นชอบ ต้องเลือกตราสารใด","statements":[],"options":["พระราชกฤษฎีกา","พระราชบัญญัติ","กฎกระทรวงมหาดไทย","ระเบียบกระทรวง","ประกาศกระทรวง"],"answerIndex":1,"reference":"ม.58","explanation":"มาตรานี้ระบุให้ตราเป็นพระราชบัญญัติ","distractorNotes":["สลับกับการเปลี่ยนเขตอำเภอ","ตรงชนิดตราสาร","กฎกระทรวงไม่ถึงระดับที่กำหนด","ระเบียบใช้แทนกฎหมายที่กำหนดไม่ได้","การประกาศโดยกระทรวงไม่พอ"],"type":"Direct Recall"},{"prompt":"เจ้าหน้าที่อ้างถูกว่า ม.60 ให้สำนักงานจังหวัดดูแลงานวางแผน แล้วสรุปว่าหัวหน้าสำนักงานจังหวัดเป็นผู้มีหน้าที่จัดประชุมตาม ม.53/1 โดยตำแหน่ง ควรแก้ข้อสรุปอย่างไร","statements":[],"options":["คงเดิมเพราะเป็นหน่วยวางแผน","ให้ปลัดจังหวัดจัดในฐานะผู้ช่วย","ให้คณะกรมการจัดในฐานะที่ปรึกษา","ให้ผู้ว่าฯ จัดตาม ม.53/1","ให้ประธาน ก.ธ.จ. จัดในฐานะผู้ตรวจ"],"answerIndex":3,"reference":"ม.53/1 วรรคสอง และ 60 (1)","explanation":"แยกภารกิจของหน่วยงานออกจากผู้มีหน้าที่จัดประชุมตามตัวบท","distractorNotes":["บิดจากงานวางแผนเป็นหน้าที่จัดประชุม","ยกบทบาทผู้ช่วยมาแทนผู้จัด","ขยายหน้าที่ปรึกษาเป็นจัดประชุม","แก้ข้อสรุปโดยยังรักษาหลัก ม.60","ปนหน้าที่สอดส่องกับจัดแผน"],"type":"Correct-Premise, Wrong-Conclusion"},{"prompt":"ผู้ว่าฯ ปฏิบัติราชการไม่ได้ ไม่มีรองผู้ว่าฯ มีผู้ช่วยผู้ว่าฯ สองคนพร้อมปฏิบัติงาน และมีปลัดจังหวัดหนึ่งคนซึ่งอาวุโสกว่า ในขั้นตอนตาม ม.56 ให้เสนอทางใด","statements":[],"options":["ให้ปลัดจังหวัดรับหน้าที่ตามอาวุโส","ให้ผู้ช่วยที่อาวุโสกว่ารับหน้าที่ทันที","ให้ผู้ว่าฯ เลือกผู้ช่วยก่อนหยุดปฏิบัติงาน","ให้หัวหน้าส่วนจังหวัดเลือกผู้ช่วยหนึ่งคน","ให้ปลัดกระทรวงแต่งตั้งผู้ช่วยหนึ่งคน"],"answerIndex":4,"reference":"ม.56","explanation":"ต้องพิจารณาผู้ช่วยก่อนปลัดจังหวัด เมื่อมีผู้ช่วยหลายคนปลัดกระทรวงเป็นผู้แต่งตั้ง","distractorNotes":["ข้ามลำดับผู้ช่วย","ใช้อาวุโสแทนการแต่งตั้ง","สลับผู้แต่งตั้งกับกรณีระดับอำเภอ","เพิ่มขั้นตอนเลือกกันเอง","ตรงลำดับและผู้แต่งตั้ง"],"type":"สถานการณ์จำลอง"},{"prompt":"มีการมอบอำนาจเป็นหนังสือโดยชอบแล้ว ผ่านไปหนึ่งเดือนพบว่างานช้าลง ผู้มอบเสนอปิดแฟ้มเพราะมีผู้รับผิดชอบใหม่ ควรดำเนินการอย่างไรตาม ม.40","statements":[],"options":["กำกับติดตามและแนะนำแก้ไขงาน","ยุติการติดตามเมื่อผู้รับลงนาม","โอนหน้าที่ติดตามให้ผู้รับทั้งหมด","รอคำร้องจากประชาชนก่อนติดตาม","ติดตามได้ต่อเมื่อเพิกถอนการมอบ"],"answerIndex":0,"reference":"ม.40 วรรคสอง","explanation":"ผู้มอบยังต้องติดตามและมีอำนาจแนะนำหรือแก้ไขการปฏิบัติงาน","distractorNotes":["ตรงหน้าที่และอำนาจ","การลงนามไม่ยุติหน้าที่","สลับผู้รับกับผู้มอบ","เพิ่มเงื่อนไขคำร้อง","เพิ่มเงื่อนไขการเพิกถอน"],"type":"สถานการณ์จำลอง"},{"prompt":"เกิดอุทกภัย ผู้ว่าฯ ต้องการร่วมกับข้าราชการครูป้องปัดภัยพิบัติสาธารณะในจังหวัด ข้อใดอธิบายฐานงานที่ตรงที่สุดตาม ม.57","statements":[],"options":["กำกับครูตาม (4) เพราะอยู่ในจังหวัด","งดร่วมกับครูเพราะได้รับยกเว้นใน (4)","ประสานครูเพื่อป้องปัดภัยตาม (5)","สั่งครูตาม (7) ในฐานะบุคลากรท้องถิ่น","กำกับครูตาม (8) เช่นพนักงานรัฐวิสาหกิจ"],"answerIndex":2,"reference":"ม.57 (4)–(5), (7)–(8)","explanation":"ข้อยกเว้นการกำกับตาม (4) ยังเปิดให้ประสานงานเพื่อป้องปัดภัยตาม (5)","distractorNotes":["ข้ามข้อยกเว้นครู","ขยายข้อยกเว้นข้ามอนุมาตรา","ตรงกลุ่มบุคคลและวัตถุประสงค์","สับสนกับการกำกับท้องถิ่น","สลับกลุ่มบุคคลตาม (8)"],"type":"สถานการณ์จำลอง"}]
 let run=null
 function mistakes(){return (db.adminMistakes||[]).filter(i=>bank[i])}
