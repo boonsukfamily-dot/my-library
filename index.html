@@ -76,6 +76,11 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
  <p class="hint">8 บท · 16 บัตรคำ · แจ้งเกิด แจ้งตาย ย้ายที่อยู่ และทะเบียนบ้าน</p>
  <button class="main" type="button" onclick="openRegisterCourse()">เปิดเล่มการทะเบียนราษฎร</button>
 </div>
+<div id="idcardStarter" class="coach" style="margin:14px 0" hidden>
+ <div class="row"><b>เล่มใหม่ · พ.ร.บ. บัตรประจำตัวประชาชน พ.ศ. 2526</b></div>
+ <p class="hint">8 บท · 16 บัตรคำ · ทำบัตรครั้งแรก อายุบัตร เปลี่ยนบัตร และค่าปรับเป็นพินัย</p>
+ <button class="main" type="button" onclick="openIdcardCourse()">เปิดเล่มบัตรประจำตัวประชาชน</button>
+</div>
 <details id="tools"><summary>กรองตามเล่มและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="activeGroup=this.value;searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden><nav id="examNav"><button class="main" onclick="examPane(0)">ทำข้อสอบ</button><button onclick="examPane(1)">สถิติ</button><button onclick="examPane(2)">ทบทวน</button><button onclick="examPane(3)">กฎเหล็ก</button><button onclick="examPane(4)">ตั้งค่า</button></nav>
 <div id="analytics" hidden></div><div id="examStart">
 <div class="coach"><div class="row"><b>◎ ฝึกตามเป้าหมาย</b><small id="todayText"></small></div><progress id="dayBar"></progress>
@@ -116,7 +121,7 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 <article hidden id="reader"><nav id="lessonNav"><button onclick="home()">← กลับ</button><button onclick="size(-2)">A−</button><button onclick="size(2)">A＋</button><button onclick="edit(true)">แก้ไข</button><button onclick="removeBook()">ลบ</button></nav>
 <div class="banner"><div class="badge"><span id="sectionName"></span><span id="readState"></span></div><button id="star" aria-label="ติดดาวบทเรียน" onclick="toggleStar()">☆</button><h1 id="heading"></h1><small id="subjectName"></small></div>
 <div class="panel"><div class="row"><div><button id="readBtn" onclick="mode(false)">อ่าน</button> <button id="quizBtn" onclick="mode(true)">บัตรคำ</button></div><button id="done" onclick="book.done=!book.done;update();save()"></button></div>
-<div id="reading"><div class="line"></div><div id="paper" tabindex="0"></div><progress id="bar" max="1"></progress><p id="refs" hidden><a id="readingSource" href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" target="_blank" rel="noopener">สำเนากฎหมาย · ค้นตามมาตรา</a> · <a href="https://www.krisdika.go.th/" target="_blank" rel="noopener">ค้นฉบับล่าสุดที่กฤษฎีกา</a></p></div></div>
+<div id="reading"><div class="line"></div><div id="paper" tabindex="0"></div><progress id="bar" max="1"></progress><p id="refs" hidden><a id="readingSource" href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" target="_blank" rel="noopener">สำเนากฎหมาย · ค้นตามมาตรา</a> · <a href="https://www.krisdika.go.th/" target="_blank" rel="noopener">ค้นฉบับล่าสุดที่กฤษฎีกา</a><span id="idcardFineSource" hidden> · <a href="https://www.bora.dopa.go.th/wp-content/uploads/2023/11/P_tmt-0309.2-V_31415_DT.pdf" target="_blank" rel="noopener">กรมการปกครอง · การปรับเป็นพินัย</a></span></p></div></div>
 <div id="notePanel" class="panel"><b>✎ เน้นสี</b><p class="hint" id="markHint">แตะข้อความหนึ่งย่อหน้า แล้วเลือกสีที่ต้องการ</p><div class="tools"><button onclick="markText(0)"><i style="--mark:#ffc53e"></i>สำคัญ</button><button onclick="markText(1)"><i style="--mark:#55df99"></i>ออกสอบ</button><button onclick="markText(2)"><i style="--mark:#ff80b1"></i>ข้อยกเว้น</button><button onclick="markText(3)"><i style="--mark:#76baff"></i>จำ</button><button onclick="markText(-1)">ล้างสี</button></div>
 <hr><b>🗒 โน้ตส่วนตัว</b><textarea id="notes" rows="4" placeholder="จดโน้ตสำหรับบทนี้…" oninput="book.note=this.value;noteFeedback.textContent=save()?'บันทึกในเครื่องแล้ว':'บันทึกไม่สำเร็จ'"></textarea><button class="main" onclick="book.note=notes.value;if(save())noteFeedback.textContent='บันทึกในเครื่องแล้ว'">บันทึกโน้ต</button> <small id="noteFeedback">บันทึกอัตโนมัติ</small></div>
 <div hidden id="review"><p id="count"></p><div id="quiz"></div><nav><button onclick="card()" id="flip">ดูเฉลย</button><button id="nextCard" onclick="pos++;show()">ใบถัดไป →</button></nav><hr><form id="addCard"><input required placeholder="คำถาม" id="question"><textarea required placeholder="คำตอบ" id="answer"></textarea><button class=main>เพิ่มบัตรคำ</button> <button type=button onclick="delCard()">ลบบัตรที่แสดง</button></form></div></article>
@@ -162,7 +167,21 @@ function openRegisterCourse(){
  }
  activeGroup=registrationGroup;onlyStars=false;search.value='';groupFilter.value='';home();grid.scrollIntoView?.({block:'start'})
 }
+const idcardGroup="บัตรประจำตัวประชาชน"
+const idcardLessons=[{"lesson":"idcard-5","title":"ม.5 • ใครต้องมีบัตร","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nผู้มีสัญชาติไทย อายุ 7–70 ปีบริบูรณ์ และมีชื่อในทะเบียนบ้านต้องมีบัตร เว้นแต่ได้รับยกเว้นตามกฎกระทรวง ผู้ได้รับยกเว้นที่มีบัตรประจำตัวตามกฎหมายอื่นใช้บัตรนั้นแทนได้\n\n🟢 เงื่อนไขที่มักออกสอบ\nอายุครบ 70 ปียังอยู่ในช่วงอายุตาม ม.5 ส่วนผู้มีอายุเกิน 70 ปีและผู้ได้รับยกเว้นยังขอมีบัตรได้ ไม่ใช่ถูกห้าม\n\n🟣 จุดที่มักสับสน\nไม่ใช่คนที่มีชื่อในทะเบียนบ้านทุกคนต้องมีบัตรประชาชน ต้องตรวจสัญชาติ อายุ และข้อยกเว้นประกอบกัน\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["อายุเกิน 70 ปีขอมีบัตรได้หรือไม่?","ขอได้ แม้ไม่อยู่ในกลุ่มที่กฎหมายกำหนดให้ต้องมีบัตร"],["อายุครบ 70 ปีอยู่ในช่วงอายุตาม ม.5 หรือไม่?","อยู่ เกณฑ์ใช้คำว่าไม่เกิน 70 ปีบริบูรณ์"]]},{"lesson":"idcard-6","title":"ม.6 • บัตรครั้งแรก: นับ 60 วันจากอะไร","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nผู้ต้องมีบัตรตาม ม.5 ยื่นคำขอต่อพนักงานเจ้าหน้าที่ภายใน 60 วันนับจากเหตุที่ตรงกรณี\n\n🟢 เงื่อนไขที่มักออกสอบ\nมีสี่จุดเริ่ม: อายุครบ 7 ปี, ได้สัญชาติไทยสำหรับผู้ไม่ได้สัญชาติไทยโดยการเกิดหรือได้สัญชาติไทยกลับคืน, นายทะเบียนเพิ่มชื่อในทะเบียนบ้านตามกฎหมายทะเบียนราษฎร หรือพ้นสภาพการได้รับยกเว้น\n\n🟣 จุดที่มักสับสน\nไม่ใช่ทุกคนเริ่มนับเมื่ออายุครบ 7 ปี โจทย์มักให้หลายวันที่ดูเกี่ยวข้อง ให้เลือกเหตุที่เข้าอนุมาตราโดยดูคุณสมบัติตาม ม.5 ก่อน\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["ได้สัญชาติไทยภายหลังโดยไม่ใช่จากการเกิด เริ่มนับเมื่อใด?","จากวันที่ได้สัญชาติไทย ตาม ม.6 (2) เมื่อเข้าเงื่อนไข ม.5"],["พ้นสภาพได้รับยกเว้น นับกี่วันและจากวันใด?","60 วันจากวันที่พ้นสภาพนั้น ตาม ม.6 (4)"]]},{"lesson":"idcard-6-ทวิ","title":"ม.6 ทวิ • อายุบัตร 8 ปีและเกณฑ์บัตรตลอดชีวิต","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nบัตรเริ่มใช้ได้ตั้งแต่วันออก แต่โดยหลักกำหนดอายุ 8 ปีโดยนับจากวันเกิดของผู้ถือบัตรที่ถึงกำหนดครั้งแรกหลังวันออกบัตร\n\n🟢 เงื่อนไขที่มักออกสอบ\nถ้าบัตรยังไม่หมดอายุในวันที่ผู้ถือบัตรอายุครบ 70 ปีบริบูรณ์ บัตรนั้นใช้ต่อได้ตลอดชีวิต\n\n🟣 จุดที่มักสับสน\nแยกวันเริ่มใช้บัตรออกจากวันเริ่มนับอายุบัตร และอย่าฟื้นบัตรที่หมดอายุก่อนวันอายุครบ 70 ปี\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["8 ปีเริ่มนับจากวันที่ออกบัตรใช่หรือไม่?","ไม่ใช่ เริ่มจากวันเกิดที่ถึงกำหนดหลังวันออกบัตร ส่วนบัตรใช้ได้ตั้งแต่วันออก"],["บัตรหมดอายุก่อนครบ 70 ปี กลายเป็นบัตรตลอดชีวิตหรือไม่?","ไม่ เพราะต้องยังไม่หมดอายุในวันอายุครบ 70 ปี"]]},{"lesson":"idcard-6-ตรี","title":"ม.6 ตรี • บัตรหมดอายุ: 60 วันก่อนและหลัง","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nเมื่อบัตรหมดอายุ ให้ยื่นคำขอมีบัตรใหม่ต่อพนักงานเจ้าหน้าที่ภายใน 60 วันนับแต่วันที่บัตรเดิมหมดอายุ\n\n🟢 เงื่อนไขที่มักออกสอบ\nกฎหมายอนุญาตให้ยื่นล่วงหน้าได้ภายในช่วง 60 วันก่อนบัตรหมดอายุ\n\n🟣 จุดที่มักสับสน\n60 วันก่อนคือช่วงที่เลือกยื่นได้ ไม่ใช่หน้าที่ที่ต้องยื่นล่วงหน้า และ 60 วันหลังคือกำหนดยื่น ไม่ใช่การต่ออายุบัตรเดิม\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["ขอทำบัตรก่อนหมดอายุได้เร็วสุดตามกรอบ ม.6 ตรีเมื่อใด?","ภายในช่วง 60 วันก่อนวันที่บัตรเดิมหมดอายุ"],["กรอบยื่นหลังหมดอายุทำให้ใช้บัตรเดิมต่อได้อีก 60 วันหรือไม่?","ไม่ใช่การต่ออายุ เป็นกำหนดยื่นขอบัตรใหม่"]]},{"lesson":"idcard-6-จัตวา","title":"ม.6 จัตวา • บัตรหาย ชำรุด เปลี่ยนชื่อ และย้ายบ้าน","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nยื่นขอมีบัตรใหม่หรือเปลี่ยนบัตร แล้วแต่กรณี ภายใน 60 วันนับจากวันที่บัตรหายหรือถูกทำลาย วันที่ชำรุดในสาระสำคัญ หรือวันที่แก้ไขชื่อตัว ชื่อสกุล หรือทั้งชื่อตัวและชื่อสกุลในทะเบียนบ้าน\n\n🟢 เงื่อนไขที่มักออกสอบ\nผู้ย้ายที่อยู่จะขอเปลี่ยนบัตรก็ได้ การแจ้งย้ายทะเบียนราษฎรกับการเปลี่ยนบัตรเป็นคนละเรื่อง\n\n🟣 จุดที่มักสับสน\nการย้ายที่อยู่เพียงอย่างเดียวไม่ก่อหน้าที่เปลี่ยนบัตรใน 60 วัน อย่าใช้วันตั้งใจเปลี่ยนชื่อแทนวันที่แก้ไขรายการในทะเบียนบ้าน\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["ย้ายที่อยู่อย่างเดียวต้องเปลี่ยนบัตรหรือไม่?","ไม่บังคับตาม ม.6 จัตวา แต่เลือกขอเปลี่ยนได้"],["บัตรชำรุดทุกชนิดเข้า ม.6 จัตวา หรือไม่?","ไม่ มาตรานี้กำหนดให้เป็นการชำรุดในสาระสำคัญ"]]},{"lesson":"idcard-6-เบญจ","title":"ม.6 เบญจ • ใครขยายเวลายื่นคำขอได้","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nหากมีเหตุสมควร รัฐมนตรีมีอำนาจขยายกำหนดเวลาตาม ม.6, ม.6 ตรี หรือ ม.6 จัตวา สำหรับท้องที่ใดหรือบุคคลใดได้ โดยประกาศในราชกิจจานุเบกษา\n\n🟢 เงื่อนไขที่มักออกสอบ\nแยกหน้าที่รับคำขอของพนักงานเจ้าหน้าที่จากอำนาจขยายกำหนดเวลาตามมาตรานี้\n\n🟣 จุดที่มักสับสน\nอย่าเห็นเหตุจำเป็นแล้วสรุปว่ากำหนดขยายเอง ต้องดูประกาศและขอบเขตที่ประกาศครอบคลุม\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["ผู้ใดมีอำนาจขยายกำหนดเวลาตาม ม.6 เบญจ?","รัฐมนตรี โดยต้องประกาศในราชกิจจานุเบกษา"],["กำหนดมาตราใดบ้างที่ขยายได้ตามบทนี้?","ม.6, ม.6 ตรี และ ม.6 จัตวา"]]},{"lesson":"idcard-6-ฉ","title":"ม.6 ฉ • เด็กอายุต่ำกว่า 15 ปี: ใครยื่นคำขอ","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nสำหรับการขอบัตรตาม ม.6 หรือขอมีบัตรใหม่หรือเปลี่ยนบัตรตาม ม.6 จัตวาของผู้มีอายุไม่ถึง 15 ปี ให้บิดา มารดา ผู้ปกครอง หรือผู้รับดูแลเด็กเป็นผู้ยื่น\n\n🟢 เงื่อนไขที่มักออกสอบ\nกฎหมายยังให้เด็กยื่นด้วยตนเองได้ แม้หน้าที่หลักจะกำหนดไว้กับผู้ยื่นแทน\n\n🟣 จุดที่มักสับสน\nเด็กอายุครบ 15 ปีไม่อยู่ในเกณฑ์ไม่ถึง 15 ปี อย่าขยาย ม.6 ฉ ไปถึงกรณีที่มาตราไม่ได้อ้างถึง\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["เด็กอายุ 13 ปีจะยื่นคำขอเองตาม ม.6 ฉ ได้ไหม?","ได้ การกำหนดผู้มีหน้าที่ยื่นแทนไม่ตัดสิทธิเด็กยื่นเอง"],["ข้อสอบอ้าง ม.6 ฉ ใช้กับคำขอตามมาตราใด?","ม.6 และ ม.6 จัตวา ตามที่ระบุไว้ใน ม.6 ฉ"]]},{"lesson":"idcard-11","title":"ม.11 • ยื่นเกินกำหนด: ค่าปรับเป็นพินัย","subject":"บัตรประจำตัวประชาชน","text":"🟠 หลักที่ต้องจำ\nการไม่ยื่นขอมีบัตรหรือขอมีบัตรใหม่หรือเปลี่ยนบัตรภายในกำหนดตามกรณีที่ ม.11 ระบุ อาจมีค่าปรับเป็นพินัยไม่เกิน 100 บาท ไม่ใช่ค่าธรรมเนียมทำบัตร และไม่ใช่ปรับ 100 บาททุกกรณี\n\n🟢 เงื่อนไขที่มักออกสอบ\nตรวจอายุผู้มีหน้าที่ยื่นและบทผู้ยื่นแทนตาม ม.6 ฉ; หากผู้มีอายุไม่ถึง 15 ปียื่นด้วยตนเองแล้ว ผู้มีหน้าที่ยื่นแทนไม่ต้องรับโทษตาม ม.11 วรรคสาม\n\n🟣 จุดที่มักสับสน\nเอกสารกฎหมายเดิมอาจใช้คำว่าโทษปรับ ให้เทียบ พ.ร.บ. ว่าด้วยการปรับเป็นพินัย พ.ศ. 2565 และหนังสือเวียนกรมการปกครองประกอบ\n\nสรุปเพื่อเตรียมสอบ เฉพาะประเด็นที่คัดเลือก • เทียบตัวบทฉบับรวมแก้ไขถึงฉบับที่ 3 และหนังสือเวียนกรมการปกครองเรื่องการปรับเป็นพินัย","cards":[["ค่าปรับเป็นพินัยตาม ม.11 มีเพดานเท่าไร?","ไม่เกิน 100 บาท"],["ถ้าเด็กอายุไม่ถึง 15 ปียื่นเองแล้ว ผู้มีหน้าที่ยื่นแทนต้องรับโทษตาม ม.11 หรือไม่?","ไม่ต้อง ตาม ม.11 วรรคสาม"]]}]
+const idcardSections={"idcard-5":"ผู้ต้องมีบัตรและบัตรครั้งแรก","idcard-6":"ผู้ต้องมีบัตรและบัตรครั้งแรก","idcard-6-ทวิ":"อายุบัตรและการขอบัตรใหม่","idcard-6-ตรี":"อายุบัตรและการขอบัตรใหม่","idcard-6-จัตวา":"การเปลี่ยนบัตรและผู้ยื่น","idcard-6-เบญจ":"การเปลี่ยนบัตรและผู้ยื่น","idcard-6-ฉ":"การเปลี่ยนบัตรและผู้ยื่น","idcard-11":"ความผิดทางพินัย"}
+function missingIdcardLessons(){const ids=new Set(db.books.map(b=>b.lesson));return idcardLessons.filter(b=>!ids.has(b.lesson))}
+function openIdcardCourse(){
+ const rows=missingIdcardLessons().map(b=>({...b,cards:b.cards.map(c=>c.slice())}))
+ if(rows.length){
+  const previousLength=db.books.length
+  db.books.push(...rows)
+  if(!save()){db.books.splice(previousLength);return}
+ }
+ activeGroup=idcardGroup;onlyStars=false;search.value='';groupFilter.value='';home();grid.scrollIntoView?.({block:'start'})
+}
 const readingSources={
+ idcard:['https://pakphayun.phatthalung.police.go.th/wp-content/uploads/2025/04/03%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99.pdf','ฉบับรวมกฤษฎีกา · เผยแพร่โดย สภ.ปากพะยูน'],
  register:[registerPdf,'สำนักบริหารการทะเบียน · กฎหมายฉบับรวม'],
  admin:['https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf','สำเนากฎหมาย · ค้นตามมาตรา'],
  local11:["https://www.ratchakitcha.soc.go.th/DATA/PDF/2551/A/027/96.PDF",'ราชกิจจานุเบกษา · ฉบับที่ 11'],
@@ -180,7 +199,7 @@ function openLocalCourse(){
 }
 const palette=['255,122,22','0,191,146','153,86,255','239,46,94']
 let activeGroup='',onlyStars=false,selectedLine=null
-function groupOf(b){return registrationSections[b.lesson]||localSections[b.lesson]||sections.find(g=>g[2].split(' ').includes(b.lesson))?.[0]||category(b)}
+function groupOf(b){return idcardSections[b.lesson]||registrationSections[b.lesson]||localSections[b.lesson]||sections.find(g=>g[2].split(' ').includes(b.lesson))?.[0]||category(b)}
 function toggleTheme(){let light=document.documentElement.classList.toggle('light');theme.textContent=light?'☾':'☼';try{localStorage.setItem('palad-theme',light?'light':'dark')}catch{}}
 try{if(localStorage.getItem('palad-theme')==='light')toggleTheme()}catch{}
 function tabs(exam){examPage.hidden=!exam;examTab.classList.toggle('active',exam);libTab.classList.toggle('active',!exam)}
@@ -200,12 +219,14 @@ function list(){
  const localStart=order.size
  for(const [i,l] of localLessons.entries())order.set(l.lesson,localStart+i)
  for(const [i,l] of registrationLessons.entries())order.set(l.lesson,localStart+localLessons.length+i)
+ for(const [i,l] of idcardLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+i)
  let books=db.books.map((b,i)=>({b,i})).sort((x,y)=>(order.get(x.b.lesson)??-1)-(order.get(y.b.lesson)??-1))
  for(let item of books){let name=category(item.b);if(!collections.has(name))collections.set(name,[]);collections.get(name).push(item)}
  totalGroups.textContent=collections.size;totalBooks.textContent=db.books.length;totalCards.textContent=db.books.reduce((n,b)=>n+b.cards.length,0)
  let query=search.value.trim().toLowerCase(),detail=!!(activeGroup||onlyStars||query||groupFilter.value)
  backShelf.hidden=!detail;localStarter.hidden=detail||!missingLocalLessons().length
  registerStarter.hidden=detail||!missingRegisterLessons().length
+ idcardStarter.hidden=detail||!missingIdcardLessons().length
  function tile(title,sub,info,idx,fn){
  let el=label('button','','topic');el.style.setProperty('--tone',palette[idx%4])
  let head=label('div','','topicHead'),ico=label('span','⚖︎','seal')
@@ -268,7 +289,7 @@ function layoutText(){
  })
 }
 function read(i){book=db.books[i];if(!book)return;if(!onlyStars&&!search.value)activeGroup=category(book);accountArea.hidden=true;db.visited=true;tabs(false);refs.hidden=!book.lesson;db.last=i;shelf.hidden=true;reader.hidden=false
- const source=readingSources[Object.hasOwn(registrationSections,book.lesson)?'register':book.lesson==='local-12'?'local13':Object.hasOwn(localSections,book.lesson)?'local11':'admin'];readingSource.href=source[0];readingSource.textContent=source[1];
+ idcardFineSource.hidden=book.lesson!=='idcard-11';const source=readingSources[Object.hasOwn(idcardSections,book.lesson)?'idcard':Object.hasOwn(registrationSections,book.lesson)?'register':book.lesson==='local-12'?'local13':Object.hasOwn(localSections,book.lesson)?'local11':'admin'];readingSource.href=source[0];readingSource.textContent=source[1];
  let parts=book.title.split(' • ');sectionName.textContent=parts.length>1?parts.shift().replace(/^ม\./,'มาตรา '):'บทเรียน'
  heading.textContent=parts.join(' • ');subjectName.textContent=[...new Set([lawName(category(book)),groupOf(book)])].join(' · ');starInfo()
  notes.value=book.note||'';noteFeedback.textContent='บันทึกอัตโนมัติ';layoutText()
@@ -294,7 +315,7 @@ function category(b){
  if(name===localLawGroup||simple.replace(/(?:พระพุทธศักราช|พ\.ศ\.)(2457|๒๔๕๗)$/,'')==='ลักษณะปกครองท้องที่')return localLawGroup
  return simple===lawGroup?lawGroup:name||(b.demo?'ตัวอย่างเดิม':'ทั่วไป')
 }
-function lawName(name){return name===registrationGroup?"พระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534":name===localLawGroup?'พระราชบัญญัติลักษณะปกครองท้องที่ พ.ศ. 2457':name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
+function lawName(name){return name===idcardGroup?'พระราชบัญญัติบัตรประจำตัวประชาชน พ.ศ. 2526':name===registrationGroup?"พระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534":name===localLawGroup?'พระราชบัญญัติลักษณะปกครองท้องที่ พ.ศ. 2457':name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
 function groups(){
  groupFilter.replaceChildren(new Option('ทุกเล่ม',''));subjects.replaceChildren()
  for(const x of new Set([lawGroup,'การปกครองท้องที่','งานทะเบียน','วิธีปฏิบัติราชการทางปกครอง','กฎหมายอื่น',...db.books.map(category)])){
@@ -615,10 +636,17 @@ function restoreExam20Link(){
  return true
 }
 function clearExam20Link(){
- if(isExamLink())history.replaceState(history.state,'',location.pathname+location.search)
+ if(isExamLink()||location.hash==='#law-idcard')history.replaceState(history.state,'',location.pathname+location.search)
 }
-if(!restoreExam20Link())home()
-window.addEventListener('hashchange',restoreExam20Link)
+function restoreIdcardLink(){
+ if(location.hash!=='#law-idcard')return false
+ activeGroup=db.books.some(b=>category(b)===idcardGroup)?idcardGroup:''
+ onlyStars=false;search.value='';groupFilter.value='';home()
+ requestAnimationFrame(()=>{if(location.hash==='#law-idcard'&&!shelf.hidden)(activeGroup===idcardGroup?grid:idcardStarter).scrollIntoView({block:'start'})})
+ return true
+}
+if(!restoreExam20Link()&&!restoreIdcardLink())home()
+window.addEventListener('hashchange',()=>{if(!restoreExam20Link())restoreIdcardLink()})
 </script>
 <script>
 ;(()=>{
