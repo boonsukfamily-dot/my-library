@@ -150,8 +150,8 @@ function toggleTheme(){let light=document.documentElement.classList.toggle('ligh
 try{if(localStorage.getItem('palad-theme')==='light')toggleTheme()}catch{}
 function tabs(exam){examPage.hidden=!exam;examTab.classList.toggle('active',exam);libTab.classList.toggle('active',!exam)}
 function openExams(){accountArea.hidden=true;tabs(true);reader.hidden=shelf.hidden=true;refreshStudy();examPane(0);window.scrollTo(0,0)}
-function libraryPage(){activeGroup='';onlyStars=false;search.value='';groupFilter.value='';home()}
-function showStars(){onlyStars=!onlyStars;activeGroup='';search.value='';home()}
+function libraryPage(){clearExam20Link();activeGroup='';onlyStars=false;search.value='';groupFilter.value='';home()}
+function showStars(){clearExam20Link();onlyStars=!onlyStars;activeGroup='';search.value='';home()}
 function searchAll(){onlyStars=false;list()}
 function home(){if(activeGroup&&!db.books.some(b=>category(b)===activeGroup))activeGroup="";if(!reader.hidden&&book)accountArea.hidden=true;tabs(false);groups();reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'';resume.hidden=!db.books.length||!db.visited&&!db.books.some(b=>b.note||b.done||b.scroll);list();refreshStudy()}
 resume.onclick=()=>read(db.last)
@@ -566,7 +566,20 @@ window.addEventListener('visibilitychange',()=>{
  if(testBox.open&&run.at<run.ids.length&&run.answers.length===run.at)practiceStart=Date.now()
  }
 })
-home()
+function restoreExam20Link(){
+ if(location.hash!=='#exam-20')return false
+ openExams()
+ document.getElementById('oldModes').open=true
+ requestAnimationFrame(()=>{
+  if(location.hash==='#exam-20'&&!examPage.hidden)document.getElementById('exam-20').scrollIntoView({block:'start'})
+ })
+ return true
+}
+function clearExam20Link(){
+ if(location.hash==='#exam-20')history.replaceState(history.state,'',location.pathname+location.search)
+}
+if(!restoreExam20Link())home()
+window.addEventListener('hashchange',restoreExam20Link)
 </script>
 <script type="module">
 const $=id=>document.getElementById(id), msg=t=>{$('syncMsg').textContent=t;$('accountToggle').textContent=t==='ซิงก์แล้ว'?'☁ ✓ บัญชี':t.includes('ไม่สำเร็จ')||t.includes('ต่างกัน')?'⚠ บัญชี':'บัญชี'}
@@ -625,7 +638,8 @@ try {
       const useCloud=!first||confirm('ใช้ข้อมูลบนคลาวด์ '+remote.books.length+' บทแทนเครื่องนี้? ระบบเก็บสำเนาก่อนเปลี่ยน กดยกเลิกเพื่อดูตัวเลือกส่งจากเครื่อง')
       if(useCloud){
        localStorage.setItem(key+'-before-sync',current)
-       localStorage.setItem(key,last);db=remote;home()
+       localStorage.setItem(key,last);db=remote
+       if(location.hash==='#exam-20'&&!examPage.hidden){refreshStudy();if(pane)examPane(pane)}else home()
       }else if(!confirm('แทนที่ข้อมูลบนคลาวด์ด้วยข้อมูลเครื่องนี้ทั้งหมด?'))return pause('เก็บในเครื่อง')
       else localStorage.setItem(key+'-before-sync',last)
      }
