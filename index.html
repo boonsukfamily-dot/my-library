@@ -88,6 +88,11 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
  <button class="main" type="button" onclick="openProcedureCourse()">เปิดเล่มวิธีปฏิบัติราชการทางปกครอง</button>
  <a href="#exam-procedure">ทำข้อสอบชุด 05</a>
 </div>
+<div id="informationStarter" class="coach" style="margin:14px 0" hidden>
+<div class="row"><b>เล่ม 06 · พ.ร.บ. ข้อมูลข่าวสารของราชการ พ.ศ. 2540</b></div>
+<p class="hint">8 บท · 16 บัตรคำ · เปิดเผย ขอข้อมูล ร้องเรียน อุทธรณ์ และข้อมูลส่วนบุคคล</p>
+<button class="main" type="button" onclick="openInformationCourse()">เปิดเล่มข้อมูลข่าวสารของราชการ</button>
+</div>
 <details id="tools"><summary>กรองตามเล่มและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="activeGroup=this.value;searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden><nav id="examNav"><button class="main" onclick="examPane(0)">ทำข้อสอบ</button><button onclick="examPane(1)">สถิติ</button><button onclick="examPane(2)">ทบทวน</button><button onclick="examPane(3)">กฎเหล็ก</button><button onclick="examPane(4)">ตั้งค่า</button></nav>
 <div id="analytics" hidden></div><div id="examStart">
 <div class="coach"><div class="row"><b>◎ ฝึกตามเป้าหมาย</b><small id="todayText"></small></div><progress id="dayBar"></progress>
@@ -142,7 +147,7 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 <article hidden id="reader"><nav id="lessonNav"><button onclick="home()">← กลับ</button><button onclick="size(-2)">A−</button><button onclick="size(2)">A＋</button><button onclick="edit(true)">แก้ไข</button><button onclick="removeBook()">ลบ</button></nav>
 <div class="banner"><div class="badge"><span id="sectionName"></span><span id="readState"></span></div><button id="star" aria-label="ติดดาวบทเรียน" onclick="toggleStar()">☆</button><h1 id="heading"></h1><small id="subjectName"></small></div>
 <div class="panel"><div class="row"><div><button id="readBtn" onclick="mode(false)">อ่าน</button> <button id="quizBtn" onclick="mode(true)">บัตรคำ</button></div><button id="done" onclick="book.done=!book.done;update();save()"></button></div>
-<div id="reading"><div class="line"></div><div id="paper" tabindex="0"></div><progress id="bar" max="1"></progress><p id="refs" hidden><a id="readingSource" href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" target="_blank" rel="noopener">สำเนากฎหมาย · ค้นตามมาตรา</a> · <a href="https://www.krisdika.go.th/" target="_blank" rel="noopener">ค้นฉบับล่าสุดที่กฤษฎีกา</a><span id="idcardFineSource" hidden> · <a href="https://www.bora.dopa.go.th/wp-content/uploads/2023/11/P_tmt-0309.2-V_31415_DT.pdf" target="_blank" rel="noopener">กรมการปกครอง · การปรับเป็นพินัย</a></span></p></div></div>
+<div id="reading"><div class="line"></div><div id="paper" tabindex="0"></div><progress id="bar" max="1"></progress><p id="refs" hidden><a id="readingSource" href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" target="_blank" rel="noopener">สำเนากฎหมาย · ค้นตามมาตรา</a> · <a href="https://www.krisdika.go.th/" target="_blank" rel="noopener">ค้นฉบับล่าสุดที่กฤษฎีกา</a><span id="idcardFineSource" hidden> · <a href="https://www.bora.dopa.go.th/wp-content/uploads/2023/11/P_tmt-0309.2-V_31415_DT.pdf" target="_blank" rel="noopener">กรมการปกครอง · การปรับเป็นพินัย</a></span><span id="informationExtra" hidden> · <a id="informationExtraLink" target="_blank" rel="noopener"></a></span></p></div></div>
 <div id="notePanel" class="panel"><b>✎ เน้นสี</b><p class="hint" id="markHint">แตะข้อความหนึ่งย่อหน้า แล้วเลือกสีที่ต้องการ</p><div class="tools"><button onclick="markText(0)"><i style="--mark:#ffc53e"></i>สำคัญ</button><button onclick="markText(1)"><i style="--mark:#55df99"></i>ออกสอบ</button><button onclick="markText(2)"><i style="--mark:#ff80b1"></i>ข้อยกเว้น</button><button onclick="markText(3)"><i style="--mark:#76baff"></i>จำ</button><button onclick="markText(-1)">ล้างสี</button></div>
 <hr><b>🗒 โน้ตส่วนตัว</b><textarea id="notes" rows="4" placeholder="จดโน้ตสำหรับบทนี้…" oninput="book.note=this.value;noteFeedback.textContent=save()?'บันทึกในเครื่องแล้ว':'บันทึกไม่สำเร็จ'"></textarea><button class="main" onclick="book.note=notes.value;if(save())noteFeedback.textContent='บันทึกในเครื่องแล้ว'">บันทึกโน้ต</button> <small id="noteFeedback">บันทึกอัตโนมัติ</small></div>
 <div hidden id="review"><p id="count"></p><div id="quiz"></div><nav><button onclick="card()" id="flip">ดูเฉลย</button><button id="nextCard" onclick="pos++;show()">ใบถัดไป →</button></nav><hr><form id="addCard"><input required placeholder="คำถาม" id="question"><textarea required placeholder="คำตอบ" id="answer"></textarea><button class=main>เพิ่มบัตรคำ</button> <button type=button onclick="delCard()">ลบบัตรที่แสดง</button></form></div></article>
@@ -215,7 +220,23 @@ function openProcedureCourse(){
  }
  activeGroup=procedureGroup;onlyStars=false;search.value='';groupFilter.value='';home();grid.scrollIntoView?.({block:'start'})
 }
+const informationGroup="ข้อมูลข่าวสารของราชการ"
+const informationLessons=[{"lesson":"info-7-8","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.7–8 • อะไรต้องพิมพ์ในราชกิจจานุเบกษา","text":"🟠 หลักที่ต้องจำ\nม.7 ครอบคลุมโครงสร้าง อำนาจหน้าที่สำคัญและวิธีดำเนินงาน จุดติดต่อ และหลักเกณฑ์ที่มีสภาพอย่างกฎใช้ทั่วไปต่อเอกชนตาม (4) เป็นต้น\n\n🟢 เงื่อนไขและข้อยกเว้น\nม.8 เจาะจงข้อมูลที่ต้องลงตาม ม.7 (4): ถ้ายังไม่ลง โดยหลักจะใช้ในทางไม่เป็นคุณแก่บุคคลไม่ได้ เว้นแต่เขารู้ข้อมูลนั้นตามจริงมาก่อนเป็นเวลาพอสมควร\n\n🟣 จุดที่มักสับสน\nหนังสือเวียนไม่ได้เข้า ม.7 (4) ทุกฉบับ ให้ดูผลเป็นการทั่วไปต่อเอกชน ไม่ใช่ชื่อเอกสาร\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["ข้อมูลที่ไม่ลงราชกิจจาฯ ทุกชนิดใช้ในทางไม่เป็นคุณไม่ได้ตาม ม.8 ใช่ไหม?","ไม่ ม.8 อ้างเฉพาะข้อมูลตาม ม.7 (4) และมีข้อยกเว้นเมื่อรู้อยู่จริงมาก่อนพอสมควร"],["จะดูที่ใดว่าหน่วยงานรับคำขอข้อมูลที่ไหน?","สถานที่ติดต่อขอข้อมูลหรือคำแนะนำเป็นข้อมูลตาม ม.7 (3)"]]},{"lesson":"info-9","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.9 • ข้อมูลที่ต้องจัดไว้ให้ประชาชนตรวจดู","text":"🟠 หลักที่ต้องจำ\nตัวอย่าง ได้แก่ แผนงานและงบรายจ่ายของปีที่กำลังดำเนินการ คู่มือเจ้าหน้าที่ที่กระทบสิทธิหน้าที่เอกชน และผลพิจารณาที่มีผลโดยตรงต่อเอกชน\n\n🟢 เงื่อนไขและข้อยกเว้น\nผู้ขอไม่จำเป็นต้องมีส่วนได้เสียจึงเข้าตรวจดูหรือขอสำเนาได้ ภายใต้เงื่อนไขกฎหมาย หากเอกสารมีส่วนห้ามเปิดเผยตาม ม.14 หรือ ม.15 ให้ตัดทอนหรือปิดเฉพาะส่วนนั้นแทนการปฏิเสธทั้งฉบับโดยอัตโนมัติ\n\n🟣 จุดที่มักสับสน\nอย่าสลับการจัดไว้ตรวจดูตาม ม.9 กับการต้องลงราชกิจจานุเบกษาตาม ม.7\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["ต้องเป็นผู้รับผลของคำวินิจฉัยเองจึงมีสิทธิขอตรวจตาม ม.9 หรือไม่?","ไม่ต้องมีส่วนได้เสีย แต่ยังต้องตรวจข้อจำกัดและกฎหมายเฉพาะที่เกี่ยวข้อง"],["เอกสารมีข้อมูลที่เปิดไม่ได้เพียงบางส่วน ทำอย่างไร?","ตัดทอนหรือปิดส่วนที่เปิดไม่ได้ แล้วจัดส่วนที่เปิดได้ให้ตรวจ"]]},{"lesson":"info-11-12","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.11–12 • ขอข้อมูลเฉพาะเรื่องและกรณีขอผิดหน่วยงาน","text":"🟠 หลักที่ต้องจำ\nถ้าระบุข้อมูลที่ต้องการได้พอเข้าใจ ให้หน่วยงานผู้รับผิดชอบจัดหาข้อมูลที่มีอยู่แล้วและพร้อมให้ภายในเวลาอันสมควร เว้นแต่ขอมากหรือบ่อยโดยไม่มีเหตุสมควร กฎหมายไม่ได้บังคับให้วิเคราะห์หรือสร้างรายงานใหม่ทุกคำขอ\n\n🟢 เงื่อนไขและข้อยกเว้น\nแนวทางของสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการตามมติ ครม. แยกกรณีพร้อมให้กับกรณีทำไม่เสร็จใน 15 วัน ซึ่งต้องแจ้งผู้ขอภายในกรอบนั้นพร้อมกำหนดแล้วเสร็จ ส่วน ม.12 หากหน่วยที่รับไม่ได้ควบคุมข้อมูล ให้แนะนำผู้ขอโดยไม่ชักช้า; หากหน่วยงานอื่นเป็นผู้จัดทำและระบุห้ามเปิดเผยตามระเบียบ ม.16 ให้ส่งคำขอไปให้หน่วยผู้จัดทำพิจารณา\n\n🟣 จุดที่มักสับสน\nจำแยก 15 วันของแนวทางแจ้งความคืบหน้าออกจากคำว่า ‘เวลาอันสมควร’ ในตัวบท ม.11\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["ม.11 บังคับให้ส่งข้อมูลที่ขอเสร็จทุกกรณีภายใน 15 วันหรือไม่?","ไม่ ตัวบทให้จัดหาภายในเวลาอันสมควร ส่วน 15 วันเป็นกรอบแจ้งผู้ขอเมื่อยังทำไม่เสร็จตามแนวทาง"],["รับคำขอข้อมูลที่หน่วยอื่นทำและระบุห้ามเปิดตามระเบียบ ม.16 ต้องทำอย่างไร?","ส่งคำขอให้หน่วยงานผู้จัดทำพิจารณาเพื่อมีคำสั่งตาม ม.12 วรรคสอง"]]},{"lesson":"info-13","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.13 • ร้องเรียนเมื่อไม่จัดให้ตรวจหรือดำเนินการล่าช้า","text":"🟠 หลักที่ต้องจำ\nการไม่พิมพ์ตาม ม.7 ไม่จัดให้ตรวจตาม ม.9 ไม่จัดหาให้ตาม ม.11 หรือปฏิบัติช้าและไม่อำนวยความสะดวกโดยไม่มีเหตุอันสมควร เป็นตัวอย่างเหตุร้องเรียนต่อคณะกรรมการข้อมูลข่าวสารของราชการ\n\n🟢 เงื่อนไขและข้อยกเว้น\nคณะกรรมการต้องพิจารณาใน 30 วันนับแต่รับคำร้องเรียน ถ้าจำเป็นต้องขยาย ให้แสดงเหตุผลและรวมแล้วไม่เกิน 60 วัน\n\n🟣 จุดที่มักสับสน\nหนังสือสั่งไม่เปิดเผยหรือไม่รับฟังคำคัดค้าน ให้ดูช่องทางอุทธรณ์ตาม ม.18 ส่วนคำสั่งไม่แก้ข้อมูลส่วนบุคคลให้ใช้ ม.25 ไม่ใช่เอากำหนดร้องเรียนไปแทน\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["หน่วยงานเงียบและล่าช้า ยังไม่มีคำสั่งไม่เปิดเผย ควรเริ่มดูมาตราใด?","ม.13 ช่องทางร้องเรียนเรื่องความล่าช้าหรือไม่จัดหา"],["60 วันคือเวลาขยายเพิ่มจาก 30 วันหรือเวลารวม?","เวลารวมไม่เกิน 60 วัน โดยการขยายต้องมีความจำเป็นและแสดงเหตุผล"]]},{"lesson":"info-14-16","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.14–16 • ห้ามเปิดเผย กับอาจสั่งไม่เปิดเผย","text":"🟠 หลักที่ต้องจำ\nม.14 ห้ามเปิดเผยข้อมูลที่อาจทำให้สถาบันพระมหากษัตริย์เสียหาย ส่วน ม.15 ให้อาจสั่งไม่เปิดเผยในประเภทที่กฎหมายกำหนด ต้องคำนึงถึงการทำหน้าที่ตามกฎหมาย ประโยชน์สาธารณะ และประโยชน์เอกชนที่เกี่ยวข้องร่วมกัน\n\n🟢 เงื่อนไขและข้อยกเว้น\nตัวอย่าง ม.15 คือข้อมูลที่เปิดแล้วทำให้การบังคับใช้กฎหมายเสื่อมประสิทธิภาพ หรือรายงานแพทย์และข้อมูลส่วนบุคคลที่การเปิดจะรุกล้ำสิทธิส่วนบุคคลโดยไม่สมควร คำสั่งไม่เปิดเผยต้องบอกประเภทข้อมูลและเหตุผล\n\n🟣 จุดที่มักสับสน\nความเห็นหรือคำแนะนำภายในตาม ม.15 (3) ไม่รวมรายงานข้อเท็จจริงหรือข้อมูลที่นำมาใช้ทำความเห็นนั้นตามที่มาตรานี้ระบุ อย่าเหมาว่าทั้งแฟ้มปิดได้เพราะเป็นเอกสารภายใน\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["ม.14 กับ ม.15 ใช้หลักเหมือนกันไหม?","ไม่ ม.14 เป็นบทห้าม ส่วน ม.15 ใช้ดุลพินิจตามประเภทและประโยชน์ที่เกี่ยวข้อง"],["สั่งไม่เปิดเผยโดยระบุเลขมาตราอย่างเดียวเพียงพอไหม?","ไม่ ต้องระบุประเภทข้อมูลและบอกเหตุที่เปิดเผยไม่ได้ด้วย"]]},{"lesson":"info-17","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.17 • สิทธิคัดค้านเมื่อการเปิดเผยกระทบผู้มีส่วนได้เสีย","text":"🟠 หลักที่ต้องจำ\nถ้าเจ้าหน้าที่เห็นว่าการเปิดเผยอาจกระทบประโยชน์ได้เสียของบุคคล ให้แจ้งเพื่อให้คัดค้านเป็นหนังสือถึงเจ้าหน้าที่ผู้รับผิดชอบ และให้เวลาคัดค้านไม่น้อยกว่า 15 วันนับแต่รับแจ้ง\n\n🟢 เงื่อนไขและข้อยกเว้น\nถ้ามีคำคัดค้าน ต้องพิจารณาและแจ้งผลโดยไม่ชักช้า ถ้าสั่งไม่รับฟัง ยังเปิดเผยไม่ได้จนกว่าจะพ้นกำหนดอุทธรณ์ หรือจนกว่าคณะกรรมการวินิจฉัยฯ จะมีคำวินิจฉัยให้เปิดเผยในกรณีที่มีอุทธรณ์\n\n🟣 จุดที่มักสับสน\n15 วันใน ม.17 เป็นขั้นต่ำที่ให้คัดค้าน ไม่ใช่กรอบยื่นอุทธรณ์ตาม ม.18\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["กำหนดให้คัดค้านใน 10 วันนับแต่รับแจ้งได้หรือไม่?","ไม่ได้ ม.17 ให้เวลาไม่น้อยกว่า 15 วัน"],["เมื่อไม่รับฟังคำคัดค้านแล้วเปิดเผยทันทีได้หรือไม่?","ไม่ได้ ต้องรอตาม ม.17 วรรคสาม"]]},{"lesson":"info-18","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.18 และ ม.40 (เล่ม 05) • ยื่นอุทธรณ์ให้ถูกที่และนับจากวันรับแจ้ง","text":"🟠 หลักที่ต้องจำ\nคำสั่งไม่เปิดเผยตาม ม.14 หรือ ม.15 และคำสั่งไม่รับฟังคำคัดค้านตาม ม.17 อุทธรณ์ภายใน 15 วันจากได้รับแจ้งคำสั่ง โดยยื่นต่อคณะกรรมการข้อมูลข่าวสารของราชการ แต่ผู้วินิจฉัยคือคณะกรรมการวินิจฉัยการเปิดเผยข้อมูลข่าวสาร\n\n🟢 เงื่อนไขและข้อยกเว้น\nถ้าไม่ได้แจ้งสิทธิและหลักเกณฑ์อุทธรณ์ครบ ให้พิจารณา ม.40 แห่ง พ.ร.บ. วิธีปฏิบัติราชการทางปกครองประกอบ: หากแจ้งใหม่ให้นับใหม่จากวันที่ได้รับแจ้งหลักเกณฑ์; หากไม่แจ้งใหม่และระยะเดิมสั้นกว่าหนึ่งปี ให้ขยายเป็นหนึ่งปีจากได้รับคำสั่ง\n\n🟣 จุดที่มักสับสน\nม.40 ช่วยเรื่องการนับเวลาเมื่อแจ้งไม่ครบ ไม่ได้เปลี่ยนผู้รับอุทธรณ์พิเศษตาม ม.18 ไปเป็นผู้ทำคำสั่ง\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["ใครรับหนังสืออุทธรณ์ ใครวินิจฉัย?","ยื่นต่อคณะกรรมการข้อมูลข่าวสารของราชการ ผู้วินิจฉัยคือคณะกรรมการวินิจฉัยการเปิดเผยข้อมูลข่าวสาร"],["15 วันของการอุทธรณ์ตาม ม.18 ตามปกติเริ่มจากอะไร?","วันที่ได้รับแจ้งคำสั่ง ไม่ใช่วันที่ลงนามหรือวันที่ยื่นขอข้อมูล"]]},{"lesson":"info-23-25","subject":"ข้อมูลข่าวสารของราชการ","title":"ม.23–25 • ขอข้อมูลของตัวเอง แก้ไข และอุทธรณ์","text":"🟠 หลักที่ต้องจำ\nม.23 วางหน้าที่ดูแลระบบข้อมูลส่วนบุคคล เช่น ตรวจความถูกต้องและรักษาความปลอดภัย ส่วน ม.24 โดยหลักไม่เปิดข้อมูลส่วนบุคคลให้คนอื่นหรือหน่วยงานอื่นโดยไม่มีความยินยอมเป็นหนังสือล่วงหน้าหรือขณะเปิดเผย เว้นแต่เข้าเงื่อนไขที่มาตราระบุ\n\n🟢 เงื่อนไขและข้อยกเว้น\nม.25 ให้บุคคลยื่นคำขอเป็นหนังสือเพื่อตรวจดูหรือรับสำเนาข้อมูลส่วนของตนตามเงื่อนไข และยื่นหนังสือขอแก้ไข เปลี่ยนแปลง หรือลบส่วนที่ไม่ถูกต้องได้ ถ้าหน่วยงานไม่ยอมแก้ ให้ยื่นอุทธรณ์ต่อคณะกรรมการข้อมูลข่าวสารของราชการ ภายใน 30 วันนับแต่ได้รับแจ้งคำสั่ง เพื่อให้คณะกรรมการวินิจฉัยฯ พิจารณา\n\n🟣 จุดที่มักสับสน\nสิทธิขอข้อมูลของตนไม่ใช่สิทธิขอแฟ้มข้อมูลของคนอื่น และกรอบ 30 วันตาม ม.25 ไม่ใช่ 15 วันตาม ม.18\n\nสรุปเฉพาะประเด็นเตรียมสอบ • ตรวจจากตัวบท พ.ศ. 2540 และแนวทางสำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ","cards":[["หน่วยงานมีคำสั่งไม่แก้ข้อมูลส่วนบุคคล ให้ใช้กรอบใด?","30 วันนับแต่ได้รับแจ้งคำสั่งตาม ม.25 วรรคสี่"],["ขอให้หน่วยงานแนบหมายเหตุว่าตนเคยยื่นขอแก้ได้หรือไม่?","ได้ เจ้าของข้อมูลมีสิทธิขอให้หมายเหตุคำขอไว้กับส่วนที่เกี่ยวข้องตาม ม.25"]]}]
+const informationSections={"info-7-8":"ช่องทางเปิดเผย","info-9":"ช่องทางเปิดเผย","info-11-12":"ช่องทางเปิดเผย","info-13":"ร้องเรียนและอุทธรณ์","info-14-16":"ข้อจำกัดการเปิดเผย","info-17":"ร้องเรียนและอุทธรณ์","info-18":"ร้องเรียนและอุทธรณ์","info-23-25":"ข้อมูลส่วนบุคคล"}
+const informationPages={"info-7-8":3,"info-9":3,"info-11-12":4,"info-13":5,"info-14-16":6,"info-17":7,"info-18":7,"info-23-25":8}
+const informationExtras={"info-11-12":["https://oic.go.th/web2017/government11.htm","สขร. · แนวทาง ม.11"],"info-17":["https://www.oic.go.th/web2017/procedures_disclosure_information.htm","สขร. · ขั้นตอนคัดค้าน"],"info-18":["https://www.oic.go.th/web2017/procedures_disclosure_information.htm","สขร. · ขั้นตอนอุทธรณ์"]}
+function missingInformationLessons(){const ids=new Set(db.books.map(b=>b.lesson));return informationLessons.filter(b=>!ids.has(b.lesson))}
+function openInformationCourse(){
+ const rows=missingInformationLessons().map(b=>({...b,cards:b.cards.map(c=>c.slice())}))
+ if(rows.length){
+  const previousLength=db.books.length
+  db.books.push(...rows)
+  if(!save()){db.books.splice(previousLength);return}
+ }
+ activeGroup=informationGroup;onlyStars=false;search.value='';groupFilter.value='';home();grid.scrollIntoView?.({block:'start'})
+}
 const readingSources={
+ information:['https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER38/DRAWER065/GENERAL/DATA0000/00000025.PDF','สขร. · ตัวบทกฎหมาย'],
  procedure:['https://www.pcd.go.th/wp-content/uploads/2025/03/pcdnew-2025-03-19_08-03-42_357887.pdf','สำนักงานศาลปกครอง · ตัวบทฉบับรวม'],
  idcard:['https://pakphayun.phatthalung.police.go.th/wp-content/uploads/2025/04/03%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99.pdf','ฉบับรวมกฤษฎีกา · เผยแพร่โดย สภ.ปากพะยูน'],
  register:[registerPdf,'สำนักบริหารการทะเบียน · กฎหมายฉบับรวม'],
@@ -235,7 +256,7 @@ function openLocalCourse(){
 }
 const palette=['255,122,22','0,191,146','153,86,255','239,46,94']
 let activeGroup='',onlyStars=false,selectedLine=null
-function groupOf(b){return procedureSections[b.lesson]||idcardSections[b.lesson]||registrationSections[b.lesson]||localSections[b.lesson]||sections.find(g=>g[2].split(' ').includes(b.lesson))?.[0]||category(b)}
+function groupOf(b){return informationSections[b.lesson]||procedureSections[b.lesson]||idcardSections[b.lesson]||registrationSections[b.lesson]||localSections[b.lesson]||sections.find(g=>g[2].split(' ').includes(b.lesson))?.[0]||category(b)}
 function toggleTheme(){let light=document.documentElement.classList.toggle('light');theme.textContent=light?'☾':'☼';try{localStorage.setItem('palad-theme',light?'light':'dark')}catch{}}
 try{if(localStorage.getItem('palad-theme')==='light')toggleTheme()}catch{}
 function tabs(exam){examPage.hidden=!exam;examTab.classList.toggle('active',exam);libTab.classList.toggle('active',!exam)}
@@ -257,6 +278,7 @@ function list(){
  for(const [i,l] of registrationLessons.entries())order.set(l.lesson,localStart+localLessons.length+i)
  for(const [i,l] of idcardLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+i)
  for(const [i,l] of procedureLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+idcardLessons.length+i)
+ for(const [i,l] of informationLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+idcardLessons.length+procedureLessons.length+i)
  let books=db.books.map((b,i)=>({b,i})).sort((x,y)=>(order.get(x.b.lesson)??-1)-(order.get(y.b.lesson)??-1))
  for(let item of books){let name=category(item.b);if(!collections.has(name))collections.set(name,[]);collections.get(name).push(item)}
  totalGroups.textContent=collections.size;totalBooks.textContent=db.books.length;totalCards.textContent=db.books.reduce((n,b)=>n+b.cards.length,0)
@@ -265,6 +287,7 @@ function list(){
  registerStarter.hidden=detail||!missingRegisterLessons().length
  idcardStarter.hidden=detail||!missingIdcardLessons().length
  procedureStarter.hidden=detail||!missingProcedureLessons().length
+ informationStarter.hidden=detail||!missingInformationLessons().length
  function tile(title,sub,info,idx,fn){
  let el=label('button','','topic');el.style.setProperty('--tone',palette[idx%4])
  let head=label('div','','topicHead'),ico=label('span','⚖︎','seal')
@@ -329,7 +352,7 @@ function layoutText(){
  })
 }
 function read(i){book=db.books[i];if(!book)return;if(!onlyStars&&!search.value)activeGroup=category(book);accountArea.hidden=true;db.visited=true;tabs(false);refs.hidden=!book.lesson;db.last=i;shelf.hidden=true;reader.hidden=false
- idcardFineSource.hidden=book.lesson!=='idcard-11';const hasProcedure=Object.hasOwn(procedurePages,book.lesson);const source=readingSources[hasProcedure?'procedure':Object.hasOwn(idcardSections,book.lesson)?'idcard':Object.hasOwn(registrationSections,book.lesson)?'register':book.lesson==='local-12'?'local13':Object.hasOwn(localSections,book.lesson)?'local11':'admin'];readingSource.href=source[0]+(hasProcedure?'#page='+procedurePages[book.lesson]:'');readingSource.textContent=source[1];
+ idcardFineSource.hidden=book.lesson!=='idcard-11';const hasProcedure=Object.hasOwn(procedurePages,book.lesson);const isInfo=Object.hasOwn(informationSections,book.lesson);const more=Object.hasOwn(informationExtras,book.lesson)?informationExtras[book.lesson]:null;informationExtra.hidden=!more;if(more){informationExtraLink.href=more[0];informationExtraLink.textContent=more[1]}const source=readingSources[isInfo?'information':hasProcedure?'procedure':Object.hasOwn(idcardSections,book.lesson)?'idcard':Object.hasOwn(registrationSections,book.lesson)?'register':book.lesson==='local-12'?'local13':Object.hasOwn(localSections,book.lesson)?'local11':'admin'];readingSource.href=source[0]+(isInfo?'#page='+informationPages[book.lesson]:hasProcedure?'#page='+procedurePages[book.lesson]:'');readingSource.textContent=source[1];
  let parts=book.title.split(' • ');sectionName.textContent=parts.length>1?parts.shift().replace(/^ม\./,'มาตรา '):'บทเรียน'
  heading.textContent=parts.join(' • ');subjectName.textContent=[...new Set([lawName(category(book)),groupOf(book)])].join(' · ');starInfo()
  notes.value=book.note||'';noteFeedback.textContent='บันทึกอัตโนมัติ';layoutText()
@@ -355,7 +378,7 @@ function category(b){
  if(name===localLawGroup||simple.replace(/(?:พระพุทธศักราช|พ\.ศ\.)(2457|๒๔๕๗)$/,'')==='ลักษณะปกครองท้องที่')return localLawGroup
  return simple===lawGroup?lawGroup:name||(b.demo?'ตัวอย่างเดิม':'ทั่วไป')
 }
-function lawName(name){return name===procedureGroup?"พระราชบัญญัติวิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539":name===idcardGroup?'พระราชบัญญัติบัตรประจำตัวประชาชน พ.ศ. 2526':name===registrationGroup?"พระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534":name===localLawGroup?'พระราชบัญญัติลักษณะปกครองท้องที่ พ.ศ. 2457':name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
+function lawName(name){return name===informationGroup?"พระราชบัญญัติข้อมูลข่าวสารของราชการ พ.ศ. 2540":name===procedureGroup?"พระราชบัญญัติวิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539":name===idcardGroup?'พระราชบัญญัติบัตรประจำตัวประชาชน พ.ศ. 2526':name===registrationGroup?"พระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534":name===localLawGroup?'พระราชบัญญัติลักษณะปกครองท้องที่ พ.ศ. 2457':name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
 function groups(){
  groupFilter.replaceChildren(new Option('ทุกเล่ม',''));subjects.replaceChildren()
  for(const x of new Set([lawGroup,'การปกครองท้องที่','งานทะเบียน','วิธีปฏิบัติราชการทางปกครอง','กฎหมายอื่น',...db.books.map(category)])){
@@ -676,7 +699,7 @@ function restoreExam20Link(){
  return true
 }
 function clearExam20Link(){
- if(isExamLink()||['#law-idcard','#law-procedure'].includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
+ if(isExamLink()||['#law-idcard','#law-procedure','#law-information'].includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
 }
 function restoreIdcardLink(){
  if(location.hash!=='#law-idcard')return false
@@ -694,8 +717,17 @@ function restoreProcedureLink(){
  })
  return true
 }
-if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink())home()
-window.addEventListener('hashchange',()=>{if(!restoreExam20Link()&&!restoreIdcardLink())restoreProcedureLink()})
+function restoreInformationLink(){
+ if(location.hash!=='#law-information')return false
+ activeGroup=missingInformationLessons().length?'':informationGroup
+ onlyStars=false;search.value='';groupFilter.value='';home()
+ requestAnimationFrame(()=>{
+  if(location.hash==='#law-information'&&!shelf.hidden)(activeGroup===informationGroup?grid:informationStarter).scrollIntoView({block:'start'})
+ })
+ return true
+}
+if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink()&&!restoreInformationLink())home()
+window.addEventListener('hashchange',()=>{if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink())restoreInformationLink()})
 </script>
 <script>
 ;(()=>{
