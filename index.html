@@ -94,6 +94,11 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 <button class="main" type="button" onclick="openInformationCourse()">เปิดเล่มข้อมูลข่าวสารของราชการ</button>
 <a href="#exam-information">ทำข้อสอบชุด 06</a>
 </div>
+<div id="liabilityStarter" class="coach" style="margin:14px 0" hidden>
+<div class="row"><b>เล่ม 07 · พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539</b></div>
+<p class="hint">8 บท · 16 บัตรคำ · ใครต้องรับผิด เรียกชดใช้ได้เมื่อไร และเริ่มนับอายุความจากวันไหน</p>
+<button class="main" type="button" onclick="openLiabilityCourse()">เปิดเล่มความรับผิดทางละเมิดของเจ้าหน้าที่</button>
+</div>
 <details id="tools"><summary>กรองตามเล่มและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="activeGroup=this.value;searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden><nav id="examNav"><button class="main" onclick="examPane(0)">ทำข้อสอบ</button><button onclick="examPane(1)">สถิติ</button><button onclick="examPane(2)">ทบทวน</button><button onclick="examPane(3)">กฎเหล็ก</button><button onclick="examPane(4)">ตั้งค่า</button></nav>
 <div id="analytics" hidden></div><div id="examStart">
 <div class="coach"><div class="row"><b>◎ ฝึกตามเป้าหมาย</b><small id="todayText"></small></div><progress id="dayBar"></progress>
@@ -243,7 +248,23 @@ function openInformationCourse(){
  }
  activeGroup=informationGroup;onlyStars=false;search.value='';groupFilter.value='';home();grid.scrollIntoView?.({block:'start'})
 }
+const liabilityGroup="ความรับผิดทางละเมิดของเจ้าหน้าที่"
+const liabilityLessons=[{"lesson":"liability-4","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.4 • ใครคือเจ้าหน้าที่และหน่วยงานของรัฐ","text":"🟠 หลักที่ต้องจำ\nดูสถานะตามนิยามก่อนพิจารณาว่าการกระทำอยู่ในหน้าที่หรือไม่ เจ้าหน้าที่ไม่ได้หมายถึงข้าราชการเท่านั้น แต่รวมพนักงาน ลูกจ้าง และผู้ปฏิบัติงานประเภทอื่น รวมถึงผู้ได้รับแต่งตั้งเป็นกรรมการ\n\n🟢 เงื่อนไขและข้อยกเว้น\nราชการส่วนภูมิภาคและส่วนท้องถิ่นอยู่ในนิยาม ส่วนหน่วยงานอื่นตามท้าย ม.4 ต้องมีพระราชกฤษฎีกากำหนด ตัวอย่าง: ฉบับที่ 32 พ.ศ. 2569 เพิ่มสภาการสาธารณสุขชุมชน มีผล 25 พ.ย. 2569 เป็นการเพิ่มหน่วยงานด้วยพระราชกฤษฎีกา ไม่ใช่แก้ตัว พ.ร.บ.\n\n🟣 จุดที่มักสับสน\nโจทย์ระบุว่าเป็นลูกจ้าง ไม่ใช่เหตุให้ตัดออกจากนิยามทันที ต้องพิจารณางานที่ทำในเหตุการณ์ต่อ\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["กรรมการที่ได้รับแต่งตั้งถูกตัดออกจากนิยามเจ้าหน้าที่หรือไม่?","ไม่ ม.4 ครอบคลุมการแต่งตั้งเป็นกรรมการหรือฐานะอื่นด้วย"],["จะตรวจการเพิ่มหน่วยงานตามนิยามท้าย ม.4 จากอะไร?","ดูพระราชกฤษฎีกาที่ประกาศและมีผลใช้บังคับ ไม่ใช้เพียงข่าวอนุมัติร่าง"]]},{"lesson":"liability-5-6","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.5–6 • ประชาชนต้องเรียกร้องจากใคร","text":"🟠 หลักที่ต้องจำ\nถ้าเจ้าหน้าที่ทำละเมิดในการปฏิบัติหน้าที่ ผู้เสียหายฟ้องหน่วยงานที่รับผิดโดยตรงได้ แต่ฟ้องเจ้าหน้าที่โดยตรงตาม ม.5 ไม่ได้ หากเจ้าหน้าที่ไม่สังกัดหน่วยงานของรัฐแห่งใด ให้ถือว่ากระทรวงการคลังเป็นหน่วยงานที่รับผิด\n\n🟢 เงื่อนไขและข้อยกเว้น\nถ้านอกหน้าที่ ให้เจ้าหน้าที่รับผิดเฉพาะตัวตาม ม.6 ผู้เสียหายฟ้องเจ้าหน้าที่ได้ แต่ฟ้องหน่วยงานไม่ได้ตามมาตรานี้\n\n🟣 จุดที่มักสับสน\nรถราชการหรือเวลาราชการไม่ใช่คำตอบในตัวเอง ให้ดูภารกิจจริง: ขับรถไปส่งเอกสารตามที่ได้รับมอบหมาย กับเอารถไปธุระส่วนตัว เป็นข้อเท็จจริงคนละแบบ\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["ถ้าประมาทร้ายแรงขณะปฏิบัติหน้าที่ ผู้เสียหายเปลี่ยนไปฟ้องเจ้าหน้าที่ตาม ม.5 ได้ไหม?","ไม่ได้ ความร้ายแรงเป็นประเด็นเรียกชดใช้ภายในตาม ม.8 ไม่เปลี่ยนคู่กรณีของผู้เสียหายตาม ม.5"],["ถ้าผู้ทำละเมิดในหน้าที่เป็นเจ้าหน้าที่ไม่สังกัดหน่วยงานใด ใครรับผิดตาม ม.5?","ให้ถือว่ากระทรวงการคลังเป็นหน่วยงานที่ต้องรับผิด"]]},{"lesson":"liability-7","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.7 • เมื่อฟ้องผิดฝ่าย นับหกเดือนจากวันไหน","text":"🟠 หลักที่ต้องจำ\nหน่วยงานหรือเจ้าหน้าที่ที่ถูกฟ้องและเห็นว่าอีกฝ่ายอาจต้องรับผิดหรือต้องร่วมรับผิด ขอให้ศาลที่พิจารณาคดีเรียกอีกฝ่ายเข้ามาเป็นคู่ความได้\n\n🟢 เงื่อนไขและข้อยกเว้น\nถ้าศาลยกฟ้องเพราะฟ้องผู้ที่ไม่ต้องรับผิด และผู้ที่ต้องรับผิดไม่ได้ถูกเรียกเข้าคดี จึงใช้หลักขยายอายุความฟ้องผู้ที่รับผิดออกไปถึง 6 เดือนนับแต่คำพิพากษาถึงที่สุด\n\n🟣 จุดที่มักสับสน\nไม่ใช่ให้เพิ่ม 6 เดือนในทุกคดีที่ยกฟ้อง และไม่เริ่มจากวันฟ้องครั้งแรก\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["ใครเรียกอีกฝ่ายเข้าคดี?","ศาลที่พิจารณาคดี โดยหน่วยงานหรือเจ้าหน้าที่ที่ถูกฟ้องมีสิทธิขอ"],["6 เดือนเริ่มจากคำพิพากษาศาลชั้นต้นเสมอหรือไม่?","ไม่ เริ่มนับจากคำพิพากษาถึงที่สุดเมื่อเข้าเงื่อนไข ม.7"]]},{"lesson":"liability-8","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.8 • รัฐจ่ายแล้ว เรียกคืนจากเจ้าหน้าที่ได้แค่ไหน","text":"🟠 หลักที่ต้องจำ\nเมื่อรัฐรับผิดใช้ค่าสินไหมแทนผู้ทำละเมิด รัฐเรียกชดใช้จากเจ้าหน้าที่ได้เมื่อจงใจหรือประมาทเลินเล่ออย่างร้ายแรง ไม่ใช่เพียงประมาทธรรมดา\n\n🟢 เงื่อนไขและข้อยกเว้น\nจำนวนที่เรียกต้องพิจารณาความร้ายแรงและความเป็นธรรม จึงไม่จำเป็นต้องเต็มยอด หากหน่วยงานหรือระบบงานส่วนรวมบกพร่องให้หักส่วนดังกล่าว และถ้าหลายคนทำละเมิด ให้แยกตามส่วน ไม่ใช้หลักลูกหนี้ร่วม\n\n🟣 จุดที่มักสับสน\nแยกสามคำถาม: ถึงเกณฑ์เรียกหรือยัง? ระบบผิดด้วยไหม? เจ้าหน้าที่แต่ละคนรับผิดส่วนใด?\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["ระบบตรวจสอบของหน่วยงานบกพร่องเป็นเหตุร่วม หักส่วนนี้ได้ตามดุลพินิจหรือไม่?","ต้องหักส่วนความผิดหรือความบกพร่องของหน่วยงานหรือระบบงานส่วนรวมตาม ม.8"],["เจ้าหน้าที่ร่วมทำละเมิดหลายคน รัฐเรียกยอดทั้งหมดจากคนเดียวได้หรือไม่?","ใช้หลักลูกหนี้ร่วมไม่ได้ แต่ละคนรับเฉพาะส่วนตนตาม ม.8"]]},{"lesson":"liability-9","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.9 • หนึ่งปีหลังจ่ายให้ผู้เสียหาย","text":"🟠 หลักที่ต้องจำ\nเมื่อหน่วยงานหรือเจ้าหน้าที่จ่ายค่าสินไหมให้ผู้เสียหายแล้ว สิทธิเรียกให้อีกฝ่ายชดใช้คืนแก่ตนตาม ม.9 มีอายุความ 1 ปีจากวันที่จ่ายให้ผู้เสียหาย\n\n🟢 เงื่อนไขและข้อยกเว้น\nมาตรานี้กำหนดระยะเวลา ไม่ได้สร้างมูลให้เรียกได้ทุกกรณี เช่น ถ้าหน่วยงานเรียกจากเจ้าหน้าที่ ยังต้องดูเงื่อนไข ม.8\n\n🟣 จุดที่มักสับสน\nอย่าสลับวันเกิดเหตุ วันรู้ตัวเจ้าหน้าที่ หรือวันรับแจ้งคำสั่งกับวันจ่ายจริง\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["มีคำสั่งอนุมัติให้จ่าย แต่ยังไม่จ่ายผู้เสียหาย เริ่มนับ ม.9 แล้วหรือไม่?","จุดเริ่มตาม ม.9 คือวันที่จ่ายให้ผู้เสียหาย ไม่ใช่วันอนุมัติ"],["หนึ่งปีของ ม.9 คือเวลาที่ประชาชนต้องยื่นคำขอ ม.11 ใช่ไหม?","ไม่ เป็นอายุความของสิทธิเรียกคืนระหว่างหน่วยงานกับเจ้าหน้าที่หลังจ่ายผู้เสียหาย"]]},{"lesson":"liability-10","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.10 • เมื่อหน่วยงานของรัฐเป็นผู้เสียหาย","text":"🟠 หลักที่ต้องจำ\nใช้เมื่อเจ้าหน้าที่ทำละเมิดต่อหน่วยงานของรัฐ จะเป็นต้นสังกัดหรือหน่วยงานอื่นก็ได้ ถ้าทำในหน้าที่ ให้นำ ม.8 มาใช้โดยอนุโลม ถ้านอกหน้าที่ ตัวบทให้ใช้หลักแพ่งตามที่มาตรานี้อ้างถึง\n\n🟢 เงื่อนไขและข้อยกเว้น\nอายุความตาม ม.10 สำหรับทั้งสองกรณีคือ 2 ปีจากวันที่หน่วยงานรู้ทั้งการละเมิดและตัวเจ้าหน้าที่ผู้จะต้องชดใช้ ข้อยกเว้น: หน่วยงานเห็นว่าไม่ต้องรับผิด แต่กระทรวงการคลังตรวจแล้วเห็นว่าต้องรับผิด ใช้ 1 ปีจากวันที่หน่วยงานออกคำสั่งตามความเห็นนั้น\n\n🟣 จุดที่มักสับสน\nรถของหน่วยงานเสียหายเองไม่ต้องสมมติว่ามีการจ่ายบุคคลภายนอกก่อน ให้เริ่มที่ ม.10 ไม่ใช่ ม.9\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["รู้ว่าของราชการเสียหายจากละเมิดแล้ว แต่ยังไม่รู้ผู้ที่ต้องชดใช้ เริ่มนับ 2 ปีทันทีไหม?","ยัง ต้องรู้ทั้งการละเมิดและรู้ตัวเจ้าหน้าที่ผู้จะต้องชดใช้"],["กระทรวงการคลังเห็นต่างว่าต้องรับผิด หนึ่งปีนับจากวันกระทรวงให้ความเห็นหรือไม่?","ไม่ นับจากวันที่หน่วยงานของรัฐมีคำสั่งตามความเห็นดังกล่าว"]]},{"lesson":"liability-11-14","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.11 และ ม.14 • ใบรับคำขอ 180 วัน และทางไปศาล","text":"🟠 หลักที่ต้องจำ\nผู้เสียหายตาม ม.5 เลือกยื่นคำขอให้หน่วยงานชดใช้ได้ หน่วยงานต้องออกใบรับคำขอและพิจารณาโดยไม่ชักช้า กรอบปกติคือ 180 วันนับจากรับคำขอ หากทำไม่ทันต้องรายงานปัญหาและขออนุมัติรัฐมนตรีที่เกี่ยวข้อง ขยายได้อีกไม่เกิน 180 วัน\n\n🟢 เงื่อนไขและข้อยกเว้น\nเมื่อใช้ทาง ม.11 แล้วไม่พอใจผลที่ได้รับแจ้ง ให้ดูกรอบ 90 วันนับจากรับแจ้งผล และอ่านคู่ ม.14 ซึ่งให้ใช้สิทธิฟ้องศาลปกครองแทนการร้องทุกข์ต่อคณะกรรมการตามชื่อเดิม\n\n🟣 จุดที่มักสับสน\n180 วันคือเวลาพิจารณาของหน่วยงาน ส่วน 90 วันข้างต้นคือกรอบของผู้เสียหายในเส้นทางนี้ ไม่ใช่กรอบเดียวของคดีละเมิดทุกแบบ\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["หน่วยงานจะขยายอีก 180 วันโดยไม่ขออนุมัติได้หรือไม่?","ไม่ได้ ต้องรายงานปัญหาและขออนุมัติรัฐมนตรีเจ้าสังกัด กำกับ หรือควบคุมดูแลตาม ม.11"],["ไม่พอใจผลคำขอตาม ม.11 เมื่ออ่านร่วมกับ ม.14 ใช้สิทธิที่ใด?","ฟ้องต่อศาลปกครอง โดยกรณีได้รับแจ้งผลใช้นับ 90 วันจากวันที่ได้รับแจ้ง"]]},{"lesson":"liability-12-13","subject":"ความรับผิดทางละเมิดของเจ้าหน้าที่","title":"ม.12–13 • คำสั่งให้ชำระเงินและการผ่อน","text":"🟠 หลักที่ต้องจำ\nม.12 ให้อำนาจหน่วยงานที่เสียหายออกคำสั่งให้เจ้าหน้าที่ชำระภายในเวลาที่กำหนด เมื่อเข้ากรณีรัฐจ่ายแทนตาม ม.8 หรือเจ้าหน้าที่ละเมิดต่อหน่วยงานในหน้าที่ตาม ม.10 ประกอบ ม.8\n\n🟢 เงื่อนไขและข้อยกเว้น\nม.13 ให้คณะรัฐมนตรีจัดให้มีระเบียบสำหรับการผ่อนชำระ โดยพิจารณารายได้ ฐานะ ครอบครัวและความรับผิดชอบ รวมถึงพฤติการณ์ของกรณี\n\n🟣 จุดที่มักสับสน\nคำสั่งให้เจ้าหน้าที่จ่ายตาม ม.12 ไม่ใช่คำวินิจฉัยคำขอของผู้เสียหายตาม ม.11 จึงไม่หยิบกำหนด 90 วันของ ม.11 มาตอบอัตโนมัติ ทบทวนเล่ม 05 เรื่องการแจ้งสิทธิและช่องทางโต้แย้งคำสั่งประกอบ\n\nสรุปเฉพาะประเด็นเตรียมสอบ • เทียบตัวบทและแหล่งอ้างอิงท้ายบท","cards":[["ม.12 ให้อำนาจเรียกเงินสำหรับการละเมิดต่อรัฐนอกหน้าที่ทุกกรณีหรือไม่?","ไม่ ม.12 อ้าง ม.10 ประกอบ ม.8 สำหรับเส้นทางนี้ จึงไม่รวมทุกกรณีนอกหน้าที่"],["ม.13 รับประกันว่าเจ้าหน้าที่ผ่อนตามงวดที่เลือกเองได้หรือไม่?","ไม่ การผ่อนเป็นไปตามระเบียบและต้องพิจารณาปัจจัยรายกรณี"]]}]
+const liabilitySections={"liability-4":"ขอบเขตและผู้รับผิด","liability-5-6":"ขอบเขตและผู้รับผิด","liability-7":"ขอบเขตและผู้รับผิด","liability-8":"การเรียกชดใช้และอายุความ","liability-9":"การเรียกชดใช้และอายุความ","liability-10":"การเรียกชดใช้และอายุความ","liability-11-14":"คำขอและคำสั่ง","liability-12-13":"คำขอและคำสั่ง"}
+const liabilityPages={"liability-4":1,"liability-5-6":2,"liability-7":2,"liability-8":2,"liability-9":3,"liability-10":3,"liability-11-14":3,"liability-12-13":3}
+const liabilityExtras={"liability-4":["https://ratchakitcha.soc.go.th/documents/136063.pdf","ราชกิจจานุเบกษา · พระราชกฤษฎีกาฉบับที่ 32"],"liability-11-14":["https://media-api.admincourt.go.th/v1/file/finder?path=%2Fupload%2Fwebcms%2FLawRule%2FLawRule_091220_150247.PDF#page=4","ราชกิจจานุเบกษา · มาตรา 14"]}
+function missingLiabilityLessons(){const ids=new Set(db.books.map(b=>b.lesson));return liabilityLessons.filter(b=>!ids.has(b.lesson))}
+function openLiabilityCourse(){
+ const rows=missingLiabilityLessons().map(b=>({...b,cards:b.cards.map(c=>c.slice())}))
+ if(rows.length){
+  const previousLength=db.books.length
+  db.books.push(...rows)
+  if(!save()){db.books.splice(previousLength);return}
+ }
+ activeGroup=liabilityGroup;onlyStars=false;search.value='';groupFilter.value='';home();grid.scrollIntoView?.({block:'start'})
+}
 const readingSources={
+ liability:['https://media-api.admincourt.go.th/v1/file/finder?path=%2Fupload%2Fwebcms%2FLawRule%2FLawRule_091220_150247.PDF','ราชกิจจานุเบกษา · ตัวบท (สำนักงานศาลปกครอง)'],
  information:['https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER38/DRAWER065/GENERAL/DATA0000/00000025.PDF','สขร. · ตัวบทกฎหมาย'],
  procedure:['https://www.pcd.go.th/wp-content/uploads/2025/03/pcdnew-2025-03-19_08-03-42_357887.pdf','สำนักงานศาลปกครอง · ตัวบทฉบับรวม'],
  idcard:['https://pakphayun.phatthalung.police.go.th/wp-content/uploads/2025/04/03%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99.pdf','ฉบับรวมกฤษฎีกา · เผยแพร่โดย สภ.ปากพะยูน'],
@@ -264,7 +285,7 @@ function openLocalCourse(){
 }
 const palette=['255,122,22','0,191,146','153,86,255','239,46,94']
 let activeGroup='',onlyStars=false,selectedLine=null
-function groupOf(b){return informationSections[b.lesson]||procedureSections[b.lesson]||idcardSections[b.lesson]||registrationSections[b.lesson]||localSections[b.lesson]||sections.find(g=>g[2].split(' ').includes(b.lesson))?.[0]||category(b)}
+function groupOf(b){return liabilitySections[b.lesson]||informationSections[b.lesson]||procedureSections[b.lesson]||idcardSections[b.lesson]||registrationSections[b.lesson]||localSections[b.lesson]||sections.find(g=>g[2].split(' ').includes(b.lesson))?.[0]||category(b)}
 function toggleTheme(){let light=document.documentElement.classList.toggle('light');theme.textContent=light?'☾':'☼';try{localStorage.setItem('palad-theme',light?'light':'dark')}catch{}}
 try{if(localStorage.getItem('palad-theme')==='light')toggleTheme()}catch{}
 function tabs(exam){examPage.hidden=!exam;examTab.classList.toggle('active',exam);libTab.classList.toggle('active',!exam)}
@@ -287,6 +308,7 @@ function list(){
  for(const [i,l] of idcardLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+i)
  for(const [i,l] of procedureLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+idcardLessons.length+i)
  for(const [i,l] of informationLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+idcardLessons.length+procedureLessons.length+i)
+ for(const [i,l] of liabilityLessons.entries())order.set(l.lesson,localStart+localLessons.length+registrationLessons.length+idcardLessons.length+procedureLessons.length+informationLessons.length+i)
  let books=db.books.map((b,i)=>({b,i})).sort((x,y)=>(order.get(x.b.lesson)??-1)-(order.get(y.b.lesson)??-1))
  for(let item of books){let name=category(item.b);if(!collections.has(name))collections.set(name,[]);collections.get(name).push(item)}
  totalGroups.textContent=collections.size;totalBooks.textContent=db.books.length;totalCards.textContent=db.books.reduce((n,b)=>n+b.cards.length,0)
@@ -296,6 +318,7 @@ function list(){
  idcardStarter.hidden=detail||!missingIdcardLessons().length
  procedureStarter.hidden=detail||!missingProcedureLessons().length
  informationStarter.hidden=detail||!missingInformationLessons().length
+ liabilityStarter.hidden=detail||!missingLiabilityLessons().length
  function tile(title,sub,info,idx,fn){
  let el=label('button','','topic');el.style.setProperty('--tone',palette[idx%4])
  let head=label('div','','topicHead'),ico=label('span','⚖︎','seal')
@@ -361,7 +384,7 @@ function layoutText(){
  })
 }
 function read(i){book=db.books[i];if(!book)return;if(!onlyStars&&!search.value)activeGroup=category(book);accountArea.hidden=true;db.visited=true;tabs(false);refs.hidden=!book.lesson;db.last=i;shelf.hidden=true;reader.hidden=false
- idcardFineSource.hidden=book.lesson!=='idcard-11';const hasProcedure=Object.hasOwn(procedurePages,book.lesson);const isInfo=Object.hasOwn(informationSections,book.lesson);const more=Object.hasOwn(informationExtras,book.lesson)?informationExtras[book.lesson]:null;informationExtra.hidden=!more;if(more){informationExtraLink.href=more[0];informationExtraLink.textContent=more[1]}const source=readingSources[isInfo?'information':hasProcedure?'procedure':Object.hasOwn(idcardSections,book.lesson)?'idcard':Object.hasOwn(registrationSections,book.lesson)?'register':book.lesson==='local-12'?'local13':Object.hasOwn(localSections,book.lesson)?'local11':'admin'];readingSource.href=source[0]+(isInfo?'#page='+informationPages[book.lesson]:hasProcedure?'#page='+procedurePages[book.lesson]:'');readingSource.textContent=source[1];
+ idcardFineSource.hidden=book.lesson!=='idcard-11';const hasProcedure=Object.hasOwn(procedurePages,book.lesson);const isInfo=Object.hasOwn(informationSections,book.lesson);const isLiability=Object.hasOwn(liabilityPages,book.lesson);const more=Object.hasOwn(liabilityExtras,book.lesson)?liabilityExtras[book.lesson]:Object.hasOwn(informationExtras,book.lesson)?informationExtras[book.lesson]:null;informationExtra.hidden=!more;if(more){informationExtraLink.href=more[0];informationExtraLink.textContent=more[1]}const source=readingSources[isLiability?'liability':isInfo?'information':hasProcedure?'procedure':Object.hasOwn(idcardSections,book.lesson)?'idcard':Object.hasOwn(registrationSections,book.lesson)?'register':book.lesson==='local-12'?'local13':Object.hasOwn(localSections,book.lesson)?'local11':'admin'];readingSource.href=source[0]+(isLiability?'#page='+liabilityPages[book.lesson]:isInfo?'#page='+informationPages[book.lesson]:hasProcedure?'#page='+procedurePages[book.lesson]:'');readingSource.textContent=source[1];
  let parts=book.title.split(' • ');sectionName.textContent=parts.length>1?parts.shift().replace(/^ม\./,'มาตรา '):'บทเรียน'
  heading.textContent=parts.join(' • ');subjectName.textContent=[...new Set([lawName(category(book)),groupOf(book)])].join(' · ');starInfo()
  notes.value=book.note||'';noteFeedback.textContent='บันทึกอัตโนมัติ';layoutText()
@@ -387,7 +410,7 @@ function category(b){
  if(name===localLawGroup||simple.replace(/(?:พระพุทธศักราช|พ\.ศ\.)(2457|๒๔๕๗)$/,'')==='ลักษณะปกครองท้องที่')return localLawGroup
  return simple===lawGroup?lawGroup:name||(b.demo?'ตัวอย่างเดิม':'ทั่วไป')
 }
-function lawName(name){return name===informationGroup?"พระราชบัญญัติข้อมูลข่าวสารของราชการ พ.ศ. 2540":name===procedureGroup?"พระราชบัญญัติวิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539":name===idcardGroup?'พระราชบัญญัติบัตรประจำตัวประชาชน พ.ศ. 2526':name===registrationGroup?"พระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534":name===localLawGroup?'พระราชบัญญัติลักษณะปกครองท้องที่ พ.ศ. 2457':name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
+function lawName(name){return name===liabilityGroup?"พระราชบัญญัติความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539":name===informationGroup?"พระราชบัญญัติข้อมูลข่าวสารของราชการ พ.ศ. 2540":name===procedureGroup?"พระราชบัญญัติวิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539":name===idcardGroup?'พระราชบัญญัติบัตรประจำตัวประชาชน พ.ศ. 2526':name===registrationGroup?"พระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534":name===localLawGroup?'พระราชบัญญัติลักษณะปกครองท้องที่ พ.ศ. 2457':name===lawGroup?'พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534':name}
 function groups(){
  groupFilter.replaceChildren(new Option('ทุกเล่ม',''));subjects.replaceChildren()
  for(const x of new Set([lawGroup,'การปกครองท้องที่','งานทะเบียน','วิธีปฏิบัติราชการทางปกครอง','กฎหมายอื่น',...db.books.map(category)])){
@@ -708,7 +731,7 @@ function restoreExam20Link(){
  return true
 }
 function clearExam20Link(){
- if(isExamLink()||['#law-idcard','#law-procedure','#law-information'].includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
+ if(isExamLink()||['#law-idcard','#law-procedure','#law-information','#law-liability'].includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
 }
 function restoreIdcardLink(){
  if(location.hash!=='#law-idcard')return false
@@ -735,8 +758,17 @@ function restoreInformationLink(){
  })
  return true
 }
-if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink()&&!restoreInformationLink())home()
-window.addEventListener('hashchange',()=>{if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink())restoreInformationLink()})
+function restoreLiabilityLink(){
+ if(location.hash!=='#law-liability')return false
+ activeGroup=missingLiabilityLessons().length?'':liabilityGroup
+ onlyStars=false;search.value='';groupFilter.value='';home()
+ requestAnimationFrame(()=>{
+  if(location.hash==='#law-liability'&&!shelf.hidden)(activeGroup===liabilityGroup?grid:liabilityStarter).scrollIntoView({block:'start'})
+ })
+ return true
+}
+if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink()&&!restoreInformationLink()&&!restoreLiabilityLink())home()
+window.addEventListener('hashchange',()=>{if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink()&&!restoreInformationLink())restoreLiabilityLink()})
 </script>
 <script>
 ;(()=>{
