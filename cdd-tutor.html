@@ -9,7 +9,7 @@
 <section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
 <section id="studyOnly" hidden><h2>รอตรวจ · ไม่คิดคะแนน</h2><select id="holding" onchange="browse(0)"></select><p id="waitCount"></p><div id="held"></div><nav><button id="older" onclick="browse(offset-10)">ก่อนหน้า</button><button id="later" onclick="browse(offset+10)">ถัดไป</button></nav></section><section id="config"><h2 id="titleSet"></h2><p id="overview" class="summary"></p><nav><select id="topic" aria-label="หัวข้อ" onchange="counts()"></select><select id="sizeSet" aria-label="จำนวนข้อ" onchange="counts()"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>50</option><option>100</option><option value="9999">ทั้งหมด</option></select></nav>
-<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มข้อ</label></nav>
+<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> เน้นข้อที่ผิดบ่อย</label></nav><p class="dim">ใช้ผลล่าสุดสูงสุด 12 ครั้งต่อข้อในชุดนี้ เลือกน้อยกว่าจำนวนข้อในคลังเพื่อเน้นจุดอ่อน หากเลือกทั้งหมดจะได้ครบทุกข้อ</p>
 <nav><button id="begin" class="main" onclick="start(false)"></button><button id="fix" onclick="start(true)">ฝึกข้อผิด</button><button id="resume" onclick="resumeQuiz()">ทำต่อ</button><button id="last" onclick="reviewLast()">ผลรอบล่าสุด</button></nav><small>สถิติชุดเสริมไม่รวมกับข้อสอบหลักและไม่ส่งขึ้น Firebase</small><div id="byTopic"></div></section>
 <details id="tips"><summary>อ่านสรุป 6 เรื่องก่อนสอบ</summary></details>
 </main>
@@ -23,6 +23,38 @@ let personal=null,selected=0,items=[],state={},session=null,view=false,stamp=0
 function node(tag,t,cls=''){const n=document.createElement(tag);n.textContent=t;n.className=cls;return n}
 function readLocal(k){try{return JSON.parse(localStorage.getItem(key+k))}catch{return null}}
 function write(k,v){try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{$('hint').textContent='บันทึกในเครื่องไม่สำเร็จ อย่าเพิ่งปิดหน้า';return false}}
+
+function mixed(a){
+ a=a.slice()
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function weight(h){
+ if(!h.length)return 2
+ let bad=0,total=0
+ for(const hit of h.slice(-12)){bad=.8*bad+(hit?0:1);total=.8*total+1}
+ return .3+4*(bad+.55)/(total+1.3)
+}
+function weighted(ids,h){return ids.map(i=>[i,-Math.log(1-Math.random())/weight(h(i))]).sort((a,b)=>a[1]-b[1]).map(r=>r[0])}
+function protectedOrder(q){
+ return !q.statements?.length&&[q.prompt,...q.options].some(t=>/(?<!เกี่ยว)(?:ข้อ|ตัวเลือก|ถูกทั้ง|ทั้งข้อ)\s*(?:ที่\s*)?[กขคงA-E1-5](?:[ .),/]|$)|(?:^|\s)[กขคง1-5]\s*(?:และ|กับ|\/|\+)\s*[กขคง1-5](?:\s|$)|ข้างต้น|ข้างบน|ที่กล่าวมา/.test(t))
+}
+function orderOf(s,id,q){return s.orders?.[id]||q.options.map((_,i)=>i)}
+function prepare(s,bank,enabled){
+ s.orders={}
+ if(!enabled)return
+ const ids=s.ids.filter(i=>!protectedOrder(bank[i]))
+ if(!ids.length)return
+ const seq=bank[ids[0]].options.map((_,i)=>i)
+ const slots=mixed(Array.from({length:Math.ceil(ids.length/seq.length)},()=>mixed(seq)).flat().slice(0,ids.length))
+ ids.forEach((id,j)=>{
+ const right=bank[id].answerIndex,a=mixed(seq.filter(i=>i!==right))
+ a.splice(slots[j],0,right)
+ if(a.every((v,i)=>v===i)){const [x,y]=seq.filter(i=>i!==right);[a[x],a[y]]=[a[y],a[x]]}
+ s.orders[id]=a
+ })
+}
+function prior(i){const r=state.records[i];return r?.recent||(r?[r.ok]:[])}
 function saveLocal(){write(storageId,state)}
 let storageId=0,offset=0,waiting=[]
 const labels={analysis:'คำวิเคราะห์เพิ่มเติม',checked:'เทียบแหล่งทางการ',book:'เฉลยตามเล่ม',pending:'รอตรวจ'}
@@ -88,8 +120,10 @@ function counts(){
 function start(wrong){
  if(items.some(q=>q.answerIndex==null))return
  const ids=pool(wrong);if(!ids.length||state.active&&!confirm('เริ่มใหม่แทนรอบที่พักไว้ในชุดนี้?'))return
- if($('shuffle').checked)for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- state.active={ids:ids.slice(0,+$('sizeSet').value),at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};saveLocal();resumeQuiz()
+ const count=+$('sizeSet').value
+ let chosen=$('adaptive').checked?weighted(ids,prior).slice(0,count):($('shuffle').checked?mixed(ids):ids).slice(0,count)
+ if(!$('shuffle').checked)chosen.sort((a,b)=>a-b)
+ state.active={ids:chosen,at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};prepare(state.active,items,$('mixAnswers').checked);saveLocal();resumeQuiz()
 }
 function resumeQuiz(){session=state.active;view=false;draw()}
 function reviewLast(){session=structuredClone(state.last);view=true;draw()}
@@ -97,7 +131,9 @@ function id(){return session.ids[session.at]}
 function locked(){return view||(!session.exam&&session.ans[id()]!=null)}
 function lap(){if(!session||!stamp)return;const i=id();session.times[i]=(session.times[i]||0)+Math.max(0,now()-stamp);stamp=0}
 function tick(){if(!session)return;$('clock').textContent='ข้อนี้ '+Math.floor(((session.times[id()]||0)+(stamp?now()-stamp:0))/1000)+' วิ · ตอบแล้ว '+Object.keys(session.ans).length+'/'+session.ids.length}
-function log(i){state.records[i]={ok:session.ans[i]===items[i].answerIndex,confidence:session.conf[i]||0,ms:session.times[i]||0}}
+function log(i){
+ const hit=session.ans[i]===items[i].answerIndex
+ state.records[i]={ok:hit,recent:prior(i).concat(hit).slice(-12),confidence:session.conf[i]||0,ms:session.times[i]||0}}
 function rate(k){if(locked())return;lap();session.conf[id()]=k;saveLocal();draw(false)}
 function pick(k){if(locked())return;lap();session.ans[id()]=k;if(!session.exam)log(id());saveLocal();draw(false)}
 function goto(i){if(i<0||i>=session.ids.length)return;lap();session.at=i;if(!view)saveLocal();draw()}
@@ -107,7 +143,7 @@ function finish(){
  if(view)return
  lap();const missed=session.ids.filter(i=>session.ans[i]==null)
  if(!confirm((missed.length?'เว้นไว้ '+missed.length+' ข้อ จะไม่ได้คะแนน\n':'')+'ส่งคำตอบและดูคะแนน?')){draw(false);return}
- session.ids.forEach(log);session.at=Math.max(0,session.ids.findIndex(i=>!state.records[i].ok))
+ session.ids.forEach(i=>{if(session.exam||session.ans[i]==null)log(i)});session.at=Math.max(0,session.ids.findIndex(i=>!state.records[i].ok))
  state.last=session;delete state.active;saveLocal();reviewLast()
 }
 function draw(scroll=true){
@@ -126,12 +162,15 @@ function draw(scroll=true){
  $('conf').hidden=closed;$('confidenceLabel').textContent=['','เดา','ลังเล','มั่นใจ'][session.conf[i]||0]
  Array.from($('conf').children).slice(1).forEach((b,k)=>b.setAttribute('aria-pressed',String(session.conf[i]===k+1)))
  $('answers').replaceChildren()
- q.options.forEach((v,k)=>{let b=node('button',letters[k]+'. '+(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':''))
+ const order=orderOf(session,i,q)
+ order.forEach((k,pos)=>{const v=q.options[k];let b=node('button',letters[pos]+'. '+(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':''))
  b.disabled=closed;if(closed){if(k===q.answerIndex)b.className='yes';else if(a===k)b.className='no'}else b.setAttribute('aria-pressed',String(a===k))
  b.onclick=()=>pick(k);$('answers').append(b)})
  $('why').hidden=!closed;$('why').replaceChildren()
  if(closed){
- $('why').append(node('b',(a==null?'เว้นไว้':a===q.answerIndex?'ตอบถูก':'ตอบผิด')+' · เฉลย '+letters[q.answerIndex]))
+ $('why').append(node('b',(a==null?'เว้นไว้':a===q.answerIndex?'ตอบถูก':'ตอบผิด')+' · เฉลย '+letters[order.indexOf(q.answerIndex)]))
+ const hist=prior(i)
+ if(hist.length)$('why').append(node('p','ประวัติข้อนี้ · ถูก '+hist.filter(Boolean).length+' / '+hist.length+' ครั้งล่าสุด','dim'))
  if(selected){
   $('why').append(node('p',q.topic+' · ข้อเดิม '+q.number+' · PDF หน้า '+q.page),node('b',labels[q.status]||'ตามเล่มเดิม'))
   if(q.keyPage)$('why').append(node('p','ตารางเฉลย PDF หน้า '+q.keyPage))
@@ -139,7 +178,7 @@ function draw(scroll=true){
   if(q.status==='checked'&&links[q.ref]){const a=node('a','ดูแหล่งข้อมูล');a.href=links[q.ref];a.target='_blank';a.rel='noopener';$('why').append(a)}
   if(q.also)$('why').append(node('small',' พบซ้ำที่ PDF หน้า '+q.also.map(a=>a[0]).join(', ')))
  }else{
-  $('why').append(node('p',q.explanation),node('p',q.distractorNotes.map((t,k)=>letters[k]+' · '+t).join('\n'),'dim'),node('small','อ่านเพิ่ม · '+q.reference))
+  $('why').append(node('p',q.explanation),node('p',order.map((o,k)=>letters[k]+' · '+q.distractorNotes[o]).join('\n'),'dim'),node('small','อ่านเพิ่ม · '+q.reference))
   if(q.source){let a=node('a','ตรวจเอกสารกรมฯ ↗');a.href=q.source;a.target='_blank';a.rel='noopener';$('why').append(node('p',''),a)}
   if(q.lesson!=null)$('why').append(node('p',lessons[q.lesson][3],'warn'))
  }
