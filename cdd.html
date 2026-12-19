@@ -78,7 +78,7 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 <button onclick="setDrill(3)">ทบทวนตามกำหนด<small>เว้นระยะ 1, 3, 7, 14, 30 วัน</small></button>
 <button onclick="setDrill(4)">จุดอ่อน<small>ข้อที่ผิดหรือเว้นไว้ล่าสุด</small></button>
 </div>
-<nav id="qty"><b>จำนวนข้อ</b><select id="amount" aria-label="จำนวนข้อ"><option value="5">5</option><option value="10">10</option><option value="20">ทั้งหมด</option></select><label><input type="checkbox" id="smart" checked> เน้นข้อที่พลาดและข้อใหม่</label></nav>
+<nav id="qty"><b>จำนวนข้อ</b><select id="amount" aria-label="จำนวนข้อ"><option value="5">5</option><option value="10">10</option><option value="20">ทั้งหมด</option></select><label><input type="checkbox" id="smart" checked> เน้นข้อที่ผิดบ่อย</label></nav><label><input id="mixAnswers" type="checkbox" checked> สลับช้อยส์เมื่อเริ่มรอบใหม่</label><p class="hint">ใช้ผลล่าสุดสูงสุด 12 ครั้งต่อข้อ ถ้าเลือกครบชุดจะได้ครบทุกข้อ</p>
 <small id="poolText"></small>
 <nav><button class="main" id="goDrill" onclick="startDrill()">เริ่มทำข้อสอบ</button><button id="resumeDrill" onclick="resumeSession()">ทำต่อ</button></nav></div>
 <details id="oldModes"><summary>ผลสอบล่าสุด · ฝึกซ้ำ · บทเรียน</summary><small>เตรียมสอบพัฒนากร · ชุด 01</small><h2>ข้อสอบ · การพัฒนาชุมชน</h2><small>ขอบเขต 5.1–5.2</small><p id="stats"></p><progress id="studyBar" max="22"></progress><nav><button class="main" id="install" onclick="installCourse()">เพิ่มบทเรียน</button><button onclick="beginTest(false)">ฝึก 10 ข้อ</button><button id="retry" onclick="beginTest(true)">แก้ข้อผิด</button></nav><small id="scoreLine"></small><div id="exam-20" role="group" aria-labelledby="exam-20-title" style="margin-top:18px;padding-top:14px;border-top:1px solid #dedfd6">
@@ -238,13 +238,48 @@ function refreshStudy(){
  retry.hidden=!mistakes().length&&!db.adminRun?.review;retry.textContent=db.adminRun?.review?'ทำรอบแก้ตัวต่อ':'แก้ข้อผิด ('+mistakes().length+')'
  scoreLine.textContent=(db.adminScore==null?'ยังไม่เคยทำครบชุด':'คะแนนเต็มชุดล่าสุด '+db.adminScore+'/10')+(db.adminRetry?' · รอบแก้ตัว '+db.adminRetry:'')+(db.adminRun?' · มีรอบที่พักไว้':'')
 }
+
+function mixed(a){
+ a=a.slice()
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function weight(h){
+ if(!h.length)return 2
+ let bad=0,total=0
+ for(const hit of h.slice(-12)){bad=.8*bad+(hit?0:1);total=.8*total+1}
+ return .3+4*(bad+.55)/(total+1.3)
+}
+function weighted(ids,h){return ids.map(i=>[i,-Math.log(1-Math.random())/weight(h(i))]).sort((a,b)=>a[1]-b[1]).map(r=>r[0])}
+function protectedOrder(q){
+ return !q.statements?.length&&[q.prompt,...q.options].some(t=>/(?<!เกี่ยว)(?:ข้อ|ตัวเลือก|ถูกทั้ง|ทั้งข้อ)\s*(?:ที่\s*)?[กขคงA-E1-5](?:[ .),/]|$)|(?:^|\s)[กขคง1-5]\s*(?:และ|กับ|\/|\+)\s*[กขคง1-5](?:\s|$)|ข้างต้น|ข้างบน|ที่กล่าวมา/.test(t))
+}
+function orderOf(s,id,q){return s.orders?.[id]||q.options.map((_,i)=>i)}
+function prepare(s,bank,enabled){
+ s.orders={}
+ if(!enabled)return
+ const ids=s.ids.filter(i=>!protectedOrder(bank[i]))
+ if(!ids.length)return
+ const seq=bank[ids[0]].options.map((_,i)=>i)
+ const slots=mixed(Array.from({length:Math.ceil(ids.length/seq.length)},()=>mixed(seq)).flat().slice(0,ids.length))
+ ids.forEach((id,j)=>{
+ const right=bank[id].answerIndex,a=mixed(seq.filter(i=>i!==right))
+ a.splice(slots[j],0,right)
+ if(a.every((v,i)=>v===i)){const [x,y]=seq.filter(i=>i!==right);[a[x],a[y]]=[a[y],a[x]]}
+ s.orders[id]=a
+ })
+}
+function recentFor(id){
+ const history=historyRows().filter(r=>r.i===id).slice(-12).map(correct)
+ return history.length?history:stateFor(id)?[correct(stateFor(id))]:[]
+}
 function beginTest(review){
  if(db.adminRun&&!db.adminRun.custom&&db.adminRun.review===review)run=db.adminRun
  else{
  if(db.adminRun&&!confirm('เริ่มรอบใหม่แทนรอบที่พักไว้?'))return
  run={ids:review?mistakes():bank.map((_,i)=>i),at:0,answers:[],review}
  if(!run.ids.length)return
- db.adminRun=run;save()
+ prepare(run,fullBank,mixAnswers.checked);db.adminRun=run;save()
  }
  testBox.showModal();renderItem()
 }
@@ -258,14 +293,15 @@ function renderItem(){
  stem.textContent=item.prompt
  subitems.textContent=item.statements.map((t,i)=>'กขคงจ'[i]+'. '+t.trim()).join('\n')+(item.statements.length?'\n\nเลือกชุดที่ถูกต้องครบทุกข้อความ':'')
  choices.replaceChildren()
- item.options.forEach((o,i)=>{
+ const order=orderOf(run,run.ids[run.at],item)
+ order.forEach((i,pos)=>{const o=item.options[i]
  let btn=document.createElement('button'),ok=i===item.answerIndex
- btn.textContent='ABCDE'[i]+'  '+(item.statements.length?[...o].join(' · '):o)
+ btn.textContent='ABCDE'[pos]+'  '+(item.statements.length?[...o].join(' · '):o)
  btn.disabled=answered
  if(answered&&(ok||i===chosen)){btn.className=ok?'yes':'no';btn.textContent+=ok?' ✓ ถูกต้อง':' × ที่คุณเลือก'}
  btn.onclick=()=>pick(i);choices.append(btn)
  })
- reason.textContent=answered?((chosen<0?'หมดเวลา':chosen===item.answerIndex?'ตอบถูก':'ตอบผิด')+' · '+item.reference+' · '+item.type+'\n'+item.explanation+'\n\n'+item.distractorNotes.map((s,i)=>'ABCDE'[i]+' — '+s).join('\n')):''
+ reason.textContent=answered?((chosen<0?'หมดเวลา':chosen===item.answerIndex?'ตอบถูก':'ตอบผิด')+' · '+item.reference+' · '+item.type+'\n'+item.explanation+'\n\n'+order.map((o,i)=>'ABCDE'[i]+' — '+item.distractorNotes[o]).join('\n')):''
  livePractice();sourceLink.href=catalog[item.lesson].source;readRelated.hidden=!answered;advance.hidden=sourceLink.hidden=!answered
  advance.textContent=run.at===run.ids.length-1?'สรุปผล':'ข้อต่อไป →'
  if(!answered)testBox.scrollTop=0
@@ -278,7 +314,7 @@ function openRelated(){
 function pick(i){
  if(run.answers.length!==run.at)return
  let id=run.ids[run.at],wrong=new Set(mistakes())
- accruePractice();if(run.mode===2&&run.spent>=30000){i=-1;run.spent=30000}practiceStart=0;clearInterval(practiceTimer);record(id,i,run.spent,run.conf?.[id],run.review||run.mode>=3?3:1);run.answers.push(i)
+ accruePractice();if(run.mode===2&&run.spent>=30000){i=-1;run.spent=30000}practiceStart=0;clearInterval(practiceTimer);record(id,i,run.spent,run.conf?.[id],run.review||run.mode>=3?3:1,false,run.orders?.[id]);run.answers.push(i)
  if(fullBank[id].answerIndex===i)wrong.delete(id);else wrong.add(id)
  if(id<10)db.adminMistakes=[...wrong];save();renderItem()
 }
@@ -319,7 +355,7 @@ function launchFull(view=false,retryOnly=false){
  fr=view?db.lastPaper20:(db.paper20||{ids:retryOnly?missed(db.lastPaper20):fullBank.map((_,i)=>i),answers:{},flags:{},ms:0,at:0,retryOnly})
  if(!fr||!fr.ids.length)return
  fi=fr.at;startedAt=view?0:Date.now()
- if(!view){db.paper20=fr;checkpoint();clockId=setInterval(tickFull,1000)}
+ if(!view){if(!db.paper20)prepare(fr,fullBank,mixAnswers.checked);db.paper20=fr;checkpoint();clockId=setInterval(tickFull,1000)}
  fullExam.showModal();drawFull()
 }
 fullExam.onclose=()=>{clearInterval(clockId);checkpoint();startedAt=0;fr=null;fullSummary();updateCoach()}
@@ -342,15 +378,16 @@ function drawFull(reset=true){
  prevFull.disabled=!fi;nextFull.disabled=fi===n-1
  fullStem.textContent='ข้อ '+(id+1)+'  '+item.prompt+(item.statements.length?'\n\n'+item.statements.map((v,i)=>'กขคงจ'[i]+'. '+v.trim()).join('\n')+'\n\nเลือกชุดข้อความที่ถูกต้องครบทั้งหมด':'')
  fullChoices.replaceChildren()
- item.options.forEach((o,i)=>{
- let b=label('button','ABCDE'[i]+'.  '+(item.statements.length?o.replace(/\s/g,'').split('').join(' · '):o))
+ const order=orderOf(fr,id,item)
+ order.forEach((i,pos)=>{const o=item.options[i]
+ let b=label('button','ABCDE'[pos]+'.  '+(item.statements.length?o.replace(/\s/g,'').split('').join(' · '):o))
  b.disabled=reviewing;b.setAttribute('aria-pressed',String(i===selected))
  if(reviewing){if(i===item.answerIndex){b.className='good';b.textContent+=' ✓ เฉลย'}else if(i===selected)b.className='bad';if(i===selected)b.textContent+=' · คุณเลือก'}
  else{if(i===selected)b.className='picked';b.onclick=()=>{fr.answers[id]=i;checkpoint();drawFull(false)}}
  fullChoices.append(b)
  })
  fullExplain.hidden=!reviewing
- fullExplain.textContent=reviewing?((selected==null?'ไม่ได้ตอบ':selected===item.answerIndex?'ตอบถูก':'ตอบผิด')+' · '+item.reference+'\n'+item.explanation+'\n\n'+item.distractorNotes.map((t,i)=>'ABCDE'[i]+' · '+t).join('\n')):''
+ fullExplain.textContent=reviewing?((selected==null?'ไม่ได้ตอบ':selected===item.answerIndex?'ตอบถูก':'ตอบผิด')+' · '+item.reference+'\n'+item.explanation+'\n\n'+order.map((o,i)=>'ABCDE'[i]+' · '+item.distractorNotes[o]).join('\n')):''
  if(reset)fullExam.scrollTop=0
 }
 function finishFull(){
@@ -358,7 +395,7 @@ function finishFull(){
  const empty=fr.ids.filter(i=>fr.answers[i]==null)
  if(!confirm((empty.length?'ยังไม่ได้ตอบข้อ '+empty.map(x=>x+1).join(', ')+' ข้อที่เว้นไว้จะไม่ได้คะแนน\n':'')+'ส่งคำตอบและเปิดเฉลย? หลังส่งจะแก้คำตอบรอบนี้ไม่ได้'))return
  checkpoint();clearInterval(clockId);startedAt=0;reviewing=true
- for(const id of fr.ids)record(id,fr.answers[id]??-1,fr.times?.[id]||0,fr.conf?.[id],fr.retryOnly?3:2,!!fr.flags[id])
+ for(const id of fr.ids)record(id,fr.answers[id]??-1,fr.times?.[id]||0,fr.conf?.[id],fr.retryOnly?3:2,!!fr.flags[id],fr.orders?.[id])
  if(fr.retryOnly)db.redo20=(fr.ids.length-missed(fr).length)+'/'+fr.ids.length
  else{db.lastPaper20=fr;delete db.redo20}
  delete db.paper20;fi=Math.max(0,fr.ids.indexOf(missed(fr)[0]));fr.at=fi;save();fullSummary();drawFull()
@@ -377,8 +414,8 @@ const percent=(n,d)=>d?Math.round(n*100/d)+'%':'—'
 const goalCount=()=>db.studyGoal||20
 const dur=ms=>ms==null?'—':Math.round(ms/1000)+' วิ'
 const correct=r=>r.a===fullBank[r.i].answerIndex
-function record(i,a,ms,c,mode,flag=false){
- const now=Date.now(),row={i,a,ms:Math.max(0,Math.round(ms)),c:c||0,mode,flag,t:now}
+function record(i,a,ms,c,mode,flag=false,order=null){
+ const now=Date.now(),row={i,a,order,ms:Math.max(0,Math.round(ms)),c:c||0,mode,flag,t:now}
  db.attemptsV1=historyRows().concat(row).slice(-600)
  db.recallV1=db.recallV1||{}
  const stage=correct(row)&&c!==1?Math.min(4,(stateFor(i)?.stage??-1)+1):-1
@@ -411,11 +448,9 @@ function startDrill(){
  let ids=pool()
  if(!ids.length)return
  if(db.adminRun&&!confirm('เริ่มรอบใหม่แทนรอบฝึกที่พักไว้? ประวัติข้อที่ตอบแล้วจะยังอยู่'))return
- for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- const rank=i=>!stateFor(i)?1:!correct(stateFor(i))?0:stateFor(i).due<=dayNo()?2:3
- if(smart.checked)ids.sort((a,b)=>rank(a)-rank(b))
+ ids=smart.checked?weighted(ids,recentFor):mixed(ids)
  run={ids:ids.slice(0,+amount.value||5),answers:[],at:0,mode:drill,custom:true}
- db.adminRun=run;save();testBox.showModal();renderItem()
+ prepare(run,fullBank,mixAnswers.checked);db.adminRun=run;save();testBox.showModal();renderItem()
 }
 function confidence(node,r,id,locked){
  node.replaceChildren();node.hidden=locked
@@ -486,7 +521,7 @@ function examPane(n){
  const x=fullBank[r.i],det=add('details','')
  det.append(label('summary',(correct(r)?'✓ ':r.a<0?'เว้น ':'✕ ')+'ข้อ '+(r.i+1)+' · '+topics[topicAt[r.i]]+' · '+dur(r.ms)+' · '+certainty[r.c]))
  det.append(label('p',[x.prompt,...x.statements.map((t,j)=>'กขคงจ'[j]+'. '+t)].join(' ')))
- det.append(label('p','คุณตอบ '+('ABCDE'[r.a]||'—')+' · เฉลย '+ 'ABCDE'[x.answerIndex]+' '+x.options[x.answerIndex]))
+ det.append(label('p','คุณตอบ '+('ABCDE'[r.order?r.order.indexOf(r.a):r.a]||'—')+' · เฉลย '+ 'ABCDE'[r.order?r.order.indexOf(x.answerIndex):x.answerIndex]+' '+x.options[x.answerIndex]))
  det.append(label('p',x.reference+' · '+x.explanation),label('small',r.due<=dayNo()?'ถึงเวลาทบทวน':'ทบทวนอีก '+(r.due-dayNo())+' วัน'))
  }
  }else if(n===3){
