@@ -76,9 +76,9 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
 <main id="setup"><section id="packs">
-<small>พัฒนากร / เอกสารติว 8 ไฟล์</small>
+<small>พัฒนากร / คลังเอกสารติวส่วนตัว</small>
 <h2>สนามฝึกจากต้นฉบับ</h2>
-<p>เลือกไฟล์ CDD-Tutor-133.json ในเครื่อง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น</p>
+<p>เลือกไฟล์ CDD-Tutor-315.json ในเครื่อง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น</p>
 <input type="file" aria-label="นำเข้าชุดติว" accept=".json" id="import8">
 <p id="message8" role="status"></p><div id="panel8"></div>
 </section>
@@ -267,7 +267,7 @@ window.addEventListener('pagehide',()=>{if(session&&!view){lap();saveLocal()}})
 for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(node('summary',name),node('p',body),node('p','จุดสับสน · '+trap,'warn'),node('small',ref));$('tips').append(t)}
 switchSet(1);setInterval(tick,500)
 </script><script>(()=>{
-const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคง'
+const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคงจ'
 let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=false
 const el=(p,t,v)=>{let b=document.createElement(t);b.textContent=v;p.append(b);return b}
 const btn=(p,t,f)=>{let b=el(p,'button',t);b.type='button';b.onclick=f;return b}
@@ -275,10 +275,11 @@ const read=()=>JSON.parse(localStorage.getItem(k)||'{"history":[]}')
 function save(s){try{localStorage.setItem(k,JSON.stringify(s));return true}catch{msg.textContent='พื้นที่ไม่พอ กรุณาสำรองข้อมูลก่อนปิด';return false}}
 function cache(v){return new Promise((resolve,reject)=>{let req=indexedDB.open('privateTutor8',1);req.onupgradeneeded=()=>req.result.createObjectStore('file');req.onerror=()=>reject();req.onsuccess=()=>{let db=req.result,tx=db.transaction('file',v?'readwrite':'readonly'),st=tx.objectStore('file'),r=v?st.put(v,k):st.get(k);tx.oncomplete=()=>{resolve(r.result);db.close()};tx.onabort=()=>reject()}})}
 function load(d){
- if(!d||d.version!=='tutor8-v1'||d.items.length!==133||!d.items.every(q=>q.prompt&&q.options.length===4&&(q.key===null||[0,1,2,3].includes(q.key))))throw Error()
- data=d;bank=d.items;msg.textContent='พร้อมฝึก 133 ข้อ · มีเฉลย 73 · รอเฉลย 60';home()
+ if(!d||d.version!=='tutor8-v1'||![133,315].includes(d.items.length)||!d.items.every(q=>q.prompt&&[4,5].includes(q.options.length)&&(q.key===null||[0,1,2,3].includes(q.key))))throw Error()
+ if(d.items.length===133 && (bank?.length===315||[...read().history,read().active].some(r=>r?.ids.some(i=>i>=133))))throw Error()
+ data=d;bank=d.items;scope='';let count=bank.filter(q=>q.key!=null).length;msg.textContent='พร้อมฝึก '+bank.length+' ข้อ · เฉลยตามเอกสาร '+count+' · รอเฉลย '+(bank.length-count);home()
 }
-$('import8').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());load(d);try{await cache(d)}catch{msg.textContent='เปิดได้ชั่วคราว เลือกไฟล์อีกครั้งเมื่อกลับมา'}}catch{msg.textContent='ตรวจสอบไฟล์ CDD-Tutor-133.json อีกครั้ง'}}
+$('import8').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());load(d);try{await cache(d)}catch{msg.textContent='เปิดได้ชั่วคราว เลือกไฟล์อีกครั้งเมื่อกลับมา'}}catch{msg.textContent='ตรวจสอบไฟล์ CDD-Tutor-315.json อีกครั้ง'}}
 function stats(r){let ok=0,count=0,done=0;for(let i of r.ids){if(r.a[i]!=null)done++;if(bank[i].key!=null){count++;if(r.a[i]===bank[i].key)ok++}}return 'ตอบ '+done+'/'+r.ids.length+(count?' · คะแนน '+ok+'/'+count:'')+(count<r.ids.length?' · รอเฉลย '+(r.ids.length-count):'')}
 function home(){
  stamp=0;run=null;view=false;P.replaceChildren();$('import8').hidden=false
@@ -286,14 +287,15 @@ function home(){
  if(state.active)btn(P,'ทำต่อจากรอบที่พักไว้',()=>{run=state.active;show()})
  let sel=el(P,'select','');sel.setAttribute('aria-label','ชุดติว')
  let sets={'':'รวมทุกชุด',new:'ยังไม่เคยส่ง',key:'เฉพาะข้อมีเฉลย',wait:'ฝึกโดยไม่คิดคะแนน',plan:'แผน 2570 ครบทุกด้าน',wrong:'แก้ข้อที่ผิดล่าสุด'}
+ if(bank.length>133)Object.assign(sets,{added:'เพิ่มจาก 9 ไฟล์',unique:'เพิ่มใหม่ · ตัดข้อที่ตรงกับเล่มเดิมทุกคำ',four:'เฉพาะ 4 ตัวเลือก',five:'เฉพาะ 5 ตัวเลือก'})
  for(let t of new Set(bank.map(q=>q.topic)))sets[t]=t
  let last={},seen=new Set(),recent={}
  for(let r of state.history)for(let i of r.ids){if(r.a[i]==null)continue;seen.add(i);if(bank[i].key!=null){last[i]=r.a[i]===bank[i].key;recent[i]=[...(recent[i]||[]),last[i]].slice(-12)}}
- let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
+ let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='added'&&i>=133||t==='unique'&&i>=133&&!bank[i].repeat||t==='four'&&bank[i].options.length===4||t==='five'&&bank[i].options.length===5||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
  for(let t in sets)sel.add(new Option(sets[t]+' · '+pool(t).length,t))
  sel.value=scope;sel.onchange=()=>scope=sel.value
  let nav=el(P,'nav',''),num=el(nav,'select','');num.setAttribute('aria-label','จำนวนข้อ')
- for(let n of [5,10,20,133])num.add(new Option(n===133?'ทุกข้อ':n+' ข้อ',n))
+ for(let n of [5,10,20,bank.length])num.add(new Option(n===bank.length?'ทุกข้อ':n+' ข้อ',n))
  num.value=size;num.onchange=()=>size=+num.value
  function check(t,v,f){let b=el(nav,'label',''),c=el(b,'input','');c.type='checkbox';c.checked=v;c.onchange=()=>f(c.checked);b.append(t)}
  check('สลับช้อยส์',shuffle,v=>shuffle=v);check('เน้นข้อผิด',adaptive,v=>adaptive=v)
@@ -303,9 +305,17 @@ function home(){
  if(state.active&&!confirm('แทนที่รอบที่พักไว้?'))return
  ids=(adaptive?weighted(ids,i=>recent[i]||[]):mixed(ids)).slice(0,size)
  run={ids,a:{},orders:{},times:{},conf:{},at:0,name:sets[scope]}
- for(let i of ids)run.orders[i]=shuffle&&!bank[i].lock?mixed([0,1,2,3]):[0,1,2,3]
+ for(let i of ids){let seq=bank[i].options.map((_,j)=>j);run.orders[i]=shuffle&&!bank[i].lock?mixed(seq):seq}
  state.active=run;if(save(state))show()
  }).className='main'
+ if(data.reading){
+ let notes=el(P,'details','');el(notes,'summary','เปิดอ่านต้นฉบับและสรุป · อาจมีเฉลย')
+ for(let [title,pages] of data.reading){
+ let d=el(notes,'details','');el(d,'summary',title)
+ let nav=el(d,'nav',''),v=el(d,'div','')
+ pages.forEach((id,j)=>btn(nav,'หน้า '+(j+1),()=>{v.replaceChildren();pic(v,id)}))
+ d.ontoggle=()=>{if(d.open&&!v.children.length)pic(v,pages[0])}
+ }}
  if(!state.history.length)return
  let h=el(P,'details','');el(h,'summary','ประวัติชุดติว · '+state.history.length+' รอบ')
  btn(h,'ส่งออกประวัติชุดติว',()=>{let b=el(h,'a','');b.download='tutor-history.json';b.href=URL.createObjectURL(new Blob([JSON.stringify(state.history)]));b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)})
@@ -333,9 +343,9 @@ function show(){
  })
  if(view){
  el(P,'p',q.source+' · หน้า '+q.page+' ข้อ '+q.n)
- el(P,'p',q.key==null?'ต้นฉบับไม่มีเฉลยกำกับ จึงไม่คิดคะแนน':q.why||'ตามตารางเฉลยหน้า 3')
- if(i===70)el(P,'p','ต้นฉบับมีตัวเลือกซ้ำกัน 2 ตัว โปรดใช้คะแนนข้อนี้ด้วยความระมัดระวัง')
- if(q.file===8){let d=el(P,'details','');el(d,'summary','ดูหน้าโจทย์และสรุปพัสดุต้นฉบับ');d.ontoggle=()=>{if(d.open&&d.children.length===1)for(let x of [q.page,1,2,3,4])pic(d,'8-'+x)}}
+ el(P,'p',q.key==null?'ต้นฉบับไม่มีเฉลยกำกับ จึงไม่คิดคะแนน':q.why||(q.file===14?'ตามตารางเฉลยหน้า 25':'ตามตารางเฉลยหน้า 3'))
+ if(i===70||q.duplicate)el(P,'p','ต้นฉบับมีตัวเลือกซ้ำกัน 2 ตัว โปรดใช้คะแนนข้อนี้ด้วยความระมัดระวัง')
+ if(q.repeat)el(P,'p','ตรงกับข้อในหนังสือเล่มเดิม หน้า '+q.repeat);if(q.file===8){let d=el(P,'details','');el(d,'summary','ดูหน้าโจทย์และสรุปพัสดุต้นฉบับ');d.ontoggle=()=>{if(d.open&&d.children.length===1)for(let x of [q.page,1,2,3,4])pic(d,'8-'+x)}}
  }else{let c=el(P,'nav','');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,(run.conf[i]===j+1?'✓ ':'')+v,()=>{lap();run.conf[i]=j+1;sync();show()}))}
  let f=el(P,'nav','')
  if(run.at)btn(f,'ย้อนกลับ',()=>go(run.at-1))
