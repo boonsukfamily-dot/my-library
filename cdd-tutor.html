@@ -75,7 +75,13 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <a href="./cdd.html">← หลักสูตรพัฒนากร</a>
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
-<main id="setup">
+<main id="setup"><section id="packs">
+<small>พัฒนากร / เอกสารติว 8 ไฟล์</small>
+<h2>สนามฝึกจากต้นฉบับ</h2>
+<p>เลือกไฟล์ CDD-Tutor-133.json ในเครื่อง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น</p>
+<input type="file" aria-label="นำเข้าชุดติว" accept=".json" id="import8">
+<p id="message8" role="status"></p><div id="panel8"></div>
+</section>
 <nav><button id="bookTab" onclick="switchSet(1)">4 ตัวเลือก · เล่มส่วนตัว</button></nav>
 <section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
@@ -260,4 +266,91 @@ document.addEventListener('visibilitychange',()=>{if(!session||locked())return;i
 window.addEventListener('pagehide',()=>{if(session&&!view){lap();saveLocal()}})
 for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(node('summary',name),node('p',body),node('p','จุดสับสน · '+trap,'warn'),node('small',ref));$('tips').append(t)}
 switchSet(1);setInterval(tick,500)
-</script></body></html>
+</script><script>(()=>{
+const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคง'
+let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=false
+const el=(p,t,v)=>{let b=document.createElement(t);b.textContent=v;p.append(b);return b}
+const btn=(p,t,f)=>{let b=el(p,'button',t);b.type='button';b.onclick=f;return b}
+const read=()=>JSON.parse(localStorage.getItem(k)||'{"history":[]}')
+function save(s){try{localStorage.setItem(k,JSON.stringify(s));return true}catch{msg.textContent='พื้นที่ไม่พอ กรุณาสำรองข้อมูลก่อนปิด';return false}}
+function cache(v){return new Promise((resolve,reject)=>{let req=indexedDB.open('privateTutor8',1);req.onupgradeneeded=()=>req.result.createObjectStore('file');req.onerror=()=>reject();req.onsuccess=()=>{let db=req.result,tx=db.transaction('file',v?'readwrite':'readonly'),st=tx.objectStore('file'),r=v?st.put(v,k):st.get(k);tx.oncomplete=()=>{resolve(r.result);db.close()};tx.onabort=()=>reject()}})}
+function load(d){
+ if(!d||d.version!=='tutor8-v1'||d.items.length!==133||!d.items.every(q=>q.prompt&&q.options.length===4&&(q.key===null||[0,1,2,3].includes(q.key))))throw Error()
+ data=d;bank=d.items;msg.textContent='พร้อมฝึก 133 ข้อ · มีเฉลย 73 · รอเฉลย 60';home()
+}
+$('import8').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());load(d);try{await cache(d)}catch{msg.textContent='เปิดได้ชั่วคราว เลือกไฟล์อีกครั้งเมื่อกลับมา'}}catch{msg.textContent='ตรวจสอบไฟล์ CDD-Tutor-133.json อีกครั้ง'}}
+function stats(r){let ok=0,count=0,done=0;for(let i of r.ids){if(r.a[i]!=null)done++;if(bank[i].key!=null){count++;if(r.a[i]===bank[i].key)ok++}}return 'ตอบ '+done+'/'+r.ids.length+(count?' · คะแนน '+ok+'/'+count:'')+(count<r.ids.length?' · รอเฉลย '+(r.ids.length-count):'')}
+function home(){
+ stamp=0;run=null;view=false;P.replaceChildren();$('import8').hidden=false
+ let state=read()
+ if(state.active)btn(P,'ทำต่อจากรอบที่พักไว้',()=>{run=state.active;show()})
+ let sel=el(P,'select','');sel.setAttribute('aria-label','ชุดติว')
+ let sets={'':'รวมทุกชุด',new:'ยังไม่เคยส่ง',key:'เฉพาะข้อมีเฉลย',wait:'ฝึกโดยไม่คิดคะแนน',plan:'แผน 2570 ครบทุกด้าน',wrong:'แก้ข้อที่ผิดล่าสุด'}
+ for(let t of new Set(bank.map(q=>q.topic)))sets[t]=t
+ let last={},seen=new Set(),recent={}
+ for(let r of state.history)for(let i of r.ids){if(r.a[i]==null)continue;seen.add(i);if(bank[i].key!=null){last[i]=r.a[i]===bank[i].key;recent[i]=[...(recent[i]||[]),last[i]].slice(-12)}}
+ let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
+ for(let t in sets)sel.add(new Option(sets[t]+' · '+pool(t).length,t))
+ sel.value=scope;sel.onchange=()=>scope=sel.value
+ let nav=el(P,'nav',''),num=el(nav,'select','');num.setAttribute('aria-label','จำนวนข้อ')
+ for(let n of [5,10,20,133])num.add(new Option(n===133?'ทุกข้อ':n+' ข้อ',n))
+ num.value=size;num.onchange=()=>size=+num.value
+ function check(t,v,f){let b=el(nav,'label',''),c=el(b,'input','');c.type='checkbox';c.checked=v;c.onchange=()=>f(c.checked);b.append(t)}
+ check('สลับช้อยส์',shuffle,v=>shuffle=v);check('เน้นข้อผิด',adaptive,v=>adaptive=v)
+ el(P,'p','ทำครบแล้วกดส่งเพื่อดูเฉลยตามเอกสาร ข้อที่อ้างถึงตัวเลือกอื่นจะคงลำดับเดิม')
+ btn(P,'เริ่มทำข้อสอบ',()=>{
+ let ids=pool(scope);if(!ids.length)return alert('ยังไม่มีข้อในกลุ่มนี้')
+ if(state.active&&!confirm('แทนที่รอบที่พักไว้?'))return
+ ids=(adaptive?weighted(ids,i=>recent[i]||[]):mixed(ids)).slice(0,size)
+ run={ids,a:{},orders:{},times:{},conf:{},at:0,name:sets[scope]}
+ for(let i of ids)run.orders[i]=shuffle&&!bank[i].lock?mixed([0,1,2,3]):[0,1,2,3]
+ state.active=run;if(save(state))show()
+ }).className='main'
+ if(!state.history.length)return
+ let h=el(P,'details','');el(h,'summary','ประวัติชุดติว · '+state.history.length+' รอบ')
+ btn(h,'ส่งออกประวัติชุดติว',()=>{let b=el(h,'a','');b.download='tutor-history.json';b.href=URL.createObjectURL(new Blob([JSON.stringify(state.history)]));b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)})
+ for(let r of state.history.reverse())btn(el(h,'p',''),new Date(r.date).toLocaleString('th-TH')+' · '+r.name+' · '+stats(r),()=>{run=r;view=true;show()})
+}
+function lap(){if(stamp&&run&&!view){let i=run.ids[run.at];run.times[i]=(run.times[i]||0)+Date.now()-stamp;stamp=0}}
+function sync(){if(!view&&run){let s=read();s.active=run;save(s)}}
+function pic(p,id){let img=el(p,'img','');img.style.width='100%';img.alt='เอกสารประกอบ';img.src='data:image/jpeg;base64,'+data.pics[id]}
+function show(){
+ P.replaceChildren();$('import8').hidden=true;let i=run.ids[run.at],q=bank[i],a=run.a[i]
+ stamp=view||document.hidden?0:Date.now()
+ if(view)el(P,'h3',stats(run))
+ let n=el(P,'nav','');el(n,'b','ข้อ '+(run.at+1)+' / '+run.ids.length+' · '+q.topic)
+ btn(n,view?'กลับหน้าชุด':'พักไว้',()=>{lap();sync();home()})
+ let jump=el(n,'select','');jump.setAttribute('aria-label','เลือกข้อ')
+ run.ids.forEach((v,j)=>jump.add(new Option((j+1)+(run.a[v]==null?' · เว้น':view&&bank[v].key!=null?run.a[v]===bank[v].key?' · ถูก':' · ผิด':' · ตอบแล้ว'),j)))
+ jump.value=run.at
+ function go(j){lap();run.at=j;sync();show();P.scrollIntoView({block:'start'})}
+ jump.onchange=()=>go(+jump.value)
+ if(q.pic)pic(P,q.pic)
+ el(P,'h3',q.prompt)
+ run.orders[i].forEach((v,j)=>{
+ let b=btn(P,L[j]+'. '+q.options[v]+(v===a?' • เลือกแล้ว':'')+(view&&v===q.key?' ✓ เฉลย':''),()=>{if(!view){lap();run.a[i]=a===v?null:v;sync();show()}})
+ b.style.cssText='display:block;width:100%;text-align:left;margin:7px 0;white-space:normal;line-height:1.6;'+(a===v?'border:2px solid #ff8c43;':'')+(view&&q.key===v?'background:#075b48;color:white':'')
+ })
+ if(view){
+ el(P,'p',q.source+' · หน้า '+q.page+' ข้อ '+q.n)
+ el(P,'p',q.key==null?'ต้นฉบับไม่มีเฉลยกำกับ จึงไม่คิดคะแนน':q.why||'ตามตารางเฉลยหน้า 3')
+ if(i===70)el(P,'p','ต้นฉบับมีตัวเลือกซ้ำกัน 2 ตัว โปรดใช้คะแนนข้อนี้ด้วยความระมัดระวัง')
+ if(q.file===8){let d=el(P,'details','');el(d,'summary','ดูหน้าโจทย์และสรุปพัสดุต้นฉบับ');d.ontoggle=()=>{if(d.open&&d.children.length===1)for(let x of [q.page,1,2,3,4])pic(d,'8-'+x)}}
+ }else{let c=el(P,'nav','');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,(run.conf[i]===j+1?'✓ ':'')+v,()=>{lap();run.conf[i]=j+1;sync();show()}))}
+ let f=el(P,'nav','')
+ if(run.at)btn(f,'ย้อนกลับ',()=>go(run.at-1))
+ if(run.at+1<run.ids.length)btn(f,'ถัดไป →',()=>go(run.at+1))
+ if(!view)btn(f,'ส่งคำตอบ',()=>{
+ let left=run.ids.filter(j=>run.a[j]==null).length
+ if(!confirm('เว้น '+left+' ข้อ ยืนยันส่งคำตอบ?'))return
+ lap();let s=read();run.date=Date.now();s.history.push(run);delete s.active;if(!save(s))return
+ view=true;let ids=run.ids.filter(j=>bank[j].key!=null)
+ if(ids.length)window.cddArchive?.('ติวเตอร์ · '+run.name,'สอบ',ids,j=>({...bank[j],answerIndex:bank[j].key,reference:bank[j].source}),run.a,run.times,run.conf,run.orders)
+ go(0)
+ }).className='main'
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lap();sync()}else if(run&&!view)stamp=Date.now()})
+window.addEventListener('pagehide',()=>{lap();sync()})
+if(window.localTutorPack)load(window.localTutorPack)
+else cache().then(d=>{if(d&&!bank)load(d)}).catch(()=>{})
+})()</script></body></html>
