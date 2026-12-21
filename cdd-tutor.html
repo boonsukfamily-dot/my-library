@@ -1,6 +1,40 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>พัฒนากร · ฝึกจากเล่มติว</title><style>
 *{box-sizing:border-box}body{color-scheme:dark;background:#0c1015;color:#f3f5f9;font:16px/1.7 system-ui,'Noto Sans Thai',sans-serif;margin:0 auto;width:min(94%,820px);padding:20px 0 80px;overflow-wrap:anywhere}a,summary{color:#62dbc6}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(23px,4vw,32px)}h2{font-size:20px}small,.dim{color:#aebbc9;font-size:14px}header,section,details{background:#171d25;padding:clamp(14px,3vw,23px);border:1px solid #2c3541;border-radius:16px;margin:15px 0}header{background:linear-gradient(130deg,#086757,#135d85);border:none}header small{color:#d2fff2}summary,button,select{cursor:pointer}button,select,input{font:inherit;background:#222b36;color:inherit;border:1px solid #414d5f;padding:10px 14px;border-radius:11px;max-width:100%}button:hover{border-color:#44d5bc}button:disabled{opacity:.5;cursor:auto}.main,[aria-pressed=true]{background:#097762;border-color:#31af97}nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.row{justify-content:space-between}select{flex:auto;min-width:0}.warn{color:#ffbd6b}progress{accent-color:#37cbb0;width:100%}#answers button{display:block;width:100%;margin:8px 0;text-align:left}#answers button:disabled{opacity:1}.yes{border-color:#2dd49f;background:#113b34}.no{background:#48252f;border-color:#ff7488}#stem,#why{white-space:pre-line}#why{background:#10161d;padding:14px;border-radius:10px}#map{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-height:22vh;overflow:auto;padding:3px}#map button{padding:6px 0}#map .current{outline:2px solid #ffb759}#tips details{margin:8px 0}#tips p{margin:10px 0}#hint{color:#ffbf72}.summary{border-left:3px solid #39cbae;padding-left:12px;margin:12px 0}@media(max-width:550px){#map{grid-template-columns:repeat(5,1fr)}button{font-size:15px}.row{gap:4px}}
-</style></head><body><script>(()=>{
+
+body.playing{padding:0 0 32px;width:min(94%,840px)}
+body.playing>:not(#setup):not(#packs),body.playing #setup>:not(#packs),body.playing #packs>:not(#panel8):not(#message8){display:none!important}
+body.playing #packs{background:none;border:0;padding:0;margin:0}
+.playing #message8:empty{display:none}
+.top8,.foot8,.row8{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top8{position:sticky;top:0;z-index:3;background:#0c1015f7;padding:13px 0;border-bottom:1px solid #303844}
+.top8 div{text-align:center;flex:1;min-width:0}.top8 b{display:block;font-size:16px}.top8 small{display:block;color:#9edbd3;font-size:13px}
+.top8 button,.foot8 button{font-weight:600;white-space:nowrap;padding:9px 13px}
+.top8 button:first-child,.flag8{background:transparent;border-color:transparent;color:#bec9d7}
+.top8 .main,.foot8 .main{background:linear-gradient(115deg,#087762,#126486);border-color:#329e98}
+.card8,#taking{border-left:4px solid #ff993e;background:#171d25;border-radius:15px;box-shadow:0 12px 36px #0002}
+.card8{padding:clamp(15px,4vw,32px);margin:20px 0 12px;border-top:1px solid #303a47}
+.row8 b{display:flex;gap:10px;align-items:center}.row8 i,.choice8 i,#answers i{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;background:#354251;font:600 15px system-ui;color:white}
+.row8 i{background:#ffae56;color:#291803}.flag8{font-size:14px;padding:6px}.flag8.marked{color:#ffc17c}
+.card8 h3,#stem{font-size:clamp(17px,2vw,20px);font-weight:550;line-height:1.8;margin:22px 0}
+.card8 .choice8,#answers button{display:flex;align-items:center;gap:13px;padding:14px 15px;margin:10px 0;width:100%;text-align:left;border-radius:13px;background:#1c2530;border:1px solid #374352;color:#e7edf5;line-height:1.65;opacity:1}
+.choice8 span,#answers span{min-width:0;flex:1}.choice8 i,#answers i{flex:none}
+.choice8:hover:not(:disabled){border-color:#60cdb8}
+.card8 .chosen,#answers button[aria-pressed=true]{background:#35281f;border-color:#ffa155}
+.chosen i,#answers [aria-pressed=true] i{background:#f69942;color:#21170c}
+.card8 .yes,#answers .yes{background:#103a32;border-color:#2bce99;color:#c4ffed}
+.card8 .no,#answers .no{background:#43232d;border-color:#ff7787;color:#ffd5dc}
+.yes i,#answers .yes i{background:#087e61}.no i,#answers .no i{background:#ba344c}
+.explain8,#why{background:#30281b;border:1px solid #87622e;border-radius:13px;padding:18px;margin-top:20px;color:#ffedd0}
+.explain8 b,#why b{color:#ffcb79}.explain8 p{margin:7px 0}.explain8 small{display:block;margin-top:10px;color:#dac4a1}
+.grid8,#map{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;padding:5px;max-height:210px;overflow:auto}
+.grid8 button,#map button{border-radius:50%;width:100%;aspect-ratio:1;padding:0;font-size:14px;position:relative;font-variant-numeric:tabular-nums}
+.grid8 .done,#map .done{background:#183c49;border-color:#3d92a6}
+.grid8 .yes,#map .yes{color:#8defce}.grid8 .no,#map .no{color:#ffaaba}
+.grid8 .current,#map .current{background:#ff9e43;color:#26180c;font-weight:750;outline:2px solid #ffbd7a;outline-offset:1px}
+.grid8 .marked:after{content:"";position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:#ffcc64;border:1px solid #171d25}
+.tray8{background:#131a22;border:1px solid #2c3743;border-radius:15px;padding:12px}.foot8{margin:12px 3px 0}.foot8 small{text-align:center}
+@media(max-width:550px){.top8 button,.foot8 button{padding:9px 7px;font-size:13px}.top8 b{font-size:14px}.top8 small{font-size:12px}.card8{margin:12px 0;padding:13px}.card8 .choice8,#answers button{padding:12px 10px;gap:10px;font-size:16px}.grid8,#map{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:5px;max-height:164px}.tray8{padding:8px}.flag8{font-size:13px}.row8 i,.choice8 i,#answers i{width:30px;height:30px}}
+body:has(#taking:not([hidden]))>:not(#taking){display:none!important}#taking:not([hidden]){display:flex;flex-direction:column}#taking #map{order:5}#taking nav:last-child{order:6;justify-content:space-between}#taking #conf:not([hidden]){order:4}#taking #counter{color:#ffb868}</style></head><body><script>(()=>{
 const box=document.createElement('details')
 box.style.cssText='margin:10px auto;max-width:820px;padding:10px;border:1px solid #80808066;border-radius:12px;overflow-wrap:anywhere'
 box.innerHTML='<summary style="cursor:pointer;font-weight:bold">ประวัติสอบและจุดอ่อน · ในเครื่องนี้</summary><p>เก็บรอบที่ส่งแล้วในเบราว์เซอร์นี้ แยกจากการซิงก์ สำรองก่อนล้างข้อมูล</p><select aria-label="เลือกชุดสอบ"><option value="">ทุกชุด</option></select> <button type="button">ส่งออก JSON ทุกชุด</button><div></div>'
@@ -231,7 +265,7 @@ function draw(scroll=true){
  $('pause').textContent=view?'กลับหน้าชุดฝึก':'พักไว้'
  $('progress').max=ids.length;$('progress').value=Object.keys(session.ans).length
  $('map').replaceChildren()
- ids.forEach((j,k)=>{let v=session.ans[j],color=view||!session.exam&&v!=null?(v===items[j].answerIndex?'yes':'no'):v==null?'':'yes'
+ ids.forEach((j,k)=>{let v=session.ans[j],color=view||!session.exam&&v!=null?(v===items[j].answerIndex?'yes':'no'):v==null?'':'done'
  const b=node('button',k+1,color+(i===j?' current':''));b.onclick=()=>goto(k);$('map').append(b)})
  if(scroll&&ids.length>40&&$('map').children[session.at])$('map').scrollTop=Math.max(0,$('map').children[session.at].offsetTop-$('map').offsetTop-45)
  $('stem').textContent=q.prompt+(q.statements?.length?'\n\n'+q.statements.map((t,k)=>'กขคงจ'[k]+'. '+t).join('\n')+'\n\nเลือกชุดข้อความที่ถูกต้องครบทั้งหมด':'')
@@ -240,6 +274,7 @@ function draw(scroll=true){
  $('answers').replaceChildren()
  const order=orderOf(session,i,q)
  order.forEach((k,pos)=>{const v=q.options[k];let b=node('button',letters[pos]+'. '+(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':''))
+ b.textContent='';b.append(node('i',letters[pos]),node('span',(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':'')))
  b.disabled=closed;if(closed){if(k===q.answerIndex)b.className='yes';else if(a===k)b.className='no'}else b.setAttribute('aria-pressed',String(a===k))
  b.onclick=()=>pick(k);$('answers').append(b)})
  $('why').hidden=!closed;$('why').replaceChildren()
@@ -282,6 +317,7 @@ function load(d){
 $('import8').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());load(d);try{await cache(d)}catch{msg.textContent='เปิดได้ชั่วคราว เลือกไฟล์อีกครั้งเมื่อกลับมา'}}catch{msg.textContent='ตรวจสอบไฟล์ CDD-Tutor-315.json อีกครั้ง'}}
 function stats(r){let ok=0,count=0,done=0;for(let i of r.ids){if(r.a[i]!=null)done++;if(bank[i].key!=null){count++;if(r.a[i]===bank[i].key)ok++}}return 'ตอบ '+done+'/'+r.ids.length+(count?' · คะแนน '+ok+'/'+count:'')+(count<r.ids.length?' · รอเฉลย '+(r.ids.length-count):'')}
 function home(){
+ document.body.classList.remove('playing');msg.textContent='พร้อมฝึก '+bank.length+' ข้อ · มีเฉลย '+bank.filter(q=>q.key!=null).length+' ข้อ'
  stamp=0;run=null;view=false;P.replaceChildren();$('import8').hidden=false
  let state=read()
  if(state.active)btn(P,'ทำต่อจากรอบที่พักไว้',()=>{run=state.active;show()})
@@ -291,7 +327,9 @@ function home(){
  for(let t of new Set(bank.map(q=>q.topic)))sets[t]=t
  let last={},seen=new Set(),recent={}
  for(let r of state.history)for(let i of r.ids){if(r.a[i]==null)continue;seen.add(i);if(bank[i].key!=null){last[i]=r.a[i]===bank[i].key;recent[i]=[...(recent[i]||[]),last[i]].slice(-12)}}
- let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='added'&&i>=133||t==='unique'&&i>=133&&!bank[i].repeat||t==='four'&&bank[i].options.length===4||t==='five'&&bank[i].options.length===5||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
+ sets.flags='ปักธงทบทวน'
+ let flags=JSON.parse(localStorage.getItem(k+'-flags')||'{}')
+ let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='flags'&&flags[i]||t==='added'&&i>=133||t==='unique'&&i>=133&&!bank[i].repeat||t==='four'&&bank[i].options.length===4||t==='five'&&bank[i].options.length===5||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
  for(let t in sets)sel.add(new Option(sets[t]+' · '+pool(t).length,t))
  sel.value=scope;sel.onchange=()=>scope=sel.value
  let nav=el(P,'nav',''),num=el(nav,'select','');num.setAttribute('aria-label','จำนวนข้อ')
@@ -325,39 +363,71 @@ function lap(){if(stamp&&run&&!view){let i=run.ids[run.at];run.times[i]=(run.tim
 function sync(){if(!view&&run){let s=read();s.active=run;save(s)}}
 function pic(p,id){let img=el(p,'img','');img.style.width='100%';img.alt='เอกสารประกอบ';img.src='data:image/jpeg;base64,'+data.pics[id]}
 function show(){
+ const entering=!document.body.classList.contains('playing');if(entering)window.scrollTo(0,0)
+ document.body.classList.add('playing');msg.textContent=''
  P.replaceChildren();$('import8').hidden=true;let i=run.ids[run.at],q=bank[i],a=run.a[i]
  stamp=view||document.hidden?0:Date.now()
- if(view)el(P,'h3',stats(run))
- let n=el(P,'nav','');el(n,'b','ข้อ '+(run.at+1)+' / '+run.ids.length+' · '+q.topic)
- btn(n,view?'กลับหน้าชุด':'พักไว้',()=>{lap();sync();home()})
- let jump=el(n,'select','');jump.setAttribute('aria-label','เลือกข้อ')
- run.ids.forEach((v,j)=>jump.add(new Option((j+1)+(run.a[v]==null?' · เว้น':view&&bank[v].key!=null?run.a[v]===bank[v].key?' · ถูก':' · ผิด':' · ตอบแล้ว'),j)))
- jump.value=run.at
- function go(j){lap();run.at=j;sync();show();P.scrollIntoView({block:'start'})}
- jump.onchange=()=>go(+jump.value)
- if(q.pic)pic(P,q.pic)
- el(P,'h3',q.prompt)
+ function go(j){lap();run.at=j;sync();show();window.scrollTo(0,0)}
+ function back(){lap();sync();home();window.scrollTo(0,0)}
+ let n=el(P,'div','');n.className='top8'
+ btn(n,view?'← กลับ':'← พักไว้',back)
+ let title=el(n,'div','');el(title,'b',q.topic)
+ let graded=run.ids.filter(j=>bank[j].key!=null),hits=graded.filter(j=>bank[j].key===run.a[j]).length
+ el(title,'small',view?(graded.length?'คะแนน '+Math.round(hits*100/graded.length)+'% · ':'')+stats(run).replace('คะแนน ',''):'โหมดสอบ · ตอบแล้ว '+run.ids.filter(j=>run.a[j]!=null).length+' / '+run.ids.length)
+ btn(n,view?'เสร็จสิ้น':'ส่งคำตอบ',view?back:submitRound).className='main'
+ let card=el(P,'div','');card.className='card8'
+ let line=el(card,'div','');line.className='row8'
+ let label=el(line,'b','');el(label,'i',run.at+1);el(label,'span','คำถาม')
+ let marks=JSON.parse(localStorage.getItem(k+'-flags')||'{}')
+ let flag=btn(line,marks[i]?'⚑ ปักธงแล้ว':'⚐ ปักธงทบทวน',()=>{
+ if(marks[i])delete marks[i];else marks[i]=true
+ try{localStorage.setItem(k+'-flags',JSON.stringify(marks))}catch{return alert('บันทึกธงไม่ได้')}
+ lap();show()
+ });flag.className='flag8'+(marks[i]?' marked':'');flag.setAttribute('aria-pressed',String(!!marks[i]))
+ if(q.pic)pic(card,q.pic)
+ el(card,'h3',q.prompt)
  run.orders[i].forEach((v,j)=>{
- let b=btn(P,L[j]+'. '+q.options[v]+(v===a?' • เลือกแล้ว':'')+(view&&v===q.key?' ✓ เฉลย':''),()=>{if(!view){lap();run.a[i]=a===v?null:v;sync();show()}})
- b.style.cssText='display:block;width:100%;text-align:left;margin:7px 0;white-space:normal;line-height:1.6;'+(a===v?'border:2px solid #ff8c43;':'')+(view&&q.key===v?'background:#075b48;color:white':'')
+ let b=btn(card,'',()=>{if(!view){lap();run.a[i]=a===v?null:v;sync();show()}})
+ let result=view&&q.key===v?'yes':view&&q.key!=null&&a===v?'no':a===v?'chosen':''
+ b.className='choice8 '+result;b.disabled=view;b.setAttribute('aria-pressed',String(a===v))
+ el(b,'i',L[j]);el(b,'span',q.options[v])
+ if(result)el(b,'strong',result==='no'?'✕':result==='yes'?'✓':'●')
  })
  if(view){
- el(P,'p',q.source+' · หน้า '+q.page+' ข้อ '+q.n)
- el(P,'p',q.key==null?'ต้นฉบับไม่มีเฉลยกำกับ จึงไม่คิดคะแนน':q.why||(q.file===14?'ตามตารางเฉลยหน้า 25':'ตามตารางเฉลยหน้า 3'))
- if(i===70||q.duplicate)el(P,'p','ต้นฉบับมีตัวเลือกซ้ำกัน 2 ตัว โปรดใช้คะแนนข้อนี้ด้วยความระมัดระวัง')
- if(q.repeat)el(P,'p','ตรงกับข้อในหนังสือเล่มเดิม หน้า '+q.repeat);if(q.file===8){let d=el(P,'details','');el(d,'summary','ดูหน้าโจทย์และสรุปพัสดุต้นฉบับ');d.ontoggle=()=>{if(d.open&&d.children.length===1)for(let x of [q.page,1,2,3,4])pic(d,'8-'+x)}}
- }else{let c=el(P,'nav','');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,(run.conf[i]===j+1?'✓ ':'')+v,()=>{lap();run.conf[i]=j+1;sync();show()}))}
- let f=el(P,'nav','')
- if(run.at)btn(f,'ย้อนกลับ',()=>go(run.at-1))
- if(run.at+1<run.ids.length)btn(f,'ถัดไป →',()=>go(run.at+1))
- if(!view)btn(f,'ส่งคำตอบ',()=>{
+ let why=el(card,'div','');why.className='explain8'
+ const letter=v=>L[run.orders[i].indexOf(v)]
+ el(why,'b',q.key==null?'รอเฉลย · ไม่คิดคะแนน':'เฉลย '+letter(q.key)+' · '+(a==null?'เว้นไว้':a===q.key?'ตอบถูก':'คุณตอบ '+letter(a)))
+ if(q.key!=null)el(why,'p',q.options[q.key])
+ el(why,'p',q.key==null?'ต้นฉบับไม่มีเฉลยกำกับ':q.why||(q.file===14?'ตามตารางเฉลยหน้า 25':'ตามตารางเฉลยหน้า 3'))
+ if(q.key==null&&a!=null)el(why,'p','คุณตอบ '+letter(a))
+ el(why,'small',q.source+' · หน้า '+q.page+' ข้อ '+q.n)
+ if(i===70||q.duplicate)el(why,'p','ต้นฉบับมีตัวเลือกซ้ำกัน 2 ตัว โปรดใช้คะแนนข้อนี้ด้วยความระมัดระวัง')
+ if(q.repeat)el(why,'small','ตรงกับข้อในหนังสือเล่มเดิม หน้า '+q.repeat)
+ if(q.file===8){let d=el(card,'details','');el(d,'summary','ดูหน้าโจทย์และสรุปพัสดุต้นฉบับ');d.ontoggle=()=>{if(d.open&&d.children.length===1)for(let x of [q.page,1,2,3,4])pic(d,'8-'+x)}}
+ }else{let c=el(card,'nav','');el(c,'small','ความมั่นใจ');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,v,()=>{lap();run.conf[i]=j+1;sync();show()}).setAttribute('aria-pressed',String(run.conf[i]===j+1)))}
+ let tray=el(P,'div','');tray.className='tray8'
+ let grid=el(tray,'div','');grid.className='grid8'
+ run.ids.forEach((v,j)=>{
+ let ans=run.a[v],key=bank[v].key
+ let status=ans==null?'':view&&key!=null?ans===key?'yes':'no':'done'
+ let b=btn(grid,j+1,()=>go(j));b.className=status+(j===run.at?' current':'')+(marks[v]?' marked':'')
+ b.setAttribute('aria-label','ข้อ '+(j+1)+' '+({yes:'ถูก',no:'ผิด',done:'ตอบแล้ว'}[status]||'ยังไม่ได้ตอบ')+(marks[v]?' ปักธง':''))
+ if(j===run.at)b.setAttribute('aria-current','step')
+ })
+ let current=grid.children[run.at];grid.scrollTop=Math.max(0,current.offsetTop-(grid.clientHeight-current.offsetHeight)/2)
+ let f=el(tray,'div','');f.className='foot8'
+ btn(f,'‹ ก่อนหน้า',()=>go(run.at-1)).disabled=!run.at
+ el(f,'small','ข้อ '+(run.at+1)+' / '+run.ids.length)
+ if(run.at+1<run.ids.length)btn(f,'ถัดไป ›',()=>go(run.at+1))
+ else btn(f,view?'เสร็จสิ้น':'ส่งคำตอบ',view?back:submitRound).className='main'
+ function submitRound(){
  let left=run.ids.filter(j=>run.a[j]==null).length
  if(!confirm('เว้น '+left+' ข้อ ยืนยันส่งคำตอบ?'))return
  lap();let s=read();run.date=Date.now();s.history.push(run);delete s.active;if(!save(s))return
  view=true;let ids=run.ids.filter(j=>bank[j].key!=null)
  if(ids.length)window.cddArchive?.('ติวเตอร์ · '+run.name,'สอบ',ids,j=>({...bank[j],answerIndex:bank[j].key,reference:bank[j].source}),run.a,run.times,run.conf,run.orders)
  go(0)
- }).className='main'
+ }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){lap();sync()}else if(run&&!view)stamp=Date.now()})
 window.addEventListener('pagehide',()=>{lap();sync()})
