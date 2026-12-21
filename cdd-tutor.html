@@ -1,6 +1,77 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>พัฒนากร · ฝึกจากเล่มติว</title><style>
 *{box-sizing:border-box}body{color-scheme:dark;background:#0c1015;color:#f3f5f9;font:16px/1.7 system-ui,'Noto Sans Thai',sans-serif;margin:0 auto;width:min(94%,820px);padding:20px 0 80px;overflow-wrap:anywhere}a,summary{color:#62dbc6}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(23px,4vw,32px)}h2{font-size:20px}small,.dim{color:#aebbc9;font-size:14px}header,section,details{background:#171d25;padding:clamp(14px,3vw,23px);border:1px solid #2c3541;border-radius:16px;margin:15px 0}header{background:linear-gradient(130deg,#086757,#135d85);border:none}header small{color:#d2fff2}summary,button,select{cursor:pointer}button,select,input{font:inherit;background:#222b36;color:inherit;border:1px solid #414d5f;padding:10px 14px;border-radius:11px;max-width:100%}button:hover{border-color:#44d5bc}button:disabled{opacity:.5;cursor:auto}.main,[aria-pressed=true]{background:#097762;border-color:#31af97}nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.row{justify-content:space-between}select{flex:auto;min-width:0}.warn{color:#ffbd6b}progress{accent-color:#37cbb0;width:100%}#answers button{display:block;width:100%;margin:8px 0;text-align:left}#answers button:disabled{opacity:1}.yes{border-color:#2dd49f;background:#113b34}.no{background:#48252f;border-color:#ff7488}#stem,#why{white-space:pre-line}#why{background:#10161d;padding:14px;border-radius:10px}#map{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-height:22vh;overflow:auto;padding:3px}#map button{padding:6px 0}#map .current{outline:2px solid #ffb759}#tips details{margin:8px 0}#tips p{margin:10px 0}#hint{color:#ffbf72}.summary{border-left:3px solid #39cbae;padding-left:12px;margin:12px 0}@media(max-width:550px){#map{grid-template-columns:repeat(5,1fr)}button{font-size:15px}.row{gap:4px}}
-</style></head><body>
+</style></head><body><script>(()=>{
+const box=document.createElement('details')
+box.style.cssText='margin:10px auto;max-width:820px;padding:10px;border:1px solid #80808066;border-radius:12px;overflow-wrap:anywhere'
+box.innerHTML='<summary style="cursor:pointer;font-weight:bold">ประวัติสอบและจุดอ่อน · ในเครื่องนี้</summary><p>เก็บรอบที่ส่งแล้วในเบราว์เซอร์นี้ แยกจากการซิงก์ สำรองก่อนล้างข้อมูล</p><select aria-label="เลือกชุดสอบ"><option value="">ทุกชุด</option></select> <button type="button">ส่งออก JSON ทุกชุด</button><div></div>'
+document.body.prepend(box)
+const sel=box.querySelector('select'),out=box.querySelector('div'),prefix='cdd_round_pending_'
+const el=(p,t,v)=>{const a=document.createElement(t);a.textContent=v;p.append(a);return a}
+const open=()=>new Promise((yes,no)=>{let r=indexedDB.open('cddRoundsV1',1);r.onupgradeneeded=()=>r.result.createObjectStore('rounds',{keyPath:'id'});r.onerror=()=>no(r.error);r.onsuccess=()=>yes(r.result)})
+async function dbio(row){
+ const db=await open()
+ try{return await new Promise((yes,no)=>{const tx=db.transaction('rounds',row?'readwrite':'readonly'),s=tx.objectStore('rounds'),r=row?s.put(row):s.getAll();tx.oncomplete=()=>yes(r.result);tx.onabort=()=>no(tx.error)})}finally{db.close()}
+}
+async function persist(r){
+ try{await dbio(r)}catch{try{if(localStorage.getItem(prefix+r.id))return}catch{}alert('บันทึกประวัติรอบนี้ไม่ได้ โปรดตรวจพื้นที่ว่าง');return}
+ try{localStorage.removeItem(prefix+r.id)}catch{}
+}
+window.cddArchive=(name,mode,ids,get,ans,times={},conf={},orders={})=>{
+ const date=Date.now(),id=date+'-'+Math.random().toString(36).slice(2)
+ const rows=ids.map(i=>{
+ const q=get(i),a=ans[i]??-1,b=q.answerIndex,o=orders?.[i]||q.options.map((_,j)=>j)
+ return {i,topic:q.topic||q.tag||name,prompt:q.prompt,statements:q.statements,options:q.options,order:o,selected:a,correct:b,ms:times?.[i]??null,confidence:conf?.[i]||0,reference:q.reference||q.ref||''}
+ })
+ const r={date,id,name,mode,rows}
+ try{localStorage.setItem(prefix+id,JSON.stringify(r))}catch{}
+ persist(r).then(()=>{if(box.open)draw()})
+}
+function pending(){try{return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>JSON.parse(localStorage.getItem(k))).filter(Boolean)}catch{return []}}
+pending().forEach(persist)
+async function read(){
+ const a=pending();let b
+ try{b=await dbio()}catch{alert('เปิดฐานประวัติไม่ได้ ข้อมูลที่แสดงอาจไม่ครบ');b=[]}
+ return [...new Map([...a,...b].map(r=>[r.id,r])).values()].sort((x,y)=>y.date-x.date)
+}
+box.querySelector('button').onclick=async()=>{
+ const a=document.createElement('a');a.download='CDD-history-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(await read())],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+const pct=(n,d)=>d?Math.round(n*100/d)+'%':'—'
+async function draw(){
+ const all=await read()
+ for(const name of new Set(all.map(r=>r.name)))if(!Array.from(sel.options).some(o=>o.value===name))sel.add(new Option(name,name))
+ const rounds=all.filter(r=>!sel.value||r.name===sel.value)
+ out.replaceChildren()
+ if(!rounds.length){el(out,'p','ยังไม่มีรอบที่ส่งหลังเปิดใช้ประวัติ');return}
+ const stats=new Map(),miss=new Map()
+ for(const r of rounds)for(const x of r.rows){
+ const t=x.topic,s=stats.get(t)||{ok:0,bad:0,skip:0,sure:0}
+ if(x.selected<0)s.skip++
+ else if(x.selected===x.correct)s.ok++
+ else{s.bad++;if(x.confidence===3)s.sure++;miss.set(x.prompt,(miss.get(x.prompt)||0)+1)}
+ stats.set(t,s)
+ }
+ el(out,'h3','จุดอ่อนจาก '+rounds.length+' รอบ · เรียงตามจำนวนครั้งที่ผิด')
+ el(out,'small','ความแม่นยำคิดเฉพาะที่ตอบ รวมการฝึกซ้ำ ควรดูจำนวนครั้งประกอบ')
+ for(const [t,s] of [...stats].sort((a,b)=>b[1].bad-a[1].bad))el(out,'p',t+' · '+pct(s.ok,s.ok+s.bad)+' · ถูก '+s.ok+' ผิด '+s.bad+' เว้น '+s.skip+' มั่นใจแต่ผิด '+s.sure)
+ const repeat=[...miss].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1])
+ if(repeat.length)el(out,'h3','ข้อผิดซ้ำ 10 อันดับแรก')
+ for(const [q,n] of repeat.slice(0,10))el(out,'p','ผิด '+n+' ครั้ง · '+q)
+ el(out,'h3','ผลรายรอบ · กดเพื่อดูคำตอบ')
+ for(const r of rounds){
+ const d=el(out,'details',''),ok=r.rows.filter(x=>x.selected===x.correct).length
+ el(d,'summary',new Date(r.date).toLocaleString('th-TH')+' · '+r.name+' · '+r.mode+' · '+ok+'/'+r.rows.length)
+ d.ontoggle=()=>{if(!d.open||d.children.length>1)return
+ r.rows.forEach((x,j)=>{
+ const letter=k=>(x.options.length===4?'กขคง':'ABCDE')[x.order.indexOf(k)]
+ el(d,'b',(j+1)+'. '+(x.selected<0?'เว้น':x.selected===x.correct?'ถูก':'ผิด')+' · '+x.prompt)
+ if(x.statements?.length)el(d,'p',x.statements.map((v,k)=>'กขคงจ'[k]+'. '+v).join(' · '))
+ el(d,'p','ตอบ '+(x.selected<0?'—':letter(x.selected)+' '+x.options[x.selected])+' · เฉลย '+letter(x.correct)+' '+x.options[x.correct]+(x.ms==null?'':' · '+Math.round(x.ms/1000)+' วินาที')+' '+(['','เดา','ลังเล','มั่นใจ'][x.confidence]||''))
+ })}
+ }
+}
+box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
+})()</script>
 <a href="./cdd.html">← หลักสูตรพัฒนากร</a>
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
@@ -144,6 +215,7 @@ function finish(){
  lap();const missed=session.ids.filter(i=>session.ans[i]==null)
  if(!confirm((missed.length?'เว้นไว้ '+missed.length+' ข้อ จะไม่ได้คะแนน\n':'')+'ส่งคำตอบและดูคะแนน?')){draw(false);return}
  session.ids.forEach(i=>{if(session.exam||session.ans[i]==null)log(i)});session.at=Math.max(0,session.ids.findIndex(i=>!state.records[i].ok))
+ cddArchive($('scope').selectedOptions[0].textContent,session.exam?'สอบ':'ฝึก',session.ids,i=>items[i],session.ans,session.times,session.conf,session.orders)
  state.last=session;delete state.active;saveLocal();reviewLast()
 }
 function draw(scroll=true){
