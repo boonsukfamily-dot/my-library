@@ -80,91 +80,35 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
  <div class="row"><b>เล่มใหม่ · พ.ร.บ. บัตรประจำตัวประชาชน พ.ศ. 2526</b></div>
  <p class="hint">8 บท · 16 บัตรคำ · ทำบัตรครั้งแรก อายุบัตร เปลี่ยนบัตร และค่าปรับเป็นพินัย</p>
  <button class="main" type="button" onclick="openIdcardCourse()">เปิดเล่มบัตรประจำตัวประชาชน</button>
- <a href="#exam-idcard">ทำข้อสอบชุด 04</a>
+ 
 </div>
 <div id="procedureStarter" class="coach" style="margin:14px 0" hidden>
  <div class="row"><b>เล่ม 05 · พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539</b></div>
  <p class="hint">10 บท · 20 บัตรคำ · อำนาจเจ้าหน้าที่ รับฟังคู่กรณี แจ้งคำสั่ง อุทธรณ์ และเพิกถอน</p>
  <button class="main" type="button" onclick="openProcedureCourse()">เปิดเล่มวิธีปฏิบัติราชการทางปกครอง</button>
- <a href="#exam-procedure">ทำข้อสอบชุด 05</a>
+ 
 </div>
 <div id="informationStarter" class="coach" style="margin:14px 0" hidden>
 <div class="row"><b>เล่ม 06 · พ.ร.บ. ข้อมูลข่าวสารของราชการ พ.ศ. 2540</b></div>
 <p class="hint">8 บท · 16 บัตรคำ · เปิดเผย ขอข้อมูล ร้องเรียน อุทธรณ์ และข้อมูลส่วนบุคคล</p>
 <button class="main" type="button" onclick="openInformationCourse()">เปิดเล่มข้อมูลข่าวสารของราชการ</button>
-<a href="#exam-information">ทำข้อสอบชุด 06</a>
+
 </div>
 <div id="liabilityStarter" class="coach" style="margin:14px 0" hidden>
 <div class="row"><b>เล่ม 07 · พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่ พ.ศ. 2539</b></div>
 <p class="hint">8 บท · 16 บัตรคำ · ใครต้องรับผิด เรียกชดใช้ได้เมื่อไร และเริ่มนับอายุความจากวันไหน</p>
 <button class="main" type="button" onclick="openLiabilityCourse()">เปิดเล่มความรับผิดทางละเมิดของเจ้าหน้าที่</button>
-<a href="#exam-liability">ทำข้อสอบชุด 07</a>
+
 </div>
-<details id="tools"><summary>กรองตามเล่มและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="activeGroup=this.value;searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden><nav id="examNav"><button class="main" onclick="examPane(0)">ทำข้อสอบ</button><button onclick="examPane(1)">สถิติ</button><button onclick="examPane(2)">ทบทวน</button><button onclick="examPane(3)">กฎเหล็ก</button><button onclick="examPane(4)">ตั้งค่า</button></nav>
-<div id="analytics" hidden></div><div id="examStart">
-<div class="coach"><div class="row"><b>◎ ฝึกตามเป้าหมาย</b><small id="todayText"></small></div><progress id="dayBar"></progress>
-<p class="hint">พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 · คลัง 20 ข้อ</p>
-<select id="focusTopic" aria-label="เลือกหัวข้อ"><option value="">ทุกหัวข้อ</option></select>
-<div class="modegrid" id="modeButtons">
-<button onclick="setDrill(0)">ฝึกฝน<small>เฉลยทันทีทุกข้อ</small></button>
-<button onclick="setDrill(1)">จับเวลาทั้งชุด<small>สอบ 20 ข้อ · แนะนำ 35 นาที</small></button>
-<button onclick="setDrill(2)">จับเวลารายข้อ<small>30 วินาที · หมดเวลาแล้วเฉลย</small></button>
-<button onclick="setDrill(3)">ทบทวนตามกำหนด<small>เว้นระยะ 1, 3, 7, 14, 30 วัน</small></button>
-<button onclick="setDrill(4)">จุดอ่อน<small>ข้อที่ผิดหรือเว้นไว้ล่าสุด</small></button>
-</div>
-<nav id="qty"><b>จำนวนข้อ</b><select id="amount" aria-label="จำนวนข้อ"><option value="5">5</option><option value="10">10</option><option value="20">ทั้งหมด</option></select><label><input type="checkbox" id="smart" checked> เน้นข้อที่พลาดและข้อใหม่</label></nav>
-<small id="poolText"></small>
-<nav><button class="main" id="goDrill" onclick="startDrill()">เริ่มทำข้อสอบ</button><button id="resumeDrill" onclick="resumeSession()">ทำต่อ</button></nav></div>
-<details class="coach" id="exam-liability" style="margin:14px 0">
-<summary><strong>ชุด 07 · ความรับผิดทางละเมิดของเจ้าหน้าที่ · 20 ข้อ</strong></summary>
-<p class="hint">10 ข้อแบบหลายข้อความ · สลับช้อยส์เมื่อเริ่มรอบใหม่ · เฉลยพร้อมมาตราหลังส่ง · พักและทำต่อในเบราว์เซอร์เดิมได้ ผลไม่ซิงก์ข้ามเครื่อง</p>
-<div id="liabilityQuizBody"></div>
-<p class="hint"><a href="#law-liability">อ่านเล่ม 07</a> · อ้างอิง <a href="https://media-api.admincourt.go.th/v1/file/finder?path=%2Fupload%2Fwebcms%2FLawRule%2FLawRule_091220_150247.PDF" target="_blank" rel="noopener">ตัวบท พ.ร.บ. (สำนักงานศาลปกครอง)</a> · <a href="https://ratchakitcha.soc.go.th/documents/136063.pdf" target="_blank" rel="noopener">ราชกิจจานุเบกษา · ฉบับที่ 32</a> · <a href="https://media-api.admincourt.go.th/v1/file/view/31930?download=true#page=1" target="_blank" rel="noopener">สำนักงานศาลปกครอง · การฟ้องหลังได้รับแจ้งผล</a></p>
-<noscript>ต้องเปิด JavaScript เพื่อทำข้อสอบ</noscript>
-</details>
-<details class="coach" id="exam-information" style="margin:14px 0">
-<summary><strong>ชุด 06 · ข้อมูลข่าวสารของราชการ · 20 ข้อ</strong></summary>
-<p class="hint">10 ข้อแบบหลายข้อความ · พักและทำต่อได้ · เฉลยพร้อมมาตราหลังส่ง · ผลเก็บในเบราว์เซอร์นี้ ไม่ซิงก์ข้ามเครื่อง</p>
-<div id="informationQuizBody"></div>
+<details id="tools"><summary>กรองตามเล่มและจัดการข้อมูล</summary><nav><select id="groupFilter" onchange="activeGroup=this.value;searchAll()"></select></nav><footer><button onclick="const b=localStorage.getItem(key+'-before-sync');if(b){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/json'}));a.download='before-sync.json';a.click()}else alert('ยังไม่มีสำเนา')">สำเนาก่อนซิงก์</button><button onclick="backup()">สำรองข้อมูล</button><button onclick="restore.click()">นำข้อมูลกลับ</button><input hidden type=file id="restore" accept=".json"><small>เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น</small></footer></details></main><div class="study" id="examPage" hidden>
+<div class="coach"><h2>แหล่งอ่านเพิ่มเติม</h2><p class="hint"><a href="#law-liability">อ่านเล่ม 07</a> · อ้างอิง <a href="https://media-api.admincourt.go.th/v1/file/finder?path=%2Fupload%2Fwebcms%2FLawRule%2FLawRule_091220_150247.PDF" target="_blank" rel="noopener">ตัวบท พ.ร.บ. (สำนักงานศาลปกครอง)</a> · <a href="https://ratchakitcha.soc.go.th/documents/136063.pdf" target="_blank" rel="noopener">ราชกิจจานุเบกษา · ฉบับที่ 32</a> · <a href="https://media-api.admincourt.go.th/v1/file/view/31930?download=true#page=1" target="_blank" rel="noopener">สำนักงานศาลปกครอง · การฟ้องหลังได้รับแจ้งผล</a></p>
 <p class="hint"><a href="#law-information">อ่านเล่ม 06</a> · อ้างอิง <a href="https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER38/DRAWER065/GENERAL/DATA0000/00000025.PDF#page=3" target="_blank" rel="noopener">สำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ · ตัวบท</a> · <a href="https://www.pcd.go.th/wp-content/uploads/2025/03/pcdnew-2025-03-19_08-03-42_357887.pdf#page=11" target="_blank" rel="noopener">สำนักงานศาลปกครอง · วิธีปฏิบัติราชการทางปกครอง</a></p>
-<noscript>ต้องเปิด JavaScript เพื่อทำข้อสอบ</noscript>
-</details>
-<details class="coach" id="exam-procedure" style="margin:14px 0">
-<summary><strong>ชุด 05 · วิธีปฏิบัติราชการทางปกครอง · 20 ข้อ</strong></summary>
-<p class="hint">10 ข้อแบบหลายข้อความ · พักและทำต่อได้ · เฉลยพร้อมมาตราหลังส่ง · ผลเก็บในเบราว์เซอร์นี้ ไม่ซิงก์ข้ามเครื่อง</p>
-<div id="procedureQuizBody"></div>
 <p class="hint"><a href="#law-procedure">อ่านเล่ม 05</a> · อ้างอิง <a href="https://www.pcd.go.th/wp-content/uploads/2025/03/pcdnew-2025-03-19_08-03-42_357887.pdf#page=11" target="_blank" rel="noopener">สำนักงานศาลปกครอง · ตัวบทฉบับรวม</a> · <a href="https://www.bora.dopa.go.th/wp-content/uploads/2023/11/P_tmt-0309.2-V_31415_DT.pdf" target="_blank" rel="noopener">กรมการปกครอง · การปรับเป็นพินัยในงานบัตรประชาชน</a></p>
-<noscript>ต้องเปิด JavaScript เพื่อทำข้อสอบ</noscript>
-</details>
-<details class="coach" id="exam-idcard" style="margin:14px 0">
-<summary><strong>ชุด 04 · บัตรประจำตัวประชาชน · 20 ข้อ</strong></summary>
-<p class="hint">10 ข้อแบบหลายข้อความ · พักและทำต่อได้ · เฉลยพร้อมมาตราหลังส่ง · ผลเก็บในเบราว์เซอร์นี้ ไม่ซิงก์ข้ามเครื่อง</p>
-<div id="idcardQuizBody"></div>
 <p class="hint"><a href="#law-idcard">อ่านเล่ม 04</a> · อ้างอิง <a href="https://pakphayun.phatthalung.police.go.th/wp-content/uploads/2025/04/03%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99.pdf" target="_blank" rel="noopener">กฎหมายบัตรประจำตัวประชาชน ฉบับรวม กฤษฎีกา</a> · <a href="https://www.bora.dopa.go.th/wp-content/uploads/2023/11/P_tmt-0309.2-V_31415_DT.pdf" target="_blank" rel="noopener">กรมการปกครอง: การปรับเป็นพินัย</a> · <a href="https://www.bora.dopa.go.th/wp-content/uploads/2025/04/%E0%B8%9E.%E0%B8%A3.%E0%B8%9A.%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B8%A3-%E0%B8%9E.%E0%B8%A8.2534-%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1.pdf" target="_blank" rel="noopener">พ.ร.บ. การทะเบียนราษฎร</a></p>
-<noscript>ต้องเปิด JavaScript เพื่อทำข้อสอบ</noscript>
-</details>
-<details class="coach" id="exam-register" style="margin:14px 0">
-<summary><strong>ชุด 03 · การทะเบียนราษฎร · 20 ข้อ</strong></summary>
-<p class="hint">เลือก A–E · พักและทำต่อได้ · เฉลยหลังส่ง · ผลเก็บในเบราว์เซอร์นี้ ไม่ซิงก์ข้ามเครื่อง</p>
-<div id="registerQuizBody"></div>
 <p class="hint">อ้างอิง <a href="https://www.bora.dopa.go.th/wp-content/uploads/2025/04/%E0%B8%9E.%E0%B8%A3.%E0%B8%9A.%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B8%A3-%E0%B8%9E.%E0%B8%A8.2534-%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%A1.pdf" target="_blank" rel="noopener">พ.ร.บ. การทะเบียนราษฎร ฉบับรวมถึงฉบับที่ 3 ที่สำนักบริหารการทะเบียนเผยแพร่</a></p>
-<noscript>ต้องเปิด JavaScript เพื่อทำข้อสอบ</noscript>
-</details>
-<details class="coach" id="local20" style="margin:14px 0">
-<summary><strong>ชุด 02 · ลักษณะปกครองท้องที่ · 20 ข้อ</strong></summary>
-<p class="hint">เลือก A–E · ย้อนกลับและเว้นข้อได้ · เฉลยหลังส่ง · บันทึกในเบราว์เซอร์นี้แยกจากชุด 01 และไม่ซิงก์ข้ามเครื่อง</p>
-<div id="local20Body"></div>
-<p class="hint">อ้างอิง <a href="https://report.dopa.go.th/laws/document/1/42.pdf" target="_blank" rel="noopener">ฉบับรวม สคก. เผยแพร่โดยกรมการปกครอง</a> · <a href="https://ratchakitcha.soc.go.th/documents/95789.pdf" target="_blank" rel="noopener">ราชกิจจานุเบกษา ฉบับที่ 13</a> สำหรับ ม.12 (11), (11/1) และบทเฉพาะกาล</p>
-<noscript>ต้องเปิด JavaScript เพื่อทำข้อสอบ</noscript>
-</details>
-<details id="oldModes"><summary>ชุดฝึกเดิม · สอบเต็มชุด · เอกสาร PDF</summary><small>เตรียมสอบปลัดอำเภอ · ชุด 01</small><h2>ข้อสอบ · จากจังหวัดสู่อำเภอ</h2><small>ม.38–40 · ม.51–61/1 · ม.62–68 เฉพาะประเด็นที่คัดเลือก</small><p id="stats"></p><progress id="studyBar" max="19"></progress><nav><button class="main" id="install" onclick="installCourse()">เพิ่มบทเรียน</button><button onclick="beginTest(false)">ฝึก 10 ข้อ</button><button id="retry" onclick="beginTest(true)">แก้ข้อผิด</button></nav><small id="scoreLine"></small><div id="exam-20" role="group" aria-labelledby="exam-20-title" style="margin-top:18px;padding-top:14px;border-top:1px solid #dedfd6">
-<h3 id="exam-20-title" style="margin:0 0 6px">ข้อสอบจำลอง 20 ข้อ · จังหวัด–อำเภอ</h3>
-<p>เลือก A–E ได้ทีละข้อ ย้อนกลับและปักธงได้ เฉลยเมื่อส่ง · เวลาแนะนำ 35 นาที ไม่มีการบังคับส่ง</p><nav><button class="main" id="startFull" onclick="launchFull()">เริ่มสอบ 20 ข้อ</button><button id="seeFull" hidden onclick="launchFull(true)">ดูผลล่าสุด</button><button id="redoFull" hidden onclick="launchFull(false,true)">ฝึกข้อที่พลาด</button></nav><p id="fullStatus"></p>
-<div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0">
-<a href="./materials/palad-exam-20.pdf" target="_blank" rel="noopener">เปิดข้อสอบ 20 ข้อ (PDF)</a>
-<a href="./materials/palad-answer-key-20.pdf" target="_blank" rel="noopener">เปิดเฉลยแยก (PDF)</a>
-</div></div><details><summary>ขอบเขตและแหล่งข้อมูล</summary>สรุปบางมาตราใน พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 อ้างอิง <a href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" target="_blank" rel="noopener">สำเนาที่สำนักงานพระพุทธศาสนาจังหวัดสระแก้วเผยแพร่</a> ถึงฉบับที่ 8 รอยืนยันฉบับล่าสุดจากกฤษฎีกา พักเนื้อหาแพ่งและอาญา รวม ม.61/2–61/3</details></details></div></div>
-<div class="dock"><button id="libTab" onclick="libraryPage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3 21 11 M5 10V21H10V15H14V21H19V10"/></svg>กฎหมาย</button><button id="examTab" onclick="openExams()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4Z M8 3H16V7H8Z M8 13L11 16 16 11"/></svg>ข้อสอบ</button></div>
+<p class="hint">อ้างอิง <a href="https://report.dopa.go.th/laws/document/1/42.pdf" target="_blank" rel="noopener">ฉบับรวม สคก. เผยแพร่โดยกรมการปกครอง</a> · <a href="https://ratchakitcha.soc.go.th/documents/95789.pdf" target="_blank" rel="noopener">ราชกิจจานุเบกษา ฉบับที่ 13</a> สำหรับ ม.12 (11), (11/1) และบทเฉพาะกาล</p><details><summary>ขอบเขตและแหล่งข้อมูล</summary>สรุปบางมาตราใน พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 อ้างอิง <a href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" target="_blank" rel="noopener">สำเนาที่สำนักงานพระพุทธศาสนาจังหวัดสระแก้วเผยแพร่</a> ถึงฉบับที่ 8 รอยืนยันฉบับล่าสุดจากกฤษฎีกา พักเนื้อหาแพ่งและอาญา รวม ม.61/2–61/3</details></div></div>
+
+<div class="dock"><button id="libTab" onclick="libraryPage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3 21 11 M5 10V21H10V15H14V21H19V10"/></svg>กฎหมาย</button><button id="examTab" onclick="openExams()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5H20V21H4Z M8 3H16V7H8Z M8 13L11 16 16 11"/></svg>แหล่งอ่าน</button></div>
 <article hidden id="reader"><nav id="lessonNav"><button onclick="home()">← กลับ</button><button onclick="size(-2)">A−</button><button onclick="size(2)">A＋</button><button onclick="edit(true)">แก้ไข</button><button onclick="removeBook()">ลบ</button></nav>
 <div class="banner"><div class="badge"><span id="sectionName"></span><span id="readState"></span></div><button id="star" aria-label="ติดดาวบทเรียน" onclick="toggleStar()">☆</button><h1 id="heading"></h1><small id="subjectName"></small></div>
 <div class="panel"><div class="row"><div><button id="readBtn" onclick="mode(false)">อ่าน</button> <button id="quizBtn" onclick="mode(true)">บัตรคำ</button></div><button id="done" onclick="book.done=!book.done;update();save()"></button></div>
@@ -172,12 +116,8 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 <div id="notePanel" class="panel"><b>✎ เน้นสี</b><p class="hint" id="markHint">แตะข้อความหนึ่งย่อหน้า แล้วเลือกสีที่ต้องการ</p><div class="tools"><button onclick="markText(0)"><i style="--mark:#ffc53e"></i>สำคัญ</button><button onclick="markText(1)"><i style="--mark:#55df99"></i>ออกสอบ</button><button onclick="markText(2)"><i style="--mark:#ff80b1"></i>ข้อยกเว้น</button><button onclick="markText(3)"><i style="--mark:#76baff"></i>จำ</button><button onclick="markText(-1)">ล้างสี</button></div>
 <hr><b>🗒 โน้ตส่วนตัว</b><textarea id="notes" rows="4" placeholder="จดโน้ตสำหรับบทนี้…" oninput="book.note=this.value;noteFeedback.textContent=save()?'บันทึกในเครื่องแล้ว':'บันทึกไม่สำเร็จ'"></textarea><button class="main" onclick="book.note=notes.value;if(save())noteFeedback.textContent='บันทึกในเครื่องแล้ว'">บันทึกโน้ต</button> <small id="noteFeedback">บันทึกอัตโนมัติ</small></div>
 <div hidden id="review"><p id="count"></p><div id="quiz"></div><nav><button onclick="card()" id="flip">ดูเฉลย</button><button id="nextCard" onclick="pos++;show()">ใบถัดไป →</button></nav><hr><form id="addCard"><input required placeholder="คำถาม" id="question"><textarea required placeholder="คำตอบ" id="answer"></textarea><button class=main>เพิ่มบัตรคำ</button> <button type=button onclick="delCard()">ลบบัตรที่แสดง</button></form></div></article>
-<dialog id="fullExam" aria-label="สอบจำลองจังหวัดและอำเภอ">
-<nav><b id="fullTitle"></b><button id="pauseFull" onclick="fullExam.close()">พักสอบ ×</button></nav>
-<div class="row"><small id="fullProgress"></small><b id="fullClock"></b></div><div id="paceNow"></div><div id="mapFull"></div>
-<div class="row"><small id="legendFull"></small><button id="flagFull" onclick="toggleFullFlag()">⚑ ปักธง</button></div>
-<h3 id="fullStem"></h3><div id="examConf" class="cert"></div><div id="fullChoices"></div><div id="fullExplain" hidden></div>
-<nav><button id="prevFull" onclick="gotoFull(fi-1)">← ก่อนหน้า</button><button id="nextFull" onclick="gotoFull(fi+1)">ถัดไป →</button><button id="submitFull" class=main onclick="finishFull()">ส่งข้อสอบ</button></nav></dialog><dialog id="testBox"><nav><small id="step"></small><button onclick="testBox.close()">ปิดและเก็บผล ×</button></nav><progress id="testBar"></progress><small>โจทย์แต่งเพื่อฝึก · พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 · รอตรวจฉบับล่าสุด</small><div id="practiceLive"></div><h3 id="stem"></h3><p id="subitems"></p><div class="cert" id="practiceConf"></div><div id="choices"></div><div id="reason" aria-live="polite"></div><a href="https://skw.onab.go.th/th/file/get/file/202511249b35dd1fd8fb2e8ba4a972122aca50b4125500.pdf" id="sourceLink" target="_blank" rel="noopener">เปิดสำเนาตัวบท</a><nav><button id="readRelated" onclick="openRelated()">อ่านบทที่เกี่ยวข้อง</button><button class="main" id="advance" onclick="goNext()">ข้อต่อไป →</button></nav></dialog><dialog id="editor"><form id="entry"><h2 id="caption"></h2><input id="subject" list="subjects" placeholder="เลือกหรือพิมพ์ชื่อกฎหมาย / ชื่อเล่ม"><datalist id="subjects"></datalist><input id="nameField" required placeholder="ชื่อหนังสือหรือบทเรียน"><label>เปิดไฟล์ข้อความ UTF-8<input type=file id="upload" accept=".txt,.md"></label><textarea required id="bodyField" rows=9 placeholder="หรือวางเนื้อหาที่นี่"></textarea><button class=main>บันทึก</button> <button type=button onclick="editor.close()">ยกเลิก</button></form></dialog>
+<dialog id="editor"><form id="entry"><h2 id="caption"></h2><input id="subject" list="subjects" placeholder="เลือกหรือพิมพ์ชื่อกฎหมาย / ชื่อเล่ม"><datalist id="subjects"></datalist><input id="nameField" required placeholder="ชื่อหนังสือหรือบทเรียน"><label>เปิดไฟล์ข้อความ UTF-8<input type=file id="upload" accept=".txt,.md"></label><textarea required id="bodyField" rows=9 placeholder="หรือวางเนื้อหาที่นี่"></textarea><button class=main>บันทึก</button> <button type=button onclick="editor.close()">ยกเลิก</button></form></dialog>
+
 <script>
 const key='pak-an-v1',sample=[
 ['อ่านอย่างไรให้จำได้','ลองอ่านทีละช่วง แล้วปิดเนื้อหาและเล่าสิ่งที่จำได้ด้วยภาษาของตัวเอง จากนั้นกลับมาตรวจจุดที่ขาดไป\n\nเริ่มฝึกได้เลย\nเลือก “ทบทวน” ลองตอบในใจก่อนเปิดเฉลย แล้วเพิ่มคำถามที่คุณอยากกลับมาฝึกอีกครั้ง\n\nเมื่อเพิ่มหนังสือของคุณเอง ให้แบ่งเล่มยาวเป็นบทเพื่อให้ค้นหาได้ง่ายขึ้น','หลังอ่านจบหนึ่งช่วง ควรลองทำอะไร','ปิดเนื้อหา เล่าจากความจำ แล้วตรวจสิ่งที่ตกหล่น'],
@@ -297,11 +237,11 @@ function groupOf(b){return liabilitySections[b.lesson]||informationSections[b.le
 function toggleTheme(){let light=document.documentElement.classList.toggle('light');theme.textContent=light?'☾':'☼';try{localStorage.setItem('palad-theme',light?'light':'dark')}catch{}}
 try{if(localStorage.getItem('palad-theme')==='light')toggleTheme()}catch{}
 function tabs(exam){examPage.hidden=!exam;examTab.classList.toggle('active',exam);libTab.classList.toggle('active',!exam)}
-function openExams(){accountArea.hidden=true;tabs(true);reader.hidden=shelf.hidden=true;refreshStudy();examPane(0);window.scrollTo(0,0)}
+function openExams(){accountArea.hidden=true;tabs(true);reader.hidden=shelf.hidden=true;window.scrollTo(0,0)}
 function libraryPage(){clearExam20Link();activeGroup='';onlyStars=false;search.value='';groupFilter.value='';home()}
 function showStars(){clearExam20Link();onlyStars=!onlyStars;activeGroup='';search.value='';home()}
 function searchAll(){onlyStars=false;list()}
-function home(){if(activeGroup&&!db.books.some(b=>category(b)===activeGroup))activeGroup="";if(!reader.hidden&&book)accountArea.hidden=true;tabs(false);groups();reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'';resume.hidden=!db.books.length||!db.visited&&!db.books.some(b=>b.note||b.done||b.scroll);list();refreshStudy()}
+function home(){if(activeGroup&&!db.books.some(b=>category(b)===activeGroup))activeGroup="";if(!reader.hidden&&book)accountArea.hidden=true;tabs(false);groups();reader.hidden=true;shelf.hidden=false;window.scrollTo(0,0);recent.textContent=db.books[db.last]?.title||'';resume.hidden=!db.books.length||!db.visited&&!db.books.some(b=>b.note||b.done||b.scroll);list()}
 resume.onclick=()=>read(db.last)
 function label(tag,value,cls=''){let x=document.createElement(tag);x.textContent=value;x.className=cls;return x}
 function starInfo(){favorites.textContent='★ '+db.books.filter(x=>x.star).length;favorites.classList.toggle('active',onlyStars);star.textContent=book?.star?'★':'☆';star.setAttribute('aria-pressed',String(!!book?.star))}
@@ -352,10 +292,7 @@ function list(){
    continue
   }
   grid.append(label('h2',lawName(name),'lawTitle'))
-  if(activeGroup===liabilityGroup&&name===liabilityGroup){const link=label('a','ทำข้อสอบชุด 07 · 20 ข้อ');link.href='#exam-liability';grid.append(link)}
-  if(activeGroup===informationGroup&&name===informationGroup){const link=label('a','ทำข้อสอบชุด 06 · 20 ข้อ');link.href='#exam-information';grid.append(link)}
-  if(activeGroup===procedureGroup&&name===procedureGroup){const link=label('a','ทำข้อสอบชุด 05 · 20 ข้อ');link.href='#exam-procedure';grid.append(link)}
-  if(activeGroup===idcardGroup&&name===idcardGroup){const link=label('a','ทำข้อสอบชุด 04 · 20 ข้อ');link.href='#exam-idcard';grid.append(link)}
+
   const titles=[...new Set([...sections.map(x=>x[0]),...units.keys()])].filter(x=>units.has(x))
   titles.forEach((title,j)=>{
    if(titles.length>1||title!=='บทเรียนเพิ่มเติม')grid.append(label('h2',title))
@@ -435,310 +372,11 @@ return [
 ['ม.64 • ใครแต่งตั้งผู้รักษาราชการแทน','แยกให้ได้ว่า “ตำแหน่งว่าง” หรือ “มีผู้ดำรงตำแหน่งแต่ทำงานไม่ได้”\n\n1. ตำแหน่งว่าง ผู้ว่าราชการจังหวัดแต่งตั้ง\n2. มีนายอำเภอแต่ปฏิบัติราชการไม่ได้ นายอำเภอแต่งตั้ง\n\nทั้งสองกรณี ผู้รักษาราชการแทนคือปลัดอำเภอหรือหัวหน้าส่วนราชการประจำอำเภอผู้มีอาวุโสตามระเบียบแบบแผนของทางราชการ หากไม่มีการแต่งตั้ง ให้ผู้มีอาวุโสตามเกณฑ์ดังกล่าวรักษาราชการแทน',[['ไม่มีผู้ดำรงตำแหน่งนายอำเภอ ใครแต่งตั้งผู้รักษาราชการแทน','ผู้ว่าราชการจังหวัด ตาม ม.64 วรรคหนึ่ง'],['มีนายอำเภอแต่ปฏิบัติราชการไม่ได้ ใครแต่งตั้ง','นายอำเภอ ตาม ม.64 วรรคสอง'],['หากไม่มีการแต่งตั้ง ใครรักษาราชการแทน','ปลัดอำเภอหรือหัวหน้าส่วนราชการประจำอำเภอผู้มีอาวุโสตามระเบียบแบบแผนของทางราชการ ม.64 วรรคสาม']]]
 ].map(([title,text,cards],i)=>({title,text:text+'\n\nสรุปฝึกสอบ • พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 ตรวจสำเนา 13 ธ.ค. 2569 ยังไม่ได้ยืนยันฉบับล่าสุดจากกฤษฎีกา',cards,subject:'ระเบียบบริหารราชการแผ่นดิน',lesson:'district'+i}))
 }
-function installCourse(){let a=course().filter(b=>!db.books.some(x=>x.lesson===b.lesson));db.books.push(...a);save();libraryPage();activeGroup=lawGroup;list();refreshStudy();grid.scrollIntoView?.({block:'start'})}
-const bank=[{"prompt":"จังหวัดกำลังปรับเส้นเขตภายในจังหวัดเดียว ฝ่ายแผนเสนอข้อสรุปดังนี้","statements":["ภูมิภาคประกอบด้วยจังหวัดและอำเภอ","จังหวัดมีฐานะนิติบุคคล","ยุบจังหวัดใช้พระราชกฤษฎีกา","เปลี่ยนเขตอำเภอใช้พระราชกฤษฎีกา","ตั้งจังหวัดใช้กฎกระทรวง"],"options":["กขค","กคง","กขง","ขงจ","กขจ"],"answerIndex":2,"reference":"ม.51, 52 และ 61","explanation":"ระดับจังหวัดใช้พระราชบัญญัติ ส่วนอำเภอใช้พระราชกฤษฎีกา","distractorNotes":["ค ลดระดับกฎหมายยุบจังหวัด","ค ผิดและขาด ข เรื่องนิติบุคคล","ก ข ง ตรงทุกประเด็น","จ ใช้กฎกระทรวงผิดระดับ","จ ต้องเปลี่ยนเป็นพระราชบัญญัติ"],"type":"Multi-Statement"},{"prompt":"ผู้ว่าฯ เตรียมประชุมคณะกรมการจังหวัด มีรองผู้ว่าฯ สามคน ตรวจรายการที่ฝ่ายเลขานุการร่าง","statements":["ผู้ว่าฯ เป็นประธาน","รองผู้ว่าฯ ทั้งสามเป็นกรมการโดยอัตโนมัติ","ปลัดจังหวัดเป็นเลขานุการ","หัวหน้าสำนักงานจังหวัดเป็นเลขานุการ","คณะนี้ให้คำปรึกษาผู้ว่าฯ"],"options":["กขง","กคจ","ขงจ","กงจ","กขจ"],"answerIndex":3,"reference":"ม.53","explanation":"รองผู้ว่าฯ ที่ได้รับมอบหมายเข้าหนึ่งคน หัวหน้าสำนักงานจังหวัดเป็นกรมการและเลขานุการ","distractorNotes":["ข นับรองทั้งหมด","ค สลับตำแหน่งเลขานุการ","ข ผิดและขาดประธาน","ก ง จ ตรงองค์ประกอบและหน้าที่","ข ข้ามเงื่อนไขการมอบหมาย"],"type":"Multi-Statement"},{"prompt":"จังหวัดจะจัดประชุมทำแผน แม้มีเวลาจำกัด ให้ตรวจความเห็นของเจ้าหน้าที่","statements":["ผู้ว่าฯ จัดประชุม","ตัดส่วนกลางที่มีที่ทำการในจังหวัดได้ทั้งหมด","ต้องคำนึงถึงความต้องการประชาชนในพื้นที่","ผู้แทนธุรกิจเอกชนเข้าร่วม","แผนกลุ่มจังหวัดไม่ใช้หลักนี้เลย"],"options":["กคง","กขง","ขคง","กคจ","คงจ"],"answerIndex":0,"reference":"ม.53/1–53/2","explanation":"ดูที่ตั้งของส่วนราชการและกลุ่มผู้เกี่ยวข้อง แผนกลุ่มจังหวัดใช้หลักเดียวกันโดยอนุโลม","distractorNotes":["ก ค ง ครบ","ข ตัดส่วนกลางผิด","ข ผิดและตัดผู้จัดประชุม","จ มองข้ามการใช้โดยอนุโลม","จ ผิดและขาดผู้จัดประชุม"],"type":"Multi-Statement"},{"prompt":"ฝ่ายตรวจราชการจัดเวทีเรื่อง ก.ธ.จ. ในจังหวัดที่มีเทศบาลหลายแห่ง ตรวจเอกสารประกอบ","statements":["ผู้ว่าฯ เป็นประธาน","มีผู้แทนภาคประชาสังคม","กรรมการกลุ่มสมาชิกสภาท้องถิ่นต้องไม่ได้ดำรงตำแหน่งผู้บริหาร","บทจัดตั้งรวมกรุงเทพฯ","มีหน้าที่สอดส่องและเสนอแนะ"],"options":["กขค","กคจ","ขคง","ขงจ","ขคจ"],"answerIndex":4,"reference":"ม.55/1","explanation":"ประธานเป็นผู้ตรวจราชการสำนักนายกรัฐมนตรีที่มีเขตอำนาจ บทจัดตั้งยกเว้นกรุงเทพฯ","distractorNotes":["ก สับสนกับคณะกรมการจังหวัด","ก ผู้ว่าฯ ไม่ได้เป็นประธานคณะนี้","ง ผิดเรื่องกรุงเทพฯ","ง ขยายพื้นที่และขาด ค","ข ค จ ครบ"],"type":"Multi-Statement"},{"prompt":"อำเภอจัดโครงการร่วมกับเทศบาลในวันเปิดตลาด ข้อใดจับคู่ภารกิจกับ ม.61/1 ถูกต้อง","statements":["(1) นำหน้าที่ ม.52/1 มาเพียงสี่ข้อ"," (2) จัดศูนย์บริการร่วม"," (3) ประสานท้องถิ่นเพื่อร่วมทำแผนชุมชน"," (3) อนุมัติงบทุกแผนได้เอง"," (1) ใช้วรรคสองของ ม.52/1 โดยอนุโลม"],"options":["กขค","ขคจ","กคจ","ขงจ","คงจ"],"answerIndex":1,"reference":"ม.61/1 (1)–(3) และ 52/1","explanation":"อำเภอรับทั้งหกข้อ การประสานแผนเป็นคนละขั้นกับการอนุมัติงบ","distractorNotes":["ก ลดหกเหลือสี่","ข ค จ ตรงภารกิจ","ก ระบุจำนวนผิด","ง เพิ่มอำนาจอนุมัติ","ง เกินขอบเขตการประสาน"],"type":"Multi-Statement"},{"prompt":"ร่างกฎหมายจะตัดทอนอำนาจบริหารราชการของผู้ว่าฯ ตาม ม.58 แม้ทุกหน่วยเห็นชอบ ต้องเลือกตราสารใด","statements":[],"options":["พระราชกฤษฎีกา","พระราชบัญญัติ","กฎกระทรวงมหาดไทย","ระเบียบกระทรวง","ประกาศกระทรวง"],"answerIndex":1,"reference":"ม.58","explanation":"มาตรานี้ระบุให้ตราเป็นพระราชบัญญัติ","distractorNotes":["สลับกับการเปลี่ยนเขตอำเภอ","ตรงชนิดตราสาร","กฎกระทรวงไม่ถึงระดับที่กำหนด","ระเบียบใช้แทนกฎหมายที่กำหนดไม่ได้","การประกาศโดยกระทรวงไม่พอ"],"type":"Direct Recall"},{"prompt":"เจ้าหน้าที่อ้างถูกว่า ม.60 ให้สำนักงานจังหวัดดูแลงานวางแผน แล้วสรุปว่าหัวหน้าสำนักงานจังหวัดเป็นผู้มีหน้าที่จัดประชุมตาม ม.53/1 โดยตำแหน่ง ควรแก้ข้อสรุปอย่างไร","statements":[],"options":["คงเดิมเพราะเป็นหน่วยวางแผน","ให้ปลัดจังหวัดจัดในฐานะผู้ช่วย","ให้คณะกรมการจัดในฐานะที่ปรึกษา","ให้ผู้ว่าฯ จัดตาม ม.53/1","ให้ประธาน ก.ธ.จ. จัดในฐานะผู้ตรวจ"],"answerIndex":3,"reference":"ม.53/1 วรรคสอง และ 60 (1)","explanation":"แยกภารกิจของหน่วยงานออกจากผู้มีหน้าที่จัดประชุมตามตัวบท","distractorNotes":["บิดจากงานวางแผนเป็นหน้าที่จัดประชุม","ยกบทบาทผู้ช่วยมาแทนผู้จัด","ขยายหน้าที่ปรึกษาเป็นจัดประชุม","แก้ข้อสรุปโดยยังรักษาหลัก ม.60","ปนหน้าที่สอดส่องกับจัดแผน"],"type":"Correct-Premise, Wrong-Conclusion"},{"prompt":"ผู้ว่าฯ ปฏิบัติราชการไม่ได้ ไม่มีรองผู้ว่าฯ มีผู้ช่วยผู้ว่าฯ สองคนพร้อมปฏิบัติงาน และมีปลัดจังหวัดหนึ่งคนซึ่งอาวุโสกว่า ในขั้นตอนตาม ม.56 ให้เสนอทางใด","statements":[],"options":["ให้ปลัดจังหวัดรับหน้าที่ตามอาวุโส","ให้ผู้ช่วยที่อาวุโสกว่ารับหน้าที่ทันที","ให้ผู้ว่าฯ เลือกผู้ช่วยก่อนหยุดปฏิบัติงาน","ให้หัวหน้าส่วนจังหวัดเลือกผู้ช่วยหนึ่งคน","ให้ปลัดกระทรวงแต่งตั้งผู้ช่วยหนึ่งคน"],"answerIndex":4,"reference":"ม.56","explanation":"ต้องพิจารณาผู้ช่วยก่อนปลัดจังหวัด เมื่อมีผู้ช่วยหลายคนปลัดกระทรวงเป็นผู้แต่งตั้ง","distractorNotes":["ข้ามลำดับผู้ช่วย","ใช้อาวุโสแทนการแต่งตั้ง","สลับผู้แต่งตั้งกับกรณีระดับอำเภอ","เพิ่มขั้นตอนเลือกกันเอง","ตรงลำดับและผู้แต่งตั้ง"],"type":"สถานการณ์จำลอง"},{"prompt":"มีการมอบอำนาจเป็นหนังสือโดยชอบแล้ว ผ่านไปหนึ่งเดือนพบว่างานช้าลง ผู้มอบเสนอปิดแฟ้มเพราะมีผู้รับผิดชอบใหม่ ควรดำเนินการอย่างไรตาม ม.40","statements":[],"options":["กำกับติดตามและแนะนำแก้ไขงาน","ยุติการติดตามเมื่อผู้รับลงนาม","โอนหน้าที่ติดตามให้ผู้รับทั้งหมด","รอคำร้องจากประชาชนก่อนติดตาม","ติดตามได้ต่อเมื่อเพิกถอนการมอบ"],"answerIndex":0,"reference":"ม.40 วรรคสอง","explanation":"ผู้มอบยังต้องติดตามและมีอำนาจแนะนำหรือแก้ไขการปฏิบัติงาน","distractorNotes":["ตรงหน้าที่และอำนาจ","การลงนามไม่ยุติหน้าที่","สลับผู้รับกับผู้มอบ","เพิ่มเงื่อนไขคำร้อง","เพิ่มเงื่อนไขการเพิกถอน"],"type":"สถานการณ์จำลอง"},{"prompt":"เกิดอุทกภัย ผู้ว่าฯ ต้องการร่วมกับข้าราชการครูป้องปัดภัยพิบัติสาธารณะในจังหวัด ข้อใดอธิบายฐานงานที่ตรงที่สุดตาม ม.57","statements":[],"options":["กำกับครูตาม (4) เพราะอยู่ในจังหวัด","งดร่วมกับครูเพราะได้รับยกเว้นใน (4)","ประสานครูเพื่อป้องปัดภัยตาม (5)","สั่งครูตาม (7) ในฐานะบุคลากรท้องถิ่น","กำกับครูตาม (8) เช่นพนักงานรัฐวิสาหกิจ"],"answerIndex":2,"reference":"ม.57 (4)–(5), (7)–(8)","explanation":"ข้อยกเว้นการกำกับตาม (4) ยังเปิดให้ประสานงานเพื่อป้องปัดภัยตาม (5)","distractorNotes":["ข้ามข้อยกเว้นครู","ขยายข้อยกเว้นข้ามอนุมาตรา","ตรงกลุ่มบุคคลและวัตถุประสงค์","สับสนกับการกำกับท้องถิ่น","สลับกลุ่มบุคคลตาม (8)"],"type":"สถานการณ์จำลอง"}]
-let run=null
-function mistakes(){return (db.adminMistakes||[]).filter(i=>bank[i])}
-function refreshStudy(){
- updateCoach()
- fullSummary()
- retry.textContent='แก้ข้อผิด'
+function installCourse(){let a=course().filter(b=>!db.books.some(x=>x.lesson===b.lesson));db.books.push(...a);save();libraryPage();activeGroup=lawGroup;list();grid.scrollIntoView?.({block:'start'})}
 
- const ids=new Set(course().map(x=>x.lesson)),found=db.books.filter(x=>ids.has(x.lesson)),done=found.filter(x=>x.done).length
- stats.textContent='อ่านจบ '+done+' / '+ids.size+' บท · บัตรคำในชุด 41 ใบ'
- studyBar.value=done
- install.textContent=found.length<ids.size?'เพิ่มบทที่ขาด '+(ids.size-found.length)+' บท':'ดูบทเรียนทั้งชุด'
- retry.hidden=!mistakes().length&&!db.adminRun?.review;retry.textContent=db.adminRun?.review?'ทำรอบแก้ตัวต่อ':'แก้ข้อผิด ('+mistakes().length+')'
- scoreLine.textContent=(db.adminScore==null?'ยังไม่เคยทำครบชุด':'คะแนนเต็มชุดล่าสุด '+db.adminScore+'/10')+(db.adminRetry?' · รอบแก้ตัว '+db.adminRetry:'')+(db.adminRun?' · มีรอบที่พักไว้':'')
-}
-function beginTest(review){
- if(db.adminRun&&!db.adminRun.custom&&db.adminRun.review===review)run=db.adminRun
- else{
- if(db.adminRun&&!confirm('เริ่มรอบใหม่แทนรอบที่พักไว้?'))return
- run={ids:review?mistakes():bank.map((_,i)=>i),at:0,answers:[],review}
- if(!run.ids.length)return
- db.adminRun=run;save()
- }
- testBox.showModal();renderItem()
-}
-testBox.onclose=()=>{clearInterval(practiceTimer);if(practiceStart){accruePractice();practiceStart=0;save()}refreshStudy()}
-function renderItem(){
- const item=fullBank[run.ids[run.at]],chosen=run.answers[run.at],answered=chosen!==undefined
- clearInterval(practiceTimer);practiceStart=answered?0:Date.now();confidence(practiceConf,run,run.ids[run.at],answered)
- if(!answered)practiceTimer=setInterval(livePractice,250)
- step.textContent=(run.review?'แก้ข้อผิด':'ฝึกสอบ')+' · '+(run.at+1)+' / '+run.ids.length
- testBar.max=run.ids.length;testBar.value=run.answers.length
- stem.textContent=item.prompt
- subitems.textContent=item.statements.map((t,i)=>'กขคงจ'[i]+'. '+t.trim()).join('\n')+(item.statements.length?'\n\nเลือกชุดที่ถูกต้องครบทุกข้อความ':'')
- choices.replaceChildren()
- item.options.forEach((o,i)=>{
- let btn=document.createElement('button'),ok=i===item.answerIndex
- btn.textContent='ABCDE'[i]+'  '+(item.statements.length?[...o].join(' · '):o)
- btn.disabled=answered
- if(answered&&(ok||i===chosen)){btn.className=ok?'yes':'no';btn.textContent+=ok?' ✓ ถูกต้อง':' × ที่คุณเลือก'}
- btn.onclick=()=>pick(i);choices.append(btn)
- })
- reason.textContent=answered?((chosen<0?'หมดเวลา':chosen===item.answerIndex?'ตอบถูก':'ตอบผิด')+' · '+item.reference+' · '+item.type+'\n'+item.explanation+'\n\n'+item.distractorNotes.map((s,i)=>'ABCDE'[i]+' — '+s).join('\n')):''
- livePractice();readRelated.hidden=!answered||run.ids[run.at]>=10;advance.hidden=sourceLink.hidden=!answered
- advance.textContent=run.at===run.ids.length-1?'สรุปผล':'ข้อต่อไป →'
- if(!answered)testBox.scrollTop=0
-}
-function openRelated(){
- const lesson='admin-'+[0,2,3,5,9,7,8,6,10,7][run.ids[run.at]]
- if(!db.books.some(b=>b.lesson===lesson))installCourse()
- testBox.close();read(db.books.findIndex(b=>b.lesson===lesson))
-}
-function pick(i){
- if(run.answers.length!==run.at)return
- let id=run.ids[run.at],wrong=new Set(mistakes())
- accruePractice();if(run.mode===2&&run.spent>=30000){i=-1;run.spent=30000}practiceStart=0;clearInterval(practiceTimer);record(id,i,run.spent,run.conf?.[id],run.review||run.mode>=3?3:1);run.answers.push(i)
- if(fullBank[id].answerIndex===i)wrong.delete(id);else wrong.add(id)
- if(id<10)db.adminMistakes=[...wrong];save();renderItem()
-}
-function goNext(){
- if(run.answers.length!==run.at+1)return
- run.spent=0;if(++run.at<run.ids.length){save();renderItem();return}
- const n=run.answers.filter((x,i)=>fullBank[run.ids[i]].answerIndex===x).length
- if(run.custom)practiceLive.textContent='ความแม่นยำทั้งรอบ '+percent(n,run.ids.length)
- else if(run.review)db.adminRetry=n+'/'+run.ids.length
- else db.adminScore=n
- delete db.adminRun;save();refreshStudy()
- step.textContent='จบรอบฝึก';stem.textContent='ตอบถูก '+n+' / '+run.ids.length+' ข้อ'
- subitems.textContent=run.custom?'ดูผลรายหัวข้อได้ที่แท็บสถิติ':mistakes().length?'กลับชั้นหนังสือแล้วเลือก “แก้ข้อผิด” เพื่อฝึกซ้ำ':'ตอบครบถูกทุกข้อในรอบนี้'
- choices.replaceChildren();reason.textContent='';readRelated.hidden=advance.hidden=sourceLink.hidden=true;testBox.scrollTop=0
-}
-const fullBank=bank.concat([{"prompt":"ฝ่ายบุคคลจัดทำแนวทางกรณีนายอำเภอปฏิบัติหน้าที่ไม่ได้ ข้อความใดถูกต้องครบทุกข้อความ?","statements":["หากตำแหน่งนายอำเภอว่าง ผู้ว่าฯ เป็นผู้แต่งตั้งผู้รักษาราชการแทน","หากมีนายอำเภอแต่ปฏิบัติราชการไม่ได้ ตัวบทกำหนดให้นายอำเภอเป็นผู้แต่งตั้ง","หากไม่มีการแต่งตั้ง ให้หัวหน้าสำนักงานจังหวัดรักษาราชการแทนโดยตำแหน่ง","ผู้รักษาราชการแทนมีอำนาจหน้าที่เช่นเดียวกับผู้ที่ตนแทน","คำสั่งมอบอำนาจงานหนึ่งทำให้ผู้รับกลายเป็นผู้รักษาราชการแทนโดยอัตโนมัติ"],"options":["ก ข ค","ก ข ง","ก ง จ","ข ค ง","ข ง จ"],"answerIndex":1,"reference":"ม.64, ม.67 ประกอบ ม.48","explanation":"ก และ ข แยกผู้แต่งตั้งตามเหตุที่ต้องมีผู้แทน และ ง เป็นผลด้านอำนาจหน้าที่ของผู้รักษาราชการแทน ส่วน ค ตัวบทให้ดูปลัดอำเภอหรือหัวหน้าส่วนราชการประจำอำเภอผู้มีอาวุโสตามแบบราชการ ไม่ใช่หัวหน้าสำนักงานจังหวัด และ จ สับสนระหว่างการมอบอำนาจเฉพาะงานกับการรักษาราชการแทน","distractorNotes":["มีข้อความผิด ค","ถูกครบทุกข้อความ","มีข้อความผิด จ","มีข้อความผิด ค","มีข้อความผิด จ"]},{"prompt":"เทียบสำนักงานจังหวัดกับสำนักงานอำเภอ ข้อความใดถูกต้องครบทุกข้อความ?","statements":["สำนักงานจังหวัดมีหน้าที่เกี่ยวกับราชการทั่วไปและการวางแผนพัฒนาจังหวัด","ปลัดจังหวัดเป็นผู้บังคับบัญชาสำนักงานจังหวัดตาม ม.60 (1)","สำนักงานอำเภอมีหน้าที่เกี่ยวกับราชการทั่วไปของอำเภอ","หัวหน้าส่วนราชการประจำอำเภอเป็นผู้บังคับบัญชาสำนักงานอำเภอตาม ม.66 (1)","ส่วนที่กระทรวง ทบวง กรมตั้งขึ้นในอำเภอ มีหัวหน้าส่วนราชการประจำอำเภอนั้นรับผิดชอบ"],"options":["ก ข ค","ก ค ง","ก ง จ","ข ค จ","ก ค จ"],"answerIndex":4,"reference":"ม.60 (1), ม.66 (1)–(2)","explanation":"ก ค และ จ ตรงกับหน้าที่และผู้รับผิดชอบของหน่วยงานแต่ละแบบ ข ผิดเพราะผู้รับผิดชอบสำนักงานจังหวัดคือหัวหน้าสำนักงานจังหวัด ง ผิดเพราะนายอำเภอเป็นผู้ปกครองบังคับบัญชาสำนักงานอำเภอ","distractorNotes":["มีข้อความผิด ข","มีข้อความผิด ง","มีข้อความผิด ง","มีข้อความผิด ข","ถูกครบทุกข้อความ"]},{"prompt":"ฝ่ายงบประมาณร่างคู่มือสั้นเรื่องข้อเสนอของจังหวัด ข้อความใดถูกต้องครบทุกข้อความ?","statements":["จังหวัดหรือกลุ่มจังหวัดยื่นคำขอจัดตั้งงบประมาณแบบบูรณาการได้ตามเกณฑ์ที่กำหนด","เมื่อยื่นคำขอแล้ว จังหวัดและกลุ่มจังหวัดเป็นส่วนราชการตามกฎหมายทุกฉบับ","ผู้ว่าฯ อาจเสนองบประมาณต่อกระทรวงที่เกี่ยวข้อง","กรณีเสนอขอจัดตั้งงบประมาณตาม ม.52 วรรคสาม ผู้ว่าฯ เสนอต่อสำนักงบประมาณและรายงานกระทรวงมหาดไทย","กระทรวงมหาดไทยรับรายงานแทนสำนักงบประมาณ จึงไม่ต้องเสนอต่อสำนักงบประมาณ"],"options":["ก ค ง","ก ข ค","ก ง จ","ข ค ง","ค ง จ"],"answerIndex":0,"reference":"ม.52 วรรคสาม, ม.57 (6)","explanation":"ก ค และ ง ตรงกับช่องทางงบประมาณที่ตัวบทกำหนด ข ขยายฐานะส่วนราชการเกินกฎหมายว่าด้วยวิธีการงบประมาณส่วน จ สลับผู้รับข้อเสนอกับผู้รับรายงาน","distractorNotes":["ถูกครบทุกข้อความ","มีข้อความผิด ข","มีข้อความผิด จ","มีข้อความผิด ข","มีข้อความผิด จ"]},{"prompt":"นายอำเภอได้รับเรื่องจากหลายหน่วยงานในวันเดียวกัน ข้อความใดถูกต้องครบทุกข้อความ?","statements":["หากกฎหมายไม่ระบุผู้มีหน้าที่ปฏิบัติตามโดยเฉพาะ นายอำเภอมีหน้าที่รักษาการให้เป็นไปตามกฎหมายนั้น","หากกฎหมายกำหนดผู้มีหน้าที่ไว้แล้ว นายอำเภอใช้บททั่วไปเข้ารับหน้าที่แทนได้เสมอ","นายอำเภอต้องทำตามคำแนะนำของผู้ว่าฯ แม้ขัดข้อบังคับของกระทรวง","นายอำเภอบริหารราชการตามที่กรมมอบหมายได้","นายอำเภอควบคุมดูแลการบริหารราชการส่วนท้องถิ่นในอำเภอภายใต้กฎหมาย"],"options":["ก ข จ","ก ค ง","ข ง จ","ก ง จ","ค ง จ"],"answerIndex":3,"reference":"ม.65 (1)–(4)","explanation":"ก ง และ จ เป็นหน้าที่ตามตัวบท ข ละเลยเงื่อนไขเรื่องผู้มีหน้าที่เฉพาะ ส่วน ค ละเลยเงื่อนไขว่าคำแนะนำต้องไม่ขัดกับกฎหมายหรือข้อกำหนดที่ระบุไว้","distractorNotes":["มีข้อความผิด ข","มีข้อความผิด ค","มีข้อความผิด ข","ถูกครบทุกข้อความ","มีข้อความผิด ค"]},{"prompt":"ก่อนออกหนังสือมอบอำนาจให้ไปปฏิบัติราชการแทน ฝ่ายกฎหมายตรวจข้อสรุปใดว่าถูกต้องครบทุกข้อความ?","statements":["การมอบอำนาจตามหลักทั่วไปต้องทำเป็นหนังสือ","ตราบใดที่ทำเป็นหนังสือ ก็ข้ามข้อห้ามมอบอำนาจในกฎหมายเฉพาะได้","เมื่อมอบอำนาจโดยชอบแล้ว ผู้รับมอบมีหน้าที่รับมอบ","ผู้มอบกำหนดให้ผู้รับมอบต่อแก่ผู้ดำรงตำแหน่งอื่นได้ตามกรอบของกฎหมาย","เมื่อมอบแล้ว ผู้มอบหมดหน้าที่กำกับและติดตาม"],"options":["ก ข ค","ก ง จ","ก ค ง","ข ค ง","ค ง จ"],"answerIndex":2,"reference":"ม.38–40","explanation":"ก ค และ ง ตรงกับรูปแบบ ผลการมอบ และการกำหนดให้มอบต่อ ข ผิดเพราะต้องเคารพข้อห้ามหรือหลักเฉพาะ จ ผิดเพราะผู้มอบยังมีหน้าที่กำกับและติดตาม","distractorNotes":["มีข้อความผิด ข","มีข้อความผิด จ","ถูกครบทุกข้อความ","มีข้อความผิด ข","มีข้อความผิด จ"]},{"prompt":"เทศบาลในจังหวัดกำลังจัดทำแผนพัฒนาท้องถิ่น หลังประกาศใช้แผนพัฒนาจังหวัดแล้ว ข้อใดตรงตามตัวบทที่สุด?","statements":[],"options":["ต้องคัดลอกทุกโครงการของแผนจังหวัดลงในแผนท้องถิ่น","ต้องสอดคล้องเฉพาะโครงการที่ใช้งบจังหวัด","จะไม่สอดคล้องก็ได้ หากเทศบาลใช้รายได้ของตนเอง","รอให้คณะกรมการจังหวัดยืนยันเป็นรายโครงการจึงเกิดหน้าที่","แผนของท้องถิ่นต้องสอดคล้องกับแผนจังหวัด"],"answerIndex":4,"reference":"ม.53/1 วรรคสี่","explanation":"หน้าที่คือทำให้แผนสอดคล้องกันหลังประกาศใช้แผนจังหวัด ไม่ใช่คัดลอกทุกโครงการ และตัวบทไม่ได้ยกเว้นตามแหล่งเงินหรือให้รอคณะกรมการจังหวัด","distractorNotes":["ลอกทุกโครงการเกินเงื่อนไข","ไม่ได้จำกัดงบจังหวัด","รายได้ตนเองไม่ใช่ข้อยกเว้น","เพิ่มการยืนยันรายโครงการ","ตรงหลักความสอดคล้อง"]},{"prompt":"บันทึกเสนอว่า ‘ผู้ว่าฯ เป็นประธานคณะกรมการจังหวัด และ ก.ธ.จ. มีหน้าที่สอดส่อง ดังนั้นเมื่อพบกรณีทุจริต ผู้ว่าฯ ในฐานะประธาน ก.ธ.จ. สั่งลงโทษแทนหน่วยงานเจ้าของเรื่องได้ทันที’ ข้อใดแก้ข้อสรุปได้ครบที่สุด?","statements":[],"options":["แยกประธานทั้งสองคณะ และให้ ก.ธ.จ. แจ้งผู้เกี่ยวข้อง","คงผู้ว่าฯ เป็นประธานทั้งสองคณะ แต่ให้แจ้งหน่วยงานที่เกี่ยวข้อง","เปลี่ยนประธาน ก.ธ.จ. เป็นผู้ตรวจราชการฯ แต่ให้ ก.ธ.จ. สั่งลงโทษเอง","ให้คณะกรมการจังหวัดรับช่วงเป็นผู้สั่งลงโทษแทนทุกกรณี","ให้ ก.ธ.จ. หยุดดำเนินการเพราะมีหน้าที่เสนอแนะเท่านั้น"],"answerIndex":0,"reference":"ม.53 วรรคสอง, ม.55/1 วรรคสอง–สาม","explanation":"โจทย์สลับทั้งตัวประธานและผลเมื่อพบทุจริต ผู้ว่าฯ เป็นประธานคณะกรมการจังหวัด ส่วน ก.ธ.จ. มีผู้ตรวจราชการสำนักนายกรัฐมนตรีที่มีเขตอำนาจเป็นประธานและต้องแจ้งผู้เกี่ยวข้องให้ดำเนินการตามอำนาจ ไม่ได้มีอำนาจลงโทษจากมาตรานี้","distractorNotes":["แยกประธานและขั้นตอนแจ้งได้ถูก","ประธานคนละตำแหน่ง","ไม่มีอำนาจลงโทษตามบทนี้","คณะที่ปรึกษาไม่ได้รับอำนาจนี้","ละเลยหน้าที่แจ้ง"]},{"prompt":"นายอำเภอยังดำรงตำแหน่งแต่ปฏิบัติราชการไม่ได้ และไม่ได้แต่งตั้งผู้รักษาราชการแทนไว้ เจ้าหน้าที่เสนอให้รอหนังสือมอบอำนาจเฉพาะงานจากจังหวัดก่อน แนวทางใดตรงตามกฎหมายที่สุด?","statements":[],"options":["รอหนังสือทุกกรณี เพราะไม่มีผู้ใดรักษาราชการแทนได้โดยกฎหมาย","ให้รองผู้ว่าฯ รักษาราชการแทนโดยใช้ลำดับของจังหวัด","ใช้ ม.64 วรรคสาม แล้วอ่าน ม.67 ประกอบ ม.48","ให้หัวหน้าสำนักงานจังหวัดปฏิบัติราชการแทนทันที","เลือกปลัดอำเภอคนใดก็ได้โดยไม่ต้องดูหลักอาวุโสตามระเบียบแบบแผน"],"answerIndex":2,"reference":"ม.64 วรรคสาม, ม.67 ประกอบ ม.48 วรรคหนึ่ง","explanation":"วรรคสามมีกลไกสำรองสำหรับปลัดอำเภอหรือหัวหน้าส่วนราชการประจำอำเภอผู้มีอาวุโสตามแบบราชการ จึงไม่ต้องรอการมอบอำนาจเฉพาะงาน และไม่ใช้ลำดับรักษาราชการแทนผู้ว่าฯ","distractorNotes":["อาจเกิดการแทนตามกฎหมาย","สับสนระดับจังหวัด","ใช้กลไกสำรองตรงกรณี","ผิดตำแหน่งและประเภทการแทน","ละเลยเกณฑ์อาวุโส"]},{"prompt":"คณะทำงานต้องวินิจฉัยว่าใครรับผิดชอบราชการทั่วไปของสำนักงานอำเภอ และมีอีกเรื่องเกี่ยวกับการจัดการปกครองอำเภอที่ พ.ร.บ. ระเบียบบริหารราชการแผ่นดินไม่ได้บัญญัติไว้ ควรค้นตัวบทตามลำดับใด?","statements":[],"options":["ใช้กฎหมายว่าด้วยการปกครองท้องที่ทั้งสองเรื่องโดยไม่ต้องเปิด พ.ร.บ. นี้","ใช้ ม.66 (1) ก่อน แล้วใช้ ม.68 เชื่อมไปกฎหมายปกครองท้องที่","ใช้ ม.60 กับเรื่องแรก และใช้ ม.57 (7) กับเรื่องที่สอง","ใช้ ม.65 (4) ทั้งสองเรื่อง เพราะอำเภอกับองค์กรปกครองส่วนท้องถิ่นเป็นหน่วยงานระดับเดียวกัน","ใช้ ม.67 ทั้งสองเรื่อง เพราะเป็นการปฏิบัติราชการแทน"],"answerIndex":1,"reference":"ม.66 (1), ม.68","explanation":"ม.66 (1) ตอบเรื่องสำนักงานอำเภอโดยตรง ส่วน ม.68 ส่งต่อเฉพาะเรื่องการจัดการปกครองอำเภอที่ พ.ร.บ. นี้ไม่ได้บัญญัติไว้ ม.60 ว่าด้วยจังหวัด และ ม.67 ว่าด้วยผู้ทำราชการแทน","distractorNotes":["ข้ามบทเฉพาะเรื่องสำนักงานอำเภอ","เรียงบทเฉพาะก่อนบทเชื่อม","อ้างสำนักงานจังหวัดและท้องถิ่น","สับสนท้องถิ่นกับภูมิภาค","กรณีนี้ไม่ได้ถามเรื่องทำงานแทน"]},{"prompt":"จังหวัดมีคำสั่งให้หัวหน้าส่วนราชการประจำอำเภอรับผิดชอบงานตามภารกิจของกรม แล้วเจ้าหน้าที่สรุปว่านายอำเภอไม่ต้องรับผิดชอบงานบริหารราชการของอำเภออีกต่อไป ข้อใดแก้ความเข้าใจนี้ได้ตรงที่สุด?","statements":[],"options":["หัวหน้าส่วนราชการรับผิดชอบราชการทั่วไปของอำเภอแทนนายอำเภอทั้งหมด","ปลัดอำเภอมีอำนาจบังคับบัญชาข้าราชการทุกกรมโดยอัตโนมัติ","นายอำเภอมีหน้าที่เฉพาะงานที่กระทรวงมหาดไทยมอบหมายเท่านั้น","นายอำเภอดูแลงานบริหาร หัวหน้าส่วนรับผิดชอบตามสังกัด","ผู้ว่าฯ ต้องรับผิดชอบราชการทั่วไปของสำนักงานอำเภอแทนนายอำเภอ"],"answerIndex":3,"reference":"ม.62–63, ม.66 (1)–(2)","explanation":"ม.62 วางบทบาทนายอำเภอในการบริหารราชการอำเภอ ม.63 และ ม.66 แยกบทบาทของหัวหน้าส่วนราชการประจำอำเภอในสังกัดตนออกจากงานทั่วไปของสำนักงานอำเภอ ภารกิจของกรมจึงไม่ทำให้หน้าที่นายอำเภอสิ้นสุด","distractorNotes":["ขยายอำนาจหัวหน้าส่วนเกินสังกัด","ข้ามข้อจำกัดสังกัด","ตัดหน้าที่ทั่วไปของนายอำเภอ","แยกงานบริหารและงานต้นสังกัดได้ตรง","สลับจังหวัดกับอำเภอ"]}])
-let fr,fi=0,reviewing=false,startedAt=0,clockId
-function missed(r){return r.ids.filter(id=>r.answers[id]!==fullBank[id].answerIndex)}
-function fullSummary(){
- const r=db.paper20,last=db.lastPaper20
- startFull.textContent=r?'ทำต่อ · '+Object.keys(r.answers).length+'/'+r.ids.length:'เริ่มสอบ 20 ข้อ'
- seeFull.hidden=!last;redoFull.hidden=!!r||!last||!missed(last).length
- fullStatus.textContent=(last?'คะแนนล่าสุด '+(20-missed(last).length)+'/20 · พลาด '+missed(last).length+' ข้อ':'ยังไม่ได้ส่งข้อสอบ')+(db.redo20?' · รอบแก้ตัว '+db.redo20:'')
-}
-function elapsed(){return fr.ms+(startedAt?Math.max(0,Date.now()-startedAt):0)}
-function checkpoint(){
- if(reviewing||!fr)return
- const spent=startedAt?Math.max(0,Date.now()-startedAt):0,id=fr.ids[fr.at]
- fr.times=fr.times||{};fr.times[id]=(fr.times[id]||0)+spent;fr.ms+=spent
- startedAt=Date.now();fr.at=fi;save()
-}
-function tickFull(){let sec=Math.floor(elapsed()/1000);fullClock.textContent='ใช้เวลา '+Math.floor(sec/60)+' นาที '+String(sec%60).padStart(2,'0')+' วิ'
- const id=fr.ids[fi],ms=(fr.times?.[id]||0)+(startedAt?Math.max(0,Date.now()-startedAt):0),left=fr.ids.length-Object.keys(fr.answers).length
- paceNow.textContent='ข้อนี้ '+dur(ms)+(reviewing?' · '+certainty[fr.conf?.[id]||0]+' · '+(fr.flags[id]?'ปักธง':'ไม่ได้ปักธง'):fr.retryOnly?' · เหลือ '+left+' ข้อ':sec>=2100?' · เกินเวลาแนะนำ 35 นาที':left?' · เหลือ '+left+' ข้อ · มีเวลาเฉลี่ย '+Math.floor((2100-sec)/left)+' วิ/ข้อ':' · ตอบครบแล้ว ตรวจข้อที่ปักธงก่อนส่ง')
-}
-function launchFull(view=false,retryOnly=false){
- reviewing=view
- fr=view?db.lastPaper20:(db.paper20||{ids:retryOnly?missed(db.lastPaper20):fullBank.map((_,i)=>i),answers:{},flags:{},ms:0,at:0,retryOnly})
- if(!fr||!fr.ids.length)return
- fi=fr.at;startedAt=view?0:Date.now()
- if(!view){db.paper20=fr;checkpoint();clockId=setInterval(tickFull,1000)}
- fullExam.showModal();drawFull()
-}
-fullExam.onclose=()=>{clearInterval(clockId);checkpoint();startedAt=0;fr=null;fullSummary();updateCoach()}
-window.addEventListener('pagehide',()=>{if(fullExam.open&&!document.hidden)checkpoint()})
-function gotoFull(i){if(i<0||i>=fr.ids.length)return;fi=i;checkpoint();drawFull()}
-function toggleFullFlag(){if(reviewing)return;const id=fr.ids[fi];fr.flags[id]=!fr.flags[id];checkpoint();drawFull(false)}
-function drawFull(reset=true){
- const id=fr.ids[fi],item=fullBank[id],selected=fr.answers[id],n=fr.ids.length,answered=Object.keys(fr.answers).length
- fullTitle.textContent=reviewing?'ผลสอบ '+(n-missed(fr).length)+' / '+n:(fr.retryOnly?'ฝึกข้อที่พลาด':'สอบจำลอง · จังหวัดและอำเภอ')
- pauseFull.textContent=reviewing?'ปิด ×':'พักสอบ ×'
- fullProgress.textContent=reviewing?'ผิดหรือเว้นไว้ '+missed(fr).length+' ข้อ':'ตอบแล้ว '+answered+' / '+n+' · ปักธง '+Object.values(fr.flags).filter(Boolean).length
- confidence(examConf,fr,id,reviewing);tickFull();mapFull.replaceChildren()
- fr.ids.forEach((k,i)=>{
- let button=label('button',String(k+1)),v=fr.answers[k]
- button.className=(reviewing?v===fullBank[k].answerIndex?'good':'bad':v==null?'':'good')+(fi===i?' here':'')+(fr.flags[k]?' flagged':'')
- button.onclick=()=>gotoFull(i);mapFull.append(button)
- })
- legendFull.textContent=reviewing?'เขียว = ถูก · แดง = ผิดหรือเว้นไว้':'เขียว = ตอบแล้ว · จุดเหลือง = ปักธง'
- flagFull.hidden=submitFull.hidden=reviewing;flagFull.textContent=fr.flags[id]?'⚑ เลิกปักธง':'⚐ ปักธง'
- prevFull.disabled=!fi;nextFull.disabled=fi===n-1
- fullStem.textContent='ข้อ '+(id+1)+'  '+item.prompt+(item.statements.length?'\n\n'+item.statements.map((v,i)=>'กขคงจ'[i]+'. '+v.trim()).join('\n')+'\n\nเลือกชุดข้อความที่ถูกต้องครบทั้งหมด':'')
- fullChoices.replaceChildren()
- item.options.forEach((o,i)=>{
- let b=label('button','ABCDE'[i]+'.  '+(item.statements.length?o.replace(/\s/g,'').split('').join(' · '):o))
- b.disabled=reviewing;b.setAttribute('aria-pressed',String(i===selected))
- if(reviewing){if(i===item.answerIndex){b.className='good';b.textContent+=' ✓ เฉลย'}else if(i===selected)b.className='bad';if(i===selected)b.textContent+=' · คุณเลือก'}
- else{if(i===selected)b.className='picked';b.onclick=()=>{fr.answers[id]=i;checkpoint();drawFull(false)}}
- fullChoices.append(b)
- })
- fullExplain.hidden=!reviewing
- fullExplain.textContent=reviewing?((selected==null?'ไม่ได้ตอบ':selected===item.answerIndex?'ตอบถูก':'ตอบผิด')+' · '+item.reference+'\n'+item.explanation+'\n\n'+item.distractorNotes.map((t,i)=>'ABCDE'[i]+' · '+t).join('\n')):''
- if(reset)fullExam.scrollTop=0
-}
-function finishFull(){
- if(reviewing)return
- const empty=fr.ids.filter(i=>fr.answers[i]==null)
- if(!confirm((empty.length?'ยังไม่ได้ตอบข้อ '+empty.map(x=>x+1).join(', ')+' ข้อที่เว้นไว้จะไม่ได้คะแนน\n':'')+'ส่งคำตอบและเปิดเฉลย? หลังส่งจะแก้คำตอบรอบนี้ไม่ได้'))return
- checkpoint();clearInterval(clockId);startedAt=0;reviewing=true
- for(const id of fr.ids)record(id,fr.answers[id]??-1,fr.times?.[id]||0,fr.conf?.[id],fr.retryOnly?3:2,!!fr.flags[id])
- if(fr.retryOnly)db.redo20=(fr.ids.length-missed(fr).length)+'/'+fr.ids.length
- else{db.lastPaper20=fr;delete db.redo20}
- delete db.paper20;fi=Math.max(0,fr.ids.indexOf(missed(fr)[0]));fr.at=fi;save();fullSummary();drawFull()
-}
-const topics=['โครงสร้างและภารกิจ','คณะกรรมการและแผน','อำนาจและการกำกับ','การทำราชการแทน','ส่วนราชการและสายงาน']
-const topicAt=[0,1,1,1,0,2,1,3,3,2,3,4,2,2,3,1,1,3,4,4]
-const kinds=['หลายข้อความ','จำตัวบท','กับดักขั้นสูง','วิเคราะห์สถานการณ์']
-const kindAt=i=>i%10<5?0:i%10===5?1:i%10===6?2:3
-const certainty=['ไม่ระบุ','เดา','ลังเล','มั่นใจ']
-const allIds=fullBank.map((_,i)=>i)
-let drill=0,pane=0,practiceStart=0,practiceTimer
-const dayNo=(t=Date.now())=>Math.floor((t+25200000)/86400000)
-const historyRows=()=>db.attemptsV1||[]
-const stateFor=i=>db.recallV1?.[i]
-const percent=(n,d)=>d?Math.round(n*100/d)+'%':'—'
-const goalCount=()=>db.studyGoal||20
-const dur=ms=>ms==null?'—':Math.round(ms/1000)+' วิ'
-const correct=r=>r.a===fullBank[r.i].answerIndex
-function record(i,a,ms,c,mode,flag=false){
- const now=Date.now(),row={i,a,ms:Math.max(0,Math.round(ms)),c:c||0,mode,flag,t:now}
- db.attemptsV1=historyRows().concat(row).slice(-600)
- db.recallV1=db.recallV1||{}
- const stage=correct(row)&&c!==1?Math.min(4,(stateFor(i)?.stage??-1)+1):-1
- db.recallV1[i]={...row,stage,due:dayNo(now)+[1,3,7,14,30][Math.max(0,stage)]}
-}
-function pool(){
- return allIds.filter(i=>{
- let r=stateFor(i)
- return (!focusTopic.value||topics[topicAt[i]]===focusTopic.value)&&(drill===3?r&&r.due<=dayNo():drill===4?r&&!correct(r):true)
- })
-}
-function setDrill(m){
- drill=m
- Array.from(modeButtons.children).forEach((b,i)=>b.className=i===m?'main':'')
- focusTopic.hidden=qty.hidden=m===1
- const n=m===1?20:pool().length
- poolText.textContent=m===1?'แสดงเฉลยหลังส่ง · ครบเวลาแล้วยังทำต่อได้':n?'มี '+n+' ข้อ · รอบนี้ '+Math.min(n,+amount.value||5)+' ข้อ':'ยังไม่มีข้อที่ตรงเงื่อนไข'
- goDrill.disabled=!n;goDrill.textContent=m===1&&db.paper20?'กลับไปสอบต่อ':'เริ่มทำข้อสอบ'
-}
-function updateCoach(){
- const n=historyRows().filter(r=>dayNo(r.t)===dayNo()&&r.a>=0).length
- todayText.textContent='วันนี้ '+n+' / '+goalCount()+' คำตอบ';dayBar.max=goalCount();dayBar.value=n
- resumeDrill.hidden=!db.adminRun&&!db.paper20
- resumeDrill.textContent=db.adminRun?'ฝึกต่อจากข้อ '+(db.adminRun.at+1):'สอบต่อจากข้อ '+((db.paper20?.at||0)+1)
- setDrill(drill)
-}
-function resumeSession(){if(db.adminRun){run=db.adminRun;testBox.showModal();renderItem()}else launchFull()}
-function startDrill(){
- if(drill===1)return launchFull()
- let ids=pool()
- if(!ids.length)return
- if(db.adminRun&&!confirm('เริ่มรอบใหม่แทนรอบฝึกที่พักไว้? ประวัติข้อที่ตอบแล้วจะยังอยู่'))return
- for(let i=ids.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- const rank=i=>!stateFor(i)?1:!correct(stateFor(i))?0:stateFor(i).due<=dayNo()?2:3
- if(smart.checked)ids.sort((a,b)=>rank(a)-rank(b))
- run={ids:ids.slice(0,+amount.value||5),answers:[],at:0,mode:drill,custom:true}
- db.adminRun=run;save();testBox.showModal();renderItem()
-}
-function confidence(node,r,id,locked){
- node.replaceChildren();node.hidden=locked
- if(locked)return
- node.append(label('span','ความมั่นใจ'))
- r.conf=r.conf||{}
- certainty.slice(1).forEach((v,k)=>{
- const b=label('button',v,r.conf[id]===k+1?'main':'')
- b.onclick=()=>{r.conf[id]=r.conf[id]===k+1?0:k+1;confidence(node,r,id,false);save()}
- node.append(b)
- })
-}
-function accruePractice(){
- if(!practiceStart||!run)return
- run.spent=(run.spent||0)+Math.max(0,Date.now()-practiceStart);practiceStart=Date.now()
-}
-function livePractice(){
- const ms=(run.spent||0)+(practiceStart?Date.now()-practiceStart:0)
- const good=run.answers.filter((v,j)=>v===fullBank[run.ids[j]].answerIndex).length
- practiceLive.textContent=(run.mode===2?'เหลือ '+Math.max(0,Math.ceil((30000-ms)/1000))+' วิ':'ข้อนี้ '+dur(ms))+' · ถูก '+good+'/'+run.answers.length+' · '+percent(good,run.answers.length)
- if(run.answers.length>run.at){
- const id=run.ids[run.at],t=topicAt[id],same=run.ids.slice(0,run.answers.length).map((i,j)=>({i,j})).filter(x=>topicAt[x.i]===t)
- practiceLive.textContent+=' · '+topics[t]+' '+same.filter(x=>run.answers[x.j]===fullBank[x.i].answerIndex).length+'/'+same.length+' · '+certainty[run.conf?.[id]||0]
- }
- if(run.mode===2&&ms>=30000&&practiceStart)pick(-1)
-}
-function paintStats(rows){
- let out=analytics
- const answered=rows.filter(r=>r.a>=0),good=answered.filter(correct),avg=a=>a.length?dur(a.reduce((s,r)=>s+r.ms,0)/a.length):'—'
- const days=new Set(answered.map(r=>dayNo(r.t)));let d=dayNo(),streak=0;if(!days.has(d))d--;while(days.has(d--))streak++
- let wrap=label('div','','meters')
- for(const [name,n] of [['ตอบแล้ว',answered.length],['ถูก',good.length],['ผิด',answered.length-good.length],['เว้น / หมดเวลา',rows.length-answered.length],['แม่นยำ',percent(good.length,answered.length)],['เฉลี่ยต่อข้อที่ตอบ',avg(answered)],['วันต่อเนื่อง',streak],['ข้อที่เคยตอบ',new Set(answered.map(r=>r.i)).size+'/20']]){
- let box=label('div','');box.append(label('b',n),label('small',name));wrap.append(box)}
- out.append(wrap)
- if(!rows.length){out.append(label('p','เริ่มทำข้อสอบเพื่อเก็บสถิติรายข้อ คะแนนเดิมยังอยู่ในชุดเดิม'));return}
- function breakdown(title,names,group){
- let box=label('div','','coach');box.append(label('h3',title))
- names.forEach((name,i)=>{
- const a=answered.filter(r=>group(r)===i),n=a.filter(correct).length
- const l=label('div','','row');l.append(label('b',name),label('small',a.length?percent(n,a.length)+' · '+n+'/'+a.length+' · '+avg(a):'ยังไม่มีคำตอบ'))
- const t=label('div','','track'),bar=label('i','');bar.style.width=percent(n,a.length||1);bar.style.background=n*2<a.length?'#ef5060':n*5<a.length*4?'#ed941e':'#15ba84';t.append(bar);box.append(l,t)
- });out.append(box)}
- const misses=answered.filter(r=>!correct(r)&&r.c===3),guesses=good.filter(r=>r.c===1)
- if(answered.length>=10){
- const half=Math.min(10,Math.floor(answered.length/2)),prev=answered.slice(-2*half,-half),now=answered.slice(-half)
- out.append(label('p','เปรียบเทียบสองช่วงล่าสุด ช่วงละ '+half+' คำตอบ · '+percent(prev.filter(correct).length,half)+' → '+percent(now.filter(correct).length,half)+' · เวลาเฉลี่ย '+avg(prev)+' → '+avg(now)))
- }
- out.append(label('p','มั่นใจแต่ผิด '+misses.length+' ครั้ง · เดาถูก '+guesses.length+' ครั้ง · ปักธง '+rows.filter(r=>r.flag).length+' ครั้ง'))
- const rated=topics.map((name,i)=>{const a=answered.filter(r=>topicAt[r.i]===i);return {name,n:new Set(a.map(r=>r.i)).size,p:a.filter(correct).length/a.length}}).filter(x=>x.n>=2).sort((a,b)=>a.p-b.p)
- out.append(label('p',rated.length>1&&rated[0].p!==rated.at(-1).p?'ทำได้ดีที่สุดในรอบที่เลือก · '+rated.at(-1).name+'  |  ควรทบทวน · '+rated[0].name:'ยังแยกความถนัดไม่ได้ ต้องตอบอย่างน้อย 2 ข้อต่างกันต่อหัวข้อ และมีคะแนนต่างกัน','hint'))
- breakdown('ความแม่นยำตามหัวข้อ',topics,r=>topicAt[r.i]);breakdown('ตามรูปแบบโจทย์',kinds,r=>kindAt(r.i));breakdown('ตามความมั่นใจ',certainty,r=>r.c)
-}
-function examPane(n){
- pane=n;examStart.hidden=n!==0;analytics.hidden=n===0;analytics.replaceChildren()
- Array.from(examNav.children).forEach((b,i)=>b.className=n===i?'main':'')
- if(!n){updateCoach();return}
- const add=(tag,t,cls)=>{let x=label(tag,t,cls);analytics.append(x);return x}
- if(n===1){
- add('h2','สถิติ · จังหวัดและอำเภอ')
- const filter=add('select','');['ทั้งหมด','ฝึกฝน','สอบเต็มชุด','แก้ตัว / ทบทวน'].forEach((t,i)=>filter.add(new Option(t,i)))
- const draw=()=>{while(analytics.lastChild!==filter)analytics.lastChild.remove();const k=+filter.value;paintStats(historyRows().filter(r=>!k||r.mode===k));add('p','เก็บ 600 รายการล่าสุดนับจากเริ่มใช้รุ่นนี้ รวมการตอบซ้ำ ความแม่นยำคิดเฉพาะข้อที่ตอบ สถิติการสอบเต็มชุดอัปเดตเมื่อส่ง','hint')}
- filter.onchange=draw;draw()
- }else if(n===2){
- add('h2','ทบทวนจากผลล่าสุดรายข้อ')
- const items=allIds.map(stateFor).filter(Boolean).sort((a,b)=>Number(correct(a))-Number(correct(b))||b.t-a.t)
- if(!items.length)add('p','ยังไม่มีคำตอบที่บันทึกในรุ่นนี้')
- for(const r of items){
- const x=fullBank[r.i],det=add('details','')
- det.append(label('summary',(correct(r)?'✓ ':r.a<0?'เว้น ':'✕ ')+'ข้อ '+(r.i+1)+' · '+topics[topicAt[r.i]]+' · '+dur(r.ms)+' · '+certainty[r.c]))
- det.append(label('p',[x.prompt,...x.statements.map((t,j)=>'กขคงจ'[j]+'. '+t)].join(' ')))
- det.append(label('p','คุณตอบ '+('ABCDE'[r.a]||'—')+' · เฉลย '+ 'ABCDE'[x.answerIndex]+' '+x.options[x.answerIndex]))
- det.append(label('p',x.reference+' · '+x.explanation),label('small',r.due<=dayNo()?'ถึงเวลาทบทวน':'ทบทวนอีก '+(r.due-dayNo())+' วัน'))
- }
- }else if(n===3){
- add('h2','กฎเหล็ก · ตรวจคลัง 20 ข้อ')
- kinds.forEach((v,i)=>{const count=allIds.filter(j=>kindAt(j)===i).length;add('p',v+' · '+count+' ข้อ ('+percent(count,20)+')')})
- add('p','ตำแหน่งคำตอบ '+[...'ABCDE'].map((v,i)=>v+' '+fullBank.filter(x=>x.answerIndex===i).length).join(' · '))
- add('p','ครบ 5 ตัวเลือก มีคำอธิบาย อ้างอิง และคำวิเคราะห์ 5 รายการ · '+fullBank.filter(x=>x.options.length===5&&x.explanation&&x.reference&&x.distractorNotes?.length===5).length+'/20')
- add('p','ตัวเลขตรวจโครงสร้างเท่านั้น ยังต้องตรวจความกำกวม ความยาวตัวลวง และกฎหมายฉบับปัจจุบันด้วยผู้ทบทวน','hint')
- }else{
- add('h2','เป้าหมายรายวัน');let input=add('input','');input.type='number';input.min=1;input.max=200;input.value=goalCount()
- add('p','นับจำนวนครั้งที่ตอบ รวมการฝึกซ้ำ ตามวันในประเทศไทย (1–200)','hint')
- add('button','บันทึกเป้าหมาย','main').onclick=()=>{if(!input.value||!input.checkValidity())return input.reportValidity();db.studyGoal=Number(input.value);save();examPane(0)}
- add('h3','สำรองข้อมูล').style.marginTop='22px';add('button','ส่งออกข้อมูลพร้อมสถิติ JSON').onclick=backup
- add('p','นำไฟล์สำรองกลับได้ในห้องสมุด → กรองตามเล่มและจัดการข้อมูล','hint')
- }
-}
-topics.forEach(t=>focusTopic.add(new Option(t,t)))
-focusTopic.onchange=amount.onchange=()=>setDrill(drill)
-
-window.addEventListener('visibilitychange',()=>{
- if(document.hidden){
- if(fullExam.open&&!reviewing){checkpoint();startedAt=0}
- if(practiceStart){accruePractice();practiceStart=0;save()}
- }else{
- if(fullExam.open&&!reviewing)startedAt=Date.now()
- if(testBox.open&&run.at<run.ids.length&&run.answers.length===run.at)practiceStart=Date.now()
- }
-})
 function isExamLink(){return ['#exam-20','#exam-register','#exam-idcard','#exam-procedure','#exam-information','#exam-liability'].includes(location.hash)}
-function restoreExam20Link(){
- if(!isExamLink())return false
- const hash=location.hash,oldSet=hash==='#exam-20'
- openExams()
- document.getElementById(oldSet?'oldModes':hash.slice(1)).open=true
- requestAnimationFrame(()=>{
-  if(location.hash===hash&&!examPage.hidden)document.getElementById(hash.slice(1)).scrollIntoView({block:'start'})
- })
- return true
-}
+function restoreExam20Link(){if(!isExamLink())return false;openExams();return true}
+
 function clearExam20Link(){
  if(isExamLink()||['#law-idcard','#law-procedure','#law-information','#law-liability'].includes(location.hash))history.replaceState(history.state,'',location.pathname+location.search)
 }
@@ -779,457 +417,7 @@ function restoreLiabilityLink(){
 if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink()&&!restoreInformationLink()&&!restoreLiabilityLink())home()
 window.addEventListener('hashchange',()=>{if(!restoreExam20Link()&&!restoreIdcardLink()&&!restoreProcedureLink()&&!restoreInformationLink())restoreLiabilityLink()})
 </script>
-<script>
-;(()=>{
- const items=[{"tag":"ผู้มีสิทธิเลือก","ref":"ม.11","stem":"ข้อใดถูกเกี่ยวกับผู้มีสิทธิเลือกผู้ใหญ่บ้าน","list":["ต้องมีสัญชาติไทย","อายุครบ 18 ปีในวันเลือกก็พอ แม้ไม่ครบเมื่อ 1 ม.ค.","มีภูมิลำเนาหรือถิ่นที่อยู่ประจำ และมีชื่อในทะเบียนบ้านหมู่บ้านต่อเนื่องอย่างน้อย 3 เดือนถึงวันเลือก","สามเณรมีสิทธิหากมีชื่อในทะเบียนบ้านครบ"],"o":["1 และ 2","1 และ 4","1 และ 3","2 และ 3","2 และ 4"],"a":2,"why":"เกณฑ์อายุวัด ณ 1 ม.ค. ของปีที่เลือก และผู้ครองเพศบรรพชิตตามที่ระบุไม่มีสิทธิ","k":"หลายข้อความ"},{"tag":"ผู้มีสิทธิเลือก","ref":"ม.11","stem":"มีชื่อในทะเบียนบ้านหมู่บ้านนาน 2 เดือน 29 วันถึงวันเลือก แม้พักอาศัยอยู่ 2 ปี อายุและเงื่อนไขอื่นครบ ข้อใดถูก","list":null,"o":["ยังไม่ครบเกณฑ์ชื่อในทะเบียนบ้าน","มีสิทธิเพราะอยู่จริงเกินสามเดือน","มีสิทธิเพราะปัดเศษวันขึ้นได้","ต้องให้กำนันอนุญาตแล้วจึงใช้สิทธิ","อาศัยทะเบียนบ้านหมู่บ้านข้างเคียงแทนได้"],"a":0,"why":"ระยะพำนักจริงไม่แทนเงื่อนไขมีชื่อในทะเบียนบ้านต่อเนื่องอย่างน้อย 3 เดือน","k":"สถานการณ์"},{"tag":"คุณสมบัติผู้สมัคร","ref":"ม.12 (11), (11/1)","stem":"ข้อใดถูกตามฉบับที่ 13","list":["บัญชี ก ใช้กับ (11)","บัญชี ข ใช้กับ (11/1)","ทั้งสองบัญชีใช้เกณฑ์สิบปีเหมือนกัน","การถูกจับเพียงอย่างเดียวถือเป็นคำพิพากษาถึงที่สุด"],"o":["1 และ 3","1 และ 4","2 และ 3","1 และ 2","2 และ 4"],"a":3,"why":"บัญชี ข มีระยะสิบปีตาม (11/1) ส่วน (11) ไม่กำหนดระยะสิบปี การถูกจับไม่เท่ากับคำพิพากษาถึงที่สุด","k":"หลายข้อความ"},{"tag":"คุณสมบัติผู้สมัคร","ref":"ม.12 (11/1)","stem":"ผู้สมัครเคยต้องคำพิพากษาถึงที่สุดฐานตามบัญชี ข พ้นโทษมา 8 ปี แต่คดีสิ้นสุดมา 12 ปี ข้อใดถูกเฉพาะเหตุนี้","list":null,"o":["พ้นลักษณะต้องห้าม เพราะนับจากคดีถึงที่สุด","ยังเข้าลักษณะต้องห้าม เพราะนับจากพ้นโทษ","พ้นลักษณะต้องห้าม เพราะนับจากวันกระทำ","ต้องห้ามตลอดชีวิตเหมือนบัญชี ก โดยไม่มีเงื่อนไขเวลา","ไม่ต้องตรวจ เพราะพ้นโทษแล้ว"],"a":1,"why":"สำหรับกรณีนี้นับจากวันพ้นโทษ ไม่ใช่วันคดีถึงที่สุด จึงยังไม่พ้นสิบปี","k":"บิดเงื่อนไขเวลา"},{"tag":"คุณสมบัติผู้สมัคร","ref":"ม.7 แห่งฉบับที่ 13","stem":"ผู้ใหญ่บ้านอยู่ในตำแหน่งก่อนฉบับที่ 13 ใช้บังคับ และเหตุที่ถามเป็นผลร้ายจากการกระทำก่อนวันใช้บังคับ บทเฉพาะกาลมีผลอย่างไร","list":null,"o":["คุ้มครองตลอดชีวิตแม้สมัครใหม่","ยกเว้นความผิดอาญาที่เกิดแล้ว","คุ้มครองทุกการกระทำหลังวันใช้บังคับ","ให้ผู้ว่าฯ ยกเลิกคำพิพากษาที่ถึงที่สุด","คุ้มครองการดำรงตำแหน่งเดิมในส่วนที่เป็นผลร้ายจนกว่าจะพ้นตำแหน่ง"],"a":4,"why":"บทเฉพาะกาลจำกัดที่ผู้ดำรงตำแหน่งเดิม การกระทำก่อนกฎหมายใช้ และเฉพาะส่วนที่เป็นผลร้ายจนพ้นตำแหน่ง","k":"บิดเงื่อนไขเวลา"},{"tag":"การเลือกและแต่งตั้ง","ref":"ม.13","stem":"ข้อใดถูกเกี่ยวกับการได้มาซึ่งผู้ใหญ่บ้าน","list":["เลือกโดยวิธีลับ","เมื่อผู้มีคะแนนสูงสุดได้คะแนนเท่ากัน ให้จับสลาก","เริ่มดำรงตำแหน่งวันผู้ว่าฯ ออกหนังสือสำคัญ","นายอำเภอมีอำนาจออกคำสั่งแต่งตั้ง"],"o":["1, 2 และ 4","1, 3 และ 4","2, 3 และ 4","1 และ 2","1 และ 3"],"a":0,"why":"การเลือกใช้วิธีลับ คะแนนสูงสุดเท่ากันใช้จับสลาก ผู้ได้รับเลือกเริ่มดำรงตำแหน่งนับแต่วันที่นายอำเภอแต่งตั้ง","k":"หลายข้อความ"},{"tag":"การเลือกและแต่งตั้ง","ref":"ม.13","stem":"สมมติสมาชิกฝ่ายราษฎรในแต่ละตัวเลือกมีสิทธิเลือกและเป็นที่ยอมรับ ชุดใดอยู่ในกรอบคณะกรรมการตรวจคุณสมบัติ","list":null,"o":["เจ้าหน้าที่รัฐ 4 คน และราษฎร 7 คน","เจ้าหน้าที่รัฐ 3 คน และราษฎร 8 คน","เจ้าหน้าที่รัฐ 2 คน และราษฎร 3 คน","เจ้าหน้าที่รัฐ 4 คน และราษฎร 4 คน","เจ้าหน้าที่รัฐ 3 คน และราษฎร 7 คน"],"a":4,"why":"เจ้าหน้าที่รัฐไม่เกิน 3 คน ฝ่ายราษฎรมี 4–7 คน","k":"จำตรงแบบดัก"},{"tag":"การเลือกและแต่งตั้ง","ref":"ม.13","stem":"เมื่อมีคำคัดค้านว่าการเลือกไม่สุจริตหรือเที่ยงธรรม ข้อใดถูก","list":["นายอำเภอสอบสวน","หากได้ความตามคำคัดค้าน นายอำเภอสั่งพ้นเอง","กรอบ 90 วันนับจากวันนายอำเภอมีคำสั่งแต่งตั้ง","การพ้นตามกรณีนี้ไม่ล้มกิจการที่ทำไปแล้วในตำแหน่ง"],"o":["1, 2 และ 4","1, 3 และ 4","2, 3 และ 4","1 และ 2","1 และ 3"],"a":1,"why":"นายอำเภอสอบสวนและรายงานผู้ว่าฯ ผู้มีอำนาจสั่งพ้น ไม่ใช่นายอำเภอสั่งเอง","k":"หลายข้อความ"},{"tag":"การเลือกและแต่งตั้ง","ref":"ม.13","stem":"วันเลือก 1 มิ.ย. นายอำเภอแต่งตั้ง 4 มิ.ย. ผู้ว่าฯ ออกหนังสือสำคัญ 12 มิ.ย. เริ่มดำรงตำแหน่งวันใด","list":null,"o":["1 มิ.ย.","2 มิ.ย.","4 มิ.ย.","12 มิ.ย.","13 มิ.ย."],"a":2,"why":"นับจากวันแต่งตั้ง หนังสือสำคัญเป็นหลักฐาน ไม่ใช่คำสั่งเริ่มตำแหน่ง","k":"จำตรงแบบดัก"},{"tag":"การพ้นจากตำแหน่ง","ref":"ม.14 (4), (6), (7), (11)","stem":"ข้อใดถูก","list":["ลาออกต้องได้รับอนุญาตจากนายอำเภอ","นับผู้เข้าชื่อจากกึ่งหนึ่งของผู้เข้าประชุม","เหตุบกพร่องในหน้าที่ให้นายอำเภอสอบสวนแล้วรายงานผู้ว่าฯ เพื่อสั่งพ้น","การประเมินทุกห้าปีไม่ได้ทำให้ตำแหน่งมีวาระห้าปีโดยอัตโนมัติ"],"o":["1, 2 และ 4","2, 3 และ 4","1 และ 2","1, 3 และ 4","1 และ 3"],"a":3,"why":"ฐานเข้าชื่อคือผู้มีสิทธิเลือกทั้งหมด ส่วนเหตุบกพร่องในหน้าที่แยกคนสอบสวนกับคนสั่งพ้น","k":"หลายข้อความ"},{"tag":"การพ้นจากตำแหน่ง","ref":"ม.14 (6)","stem":"มีผู้มีสิทธิเลือก 301 คน มีผู้เข้าประชุม 180 คน และลงชื่อขอให้พ้น 150 คน ข้อใดถูก","list":null,"o":["ถึงเกณฑ์ เพราะเกินครึ่งผู้เข้าประชุม","ยังไม่ถึงเกณฑ์ ต้องอย่างน้อย 151 คน","ถึงเกณฑ์ เพราะปัด 150.5 ลงได้","ถึงเกณฑ์หากกำนันลงชื่อรับรองด้วย","ยังไม่ถึงเกณฑ์ เพราะต้องครบ 180 คน"],"a":1,"why":"ไม่น้อยกว่ากึ่งหนึ่งของผู้มีสิทธิทั้งหมด เท่ากับอย่างน้อย 151 คนในกรณีนี้","k":"สถานการณ์"},{"tag":"การพ้นจากตำแหน่ง","ref":"ม.15 (2)","stem":"เมื่อผู้ใหญ่บ้านพ้นตำแหน่งและเกิดตำแหน่งว่าง ข้อใดถูก","list":["โดยหลักเลือกใหม่ภายใน 30 วันนับแต่วันตำแหน่งว่าง","ผู้ว่าฯ ขยายเวลาได้เท่าที่จำเป็นถ้าเลือกไม่ทันเพราะมีความจำเป็น","ให้นับ 30 วันจากวันที่มีหนังสือสำคัญของคนเดิม","นายอำเภอขยายเองได้ทุกครั้งโดยไม่ต้องมีเหตุ"],"o":["1 และ 4","2 และ 3","2 และ 4","1 และ 2","3 และ 4"],"a":3,"why":"จุดเริ่มนับคือวันที่ตำแหน่งว่าง การขยายเป็นอำนาจผู้ว่าฯ และต้องมีเหตุจำเป็น","k":"หลายข้อความ"},{"tag":"หน้าที่และคณะกรรมการหมู่บ้าน","ref":"ม.27 (9)–(10)","stem":"ข้อใดถูกเกี่ยวกับหน้าที่ผู้ใหญ่บ้าน","list":["ช่วยนายอำเภอและเป็นหัวหน้าราษฎรในหมู่บ้าน","จัดประชุมราษฎรและคณะกรรมการหมู่บ้านอย่างน้อยเดือนละครั้ง","เมื่อเกิดเหตุผิดปกติ แจ้งเฉพาะกำนันก็ครบหน้าที่แล้ว","เมื่อเกิดเหตุผิดปกติ ต้องรายงานทั้งกำนันและนายอำเภอ"],"o":["1, 2 และ 4","1, 2 และ 3","1, 3 และ 4","2, 3 และ 4","1 และ 2"],"a":0,"why":"การประชุมขั้นต่ำเดือนละครั้งและการรายงานสองฝ่ายเป็นคนละหน้าที่","k":"หลายข้อความ"},{"tag":"หน้าที่และคณะกรรมการหมู่บ้าน","ref":"ม.27 (3), (9)–(10)","stem":"ราษฎรขอรับบริการผ่านผู้ใหญ่บ้าน ผู้ใหญ่บ้านควรอาศัยหน้าที่ข้อใด","list":null,"o":["อนุมัติบริการแทนหน่วยงานโดยอัตโนมัติ","ปฏิเสธเพราะไม่ใช่เรื่องความสงบ","รอประชุมประจำเดือนก่อนทุกครั้ง","ออกคำสั่งแทนนายอำเภอได้โดยไม่ต้องมีฐานอำนาจ","ประสานหรืออำนวยความสะดวกให้หน่วยงานที่เกี่ยวข้องดำเนินการ"],"a":4,"why":"หน้าที่ประสานบริการไม่ใช่อำนาจอนุมัติแทนหน่วยงานเจ้าของเรื่อง","k":"สถานการณ์"},{"tag":"หน้าที่และคณะกรรมการหมู่บ้าน","ref":"ม.28 ตรี","stem":"ข้อใดถูกเกี่ยวกับคณะกรรมการหมู่บ้าน","list":["ผู้ใหญ่บ้านเป็นประธาน","ผู้ทรงคุณวุฒิ 2–10 คน","นายอำเภอเป็นผู้เลือกผู้ทรงคุณวุฒิเอง","ราษฎรในหมู่บ้านเลือกผู้ทรงคุณวุฒิและนายอำเภอแต่งตั้ง"],"o":["1, 2 และ 3","1, 3 และ 4","1, 2 และ 4","2, 3 และ 4","1 และ 2"],"a":2,"why":"แยกผู้เลือกออกจากผู้แต่งตั้ง ผู้ใหญ่บ้านเป็นประธานและกรรมการผู้ทรงคุณวุฒิมี 2–10 คน","k":"หลายข้อความ"},{"tag":"หน้าที่และคณะกรรมการหมู่บ้าน","ref":"ม.28 ตรี และ ม.61/1 (3) แห่ง พ.ร.บ. ระเบียบบริหารราชการแผ่นดิน","stem":"ข้อใดจับคู่บทบาทเรื่องแผนพัฒนาถูก","list":null,"o":["คณะกรรมการหมู่บ้านอนุมัติงบอำเภอ; อำเภอเลือกกรรมการทุกคน","คณะกรรมการหมู่บ้านกำหนดเขตตำบล; อำเภอมีอำนาจออกกฎหมายแทน อปท.","อำเภอทำแผนหมู่บ้านแต่ฝ่ายเดียว; คณะกรรมการไม่มีหน้าที่ให้คำปรึกษา","ทั้งสองฝ่ายมีอำนาจอนุมัติงบแทน อปท. โดยอัตโนมัติ","คณะกรรมการหมู่บ้านบูรณาการแผนพัฒนาหมู่บ้าน; อำเภอประสาน อปท. ให้ร่วมกับชุมชนในการจัดทำแผน"],"a":4,"why":"ม.28 ตรี ให้คณะกรรมการหมู่บ้านเป็นองค์กรหลักด้านแผนระดับหมู่บ้าน ส่วน ม.61/1 (3) เป็นบทบาทประสานงานของอำเภอ","k":"เชื่อมกฎหมาย"},{"tag":"การคัดเลือกกำนัน","ref":"ม.13 และ ม.30","stem":"เปรียบเทียบการได้มาซึ่งผู้ใหญ่บ้านกับกำนัน ข้อใดถูก","list":["กำนันคัดจากผู้ใหญ่บ้านในตำบลนั้น","ราษฎรทั้งตำบลลงคะแนนเลือกกำนันโดยตรงเป็นหลัก","นายอำเภอเป็นประธานประชุมคัดเลือกกำนัน","เลือกผู้ใหญ่บ้านโดยวิธีลับตาม ม.13"],"o":["1, 2 และ 3","1, 2 และ 4","1, 3 และ 4","2, 3 และ 4","1 และ 2"],"a":2,"why":"ผู้ใหญ่บ้านมาจากการเลือกของราษฎร ส่วนกำนันมาจากการคัดเลือกผู้ใหญ่บ้านในวงประชุม","k":"หลายข้อความ"},{"tag":"การคัดเลือกกำนัน","ref":"ม.30","stem":"ตำบลมีผู้ใหญ่บ้าน 8 คน มา 4 คน มีผู้สมควร 2 คนและได้คะแนนเท่ากัน ต้องทำอย่างไร","list":null,"o":["องค์ประชุมไม่ครบเพราะต้องมากกว่ากึ่งหนึ่ง","องค์ประชุมครบ แต่ให้ประธานออกเสียงชี้ขาด","ต้องให้ราษฎรทั้งตำบลลงคะแนนใหม่","องค์ประชุมครบ ลงคะแนนลับและจับสลากเมื่อคะแนนเท่ากัน","ให้ผู้ว่าฯ เลือกผู้ชนะตามดุลพินิจโดยไม่จับสลาก"],"a":3,"why":"4 จาก 8 คือไม่น้อยกว่ากึ่งหนึ่ง เมื่อมีหลายคนใช้คะแนนลับและคะแนนเท่ากันใช้จับสลาก","k":"สถานการณ์"},{"tag":"ที่สาธารณประโยชน์","ref":"ม.40 และ ม.122 วรรคหนึ่ง–สาม","stem":"ข้อใดถูก","list":["กำนันมีหน้าที่ร่วมมือและช่วยเหลือในการคุ้มครองในตำบล","ผู้มีหน้าที่ดูแลอนุญาตให้เอกชนใช้เองได้เสมอ","ข้อยกเว้นเรื่องการใช้ต้องได้รับความเห็นชอบจากผู้ว่าฯ และทำตามกฎหมายที่เกี่ยวข้อง","เมื่อมีข้อพิพาท ทั้งสองฝ่ายต้องดำเนินการร่วมกันเสมอ"],"o":["1 และ 2","1 และ 3","1 และ 4","2 และ 3","2 และ 4"],"a":1,"why":"หน้าที่ดูแลไม่ใช่อำนาจอนุญาตให้ใช้ และวรรคสามเปิดให้ดำเนินการร่วมกันหรือฝ่ายใดฝ่ายหนึ่งดำเนินการ","k":"หลายข้อความ"},{"tag":"ที่สาธารณประโยชน์","ref":"ม.122 วรรคสาม","stem":"เมื่อมีข้อพิพาทเกี่ยวกับที่ดินที่ประชาชนใช้ร่วมกัน อปท. เป็นผู้ดำเนินการฝ่ายเดียวตามวรรคสาม ผู้ทักท้วงว่ากฎหมายบังคับให้ร่วมกันเสมอ ข้อใดถูก","list":null,"o":["ข้อทักท้วงไม่ถูก วรรคสามเปิดให้ฝ่ายใดฝ่ายหนึ่งดำเนินการได้","ข้อทักท้วงถูก เพราะนายอำเภอและ อปท. ต้องร่วมกันทุกคดี","ข้อทักท้วงถูก เพราะกำนันมีอำนาจดำเนินการแต่ผู้เดียว","ข้อทักท้วงไม่ถูก เพราะเอกชนมีสิทธิใช้ที่ดินโดยอัตโนมัติ","ข้อทักท้วงถูก เพราะต้องรอให้ผู้ว่าฯ สั่งอนุญาตใช้ที่ดินก่อนเสมอ"],"a":0,"why":"วรรคหนึ่งกล่าวถึงหน้าที่ดูแล ส่วนวรรคสามกำหนดรูปแบบดำเนินการในข้อพิพาท แยกจากเงื่อนไขการอนุญาตให้ใช้","k":"สถานการณ์"}]
- const box=document.getElementById('local20Body'), key='palad-local-quiz20-v1'
- const N=items.length, L='ABCDE'
- const ans=x=>Array.isArray(x)&&x.length===N&&x.every(y=>y===null||Number.isInteger(y)&&y>=0&&y<5)
- let state={run:null,last:null}, storageWorks=true, view='home', filter=false
- try{
-  const x=JSON.parse(localStorage.getItem(key)||'null')
-  if(x?.run&&ans(x.run.a)&&Number.isInteger(x.run.i)&&x.run.i>=0&&x.run.i<N)state.run=x.run
-  if(ans(x?.last?.a))state.last=x.last
- }catch{storageWorks=false}
- const put=()=>{try{localStorage.setItem(key,JSON.stringify(state));storageWorks=true}catch{storageWorks=false}}
- const node=(tag,t,cls)=>{const el=document.createElement(tag);if(t)el.textContent=t;if(cls)el.className=cls;return el}
- const button=(t,f,cls)=>{const b=node('button',t,cls);b.type='button';b.addEventListener('click',f);return b}
- const nav=(...x)=>{const e=node('nav');e.append(...x);box.append(e);return e}
- const score=a=>a.reduce((v,y,i)=>{v[y===null?'skip':y===items[i].a?'ok':'wrong']++;return v},{ok:0,wrong:0,skip:0})
- const go=(next,focus=false)=>{view=next;render();if(focus)box.querySelector('[data-local-title]')?.focus()}
- const head=t=>{const h=node('h3',t);h.tabIndex=-1;h.dataset.localTitle='';box.append(h)}
- const start=()=>{state.run={i:0,a:Array(N).fill(null)};put();go('run',true)}
- const goIndex=i=>{state.run.i=i;put();go('run',true)}
- const render=()=>{
-  box.replaceChildren()
-  if(!storageWorks)box.append(node('p','เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก การออกจากหน้านี้อาจทำให้รอบหาย','hint'))
-  if(view==='run'&&state.run){
-   const run=state.run,i=run.i,q=items[i],n=run.a.filter(v=>v!==null).length
-   head('ข้อ '+(i+1)+' / '+N+' · ตอบแล้ว '+n+' ข้อ')
-   const bar=node('progress');bar.max=N;bar.value=n;bar.setAttribute('aria-label','จำนวนข้อที่ตอบแล้ว');box.append(bar,node('p',q.stem))
-   if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));box.append(list)}
-   const options=node('div');options.setAttribute('role','group');options.setAttribute('aria-label','ตัวเลือก')
-   q.o.forEach((t,j)=>{
-    const b=button(L[j]+'. '+t,()=>{run.a[i]=j;put();go('run');box.querySelector('[aria-pressed="true"]')?.focus()},run.a[i]===j?'main':'')
-    b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;white-space:normal';b.setAttribute('aria-pressed',String(run.a[i]===j));options.append(b)
-   })
-   box.append(options)
-   const prev=button('ข้อก่อน',()=>goIndex(i-1));prev.disabled=i===0
-   const next=button('ข้อต่อไป',()=>goIndex(i+1));next.disabled=i===N-1
-   nav(prev,next,button('ล้างคำตอบข้อนี้',()=>{run.a[i]=null;put();go('run',true)}))
-   const jump=node('select');jump.setAttribute('aria-label','ข้ามไปที่ข้อ');items.forEach((_,k)=>{const o=node('option','ข้อ '+(k+1)+(run.a[k]===null?' · ยังไม่ตอบ':' · ตอบแล้ว'));o.value=String(k);jump.append(o)});jump.value=String(i);jump.addEventListener('change',()=>goIndex(Number(jump.value)))
-   nav(jump,button('พักไว้',()=>go('home',true)),button('ส่งคำตอบ',()=>{
-    const blank=score(run.a).skip
-    if(!confirm(blank?'ยังเว้น '+blank+' ข้อ ต้องการส่งหรือไม่?':'ยืนยันส่งคำตอบทั้งชุด?'))return
-    state.last={a:run.a.slice(),at:Date.now()};state.run=null;filter=false;put();go('result',true)
-   },'main'))
-   return
-  }
-  if(view==='result'&&state.last){
-   const a=state.last.a,v=score(a);head('ผลชุดล่าสุด '+v.ok+' / '+N)
-   box.append(node('p','ถูก '+v.ok+' · ผิด '+v.wrong+' · เว้น '+v.skip))
-   const groups=new Map()
-   items.forEach((q,i)=>{const g=groups.get(q.tag)||[0,0];g[0]+=a[i]===q.a?1:0;g[1]++;groups.set(q.tag,g)})
-   const topics=node('ul');for(const [k,g] of groups)topics.append(node('li',k+' '+g[0]+' / '+g[1]));box.append(topics)
-   nav(button(filter?'ดูเฉลยทุกข้อ':'ดูเฉพาะข้อผิดและเว้น',()=>{filter=!filter;go('result',true)}),button('กลับหน้าชุดสอบ',()=>go('home',true)))
-   let rows=0;items.forEach((q,i)=>{
-    if(filter&&a[i]===q.a)return
-    rows++
-    const d=node('details');d.append(node('summary','ข้อ '+(i+1)+' · '+(a[i]===null?'เว้น':a[i]===q.a?'ถูก':'ผิด')),node('p',q.stem))
-    if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));d.append(list)}
-    const choices=node('ul');q.o.forEach((t,j)=>choices.append(node('li',L[j]+'. '+t+(j===q.a?' (เฉลย)':''))));d.append(choices,node('p','คุณตอบ '+(a[i]===null?'ไม่ได้ตอบ':L[a[i]])+' · '+q.why+' ('+q.ref+')'));box.append(d)
-   })
-   if(!rows)box.append(node('p','ไม่มีข้อผิดหรือเว้น'))
-   return
-  }
-  head('ข้อสอบจำลอง · พ.ร.บ. ลักษณะปกครองท้องที่')
-  if(state.run)box.append(node('p','มีรอบที่ยังไม่ส่ง · ตอบแล้ว '+state.run.a.filter(v=>v!==null).length+' / '+N))
-  if(state.last)box.append(node('p','คะแนนรอบล่าสุด '+score(state.last.a).ok+' / '+N))
-  const els=[]
-  if(state.run)els.push(button('ทำชุด 02 ต่อ',()=>go('run',true),'main'))
-  els.push(button(state.run?'เริ่มชุด 02 ใหม่':'เริ่มชุด 02',()=>{if(!state.run||confirm('เริ่มใหม่แทนรอบที่ยังไม่ส่ง? ผลรอบล่าสุดยังอยู่'))start()},state.run?'':'main'))
-  if(state.last)els.push(button('ดูผลชุด 02 ล่าสุด',()=>{filter=false;go('result',true)}))
-  nav(...els)
- }
- render()
-})();
-</script>
-<script>
-;(()=>{
- const items=[{"tag":"แจ้งเกิดและสูติบัตร","ref":"ม.18","stem":"ข้อใดถูกเกี่ยวกับการแจ้งเกิดตาม ม.18","list":["คนเกิดในบ้าน เจ้าบ้าน บิดา หรือมารดามีหน้าที่แจ้งตามที่กฎหมายกำหนด","คนเกิดนอกบ้าน โดยหลักให้บิดาหรือมารดาแจ้ง","คนเกิดนอกบ้านแจ้งได้ภายใน 30 วันทุกกรณี","ทั้งสองกรณีให้แจ้งชื่อคนเกิดพร้อมการแจ้งเกิด"],"o":["1, 2 และ 3","1, 3 และ 4","1 และ 2","1, 2 และ 4","1 และ 4"],"a":3,"why":"ทั้งสองกรณีมีกรอบปกติ 15 วันนับแต่วันเกิด; 30 วันเป็นข้อยกเว้นเฉพาะเหตุจำเป็นตาม (2) และต้องแจ้งชื่อคนเกิดด้วย","k":"หลายข้อความ"},{"tag":"แจ้งเกิดและสูติบัตร","ref":"ม.18 (2)","stem":"เด็กเกิดนอกบ้าน บิดาไม่อาจแจ้งภายใน 15 วันเพราะมีเหตุจำเป็น เมื่อพ้นไป 20 วันและเหตุขัดข้องหมดแล้ว ข้อใดตรงกับตัวบท","list":null,"o":["แจ้งได้ภายใน 30 วันนับแต่วันที่เหตุขัดข้องสิ้นสุด","แจ้งภายหลังได้แต่ไม่เกิน 30 วันนับแต่วันเกิด","ต้องรอให้เด็กอายุครบ 15 ปีจึงแจ้งได้","ไม่รับแจ้งในทุกกรณีทันทีเมื่อเกิน 15 วัน","ขยายได้เองถึง 60 วันหากบิดาแจ้งด้วยตนเอง"],"a":1,"why":"ม.18 (2) ให้แจ้งภายหลังเมื่อจำเป็น แต่เพดาน 30 วันยังนับจากวันเกิด","k":"สถานการณ์"},{"tag":"แจ้งเกิดและสูติบัตร","ref":"ม.18 วรรคสาม และ ม.21 วรรคสี่","stem":"การแจ้งต่อนายทะเบียนผู้รับแจ้งในท้องที่อื่น ข้อใดถูก","list":["การแจ้งเกิดต่างท้องที่ตามวรรคสามทำได้ในกรณีจำเป็นเพื่ออำนวยความสะดวก","หลักเกณฑ์และวิธีการตามวรรคสามกำหนดโดยนายทะเบียนผู้รับแจ้งแต่ละแห่งเอง","ผู้แจ้งเลือกได้ทุกท้องที่โดยไม่ต้องเป็นไปตามหลักเกณฑ์","ม.21 ให้นำ ม.18 วรรคสาม มาใช้กับการแจ้งตายโดยอนุโลม"],"o":["1 และ 2","1 และ 3","1, 2 และ 4","1, 3 และ 4","1 และ 4"],"a":4,"why":"วรรคสามของ ม.18 เป็นข้อยกเว้นที่เป็นไปตามกฎกระทรวง และ ม.21 ให้นำมาใช้โดยอนุโลม ไม่ใช่อำนาจกำหนดเองของนายทะเบียนแต่ละแห่ง","k":"หลายข้อความ"},{"tag":"แจ้งเกิดและสูติบัตร","ref":"ม.19/3 และ ม.30","stem":"ข้อใดจับคู่เกณฑ์อายุในการดำเนินการด้วยตนเองได้ถูกต้อง","list":null,"o":["ร้องขอแจ้งเกิดให้ตนเองตาม ม.19/3 และแจ้งย้ายเองตาม ม.30: อายุครบ 15 ปีทั้งสองกรณี","ร้องขอแจ้งเกิดเองครบ 15 ปี แต่แจ้งย้ายเองต้องครบ 18 ปี","ร้องขอแจ้งเกิดเองครบ 18 ปี แต่แจ้งย้ายเองครบ 15 ปี","ทั้งสองกรณีต้องอายุครบ 20 ปี","การแจ้งย้ายเองไม่มีเกณฑ์อายุ ส่วนแจ้งเกิดเองต้อง 18 ปี"],"a":0,"why":"ทั้งสองมาตราใช้เกณฑ์ครบ 15 ปี แต่เป็นการคนละเรื่อง ม.19/3 ใช้เมื่อไม่ได้รับการแจ้งเกิดตาม ม.18","k":"จำตรงแบบดัก"},{"tag":"สถานะบุคคลและสัญชาติ","ref":"ม.19/2 วรรคหนึ่ง","stem":"หลังรับแจ้งกรณีตาม ม.19 หรือ ม.19/1 ข้อใดถูก","list":["นายทะเบียนผู้รับแจ้งดำเนินการพิสูจน์สถานะการเกิดและสัญชาติ","กรอบ 90 วันนับแต่วันที่ได้รับแจ้ง","ถ้าพิสูจน์ไม่ทันตามกำหนด ต้องรอให้เด็กอายุ 15 ปีจึงออกหลักฐานแสดงตนได้","ถ้าพิสูจน์ไม่ทันถือว่าเด็กได้สัญชาติไทยทันที"],"o":["1 และ 3","1 และ 4","1 และ 2","1, 2 และ 3","1, 2 และ 4"],"a":2,"why":"90 วันนับจากรับแจ้ง หากพิสูจน์ไม่ทันให้จัดทำทะเบียนประวัติและเอกสารแสดงตน; อายุครบ 5 ปีให้ออกบัตรประจำตัวแทนตามระเบียบ ไม่ต้องรอถึง 15 ปี และไม่ได้สัญชาติอัตโนมัติ","k":"หลายข้อความ"},{"tag":"สถานะบุคคลและสัญชาติ","ref":"ม.19/2 วรรคสอง–สาม","stem":"ผู้ได้รับทะเบียนประวัติและเข้าเงื่อนไขยื่นคำร้องอยู่ต่อเนื่อง มีหลักฐานอันชัดแจ้งตามระเบียบว่าอยู่ในไทยมาก่อนวันจัดทำทะเบียนประวัติ ข้อใดถูก","list":null,"o":["ต้องเริ่มนับที่วันลงทะเบียนเสมอ แม้มีหลักฐานชัดแจ้ง","นับย้อนหลังได้ และเมื่อครบสิบปีได้สัญชาติทันทีโดยไม่ต้องยื่น","เริ่มนับเมื่อรับคำร้องเท่านั้น และได้สัญชาติเมื่อรับคำร้อง","เริ่มนับจากวันที่ได้ประกาศให้มีสัญชาติไทย","อาจเริ่มนับเวลาจากวันที่อยู่ตามหลักฐาน แต่ยังต้องยื่นคำร้องและผ่านเงื่อนไขอื่น"],"a":4,"why":"วรรคสามเปิดให้นับจากวันที่อาศัยอยู่ตามหลักฐานในกรณีที่กำหนด แต่สิทธิยื่นคำร้องไม่เท่ากับได้สัญชาติ","k":"บิดเงื่อนไขเวลา"},{"tag":"แจ้งเกิดและสูติบัตร","ref":"ม.20 และ ม.23","stem":"ข้อความใดอธิบายความต่างระหว่างสูติบัตรกับหนังสือรับรองการเกิดได้ถูกต้อง","list":["นายทะเบียนผู้รับแจ้งเป็นผู้ออกสูติบัตร","ผู้ทำคลอดหรือผู้รักษาพยาบาลออกหนังสือรับรองการเกิดตาม ม.23","ออกสูติบัตรเฉพาะเด็กได้สัญชาติไทยโดยการเกิด","สำหรับเด็กที่ไม่ได้สัญชาติไทยโดยการเกิด ให้ระบุสถานะการเกิดในสูติบัตรตามแบบที่กำหนด"],"o":["1, 2 และ 4","1, 2 และ 3","1, 3 และ 4","1 และ 2","1 และ 4"],"a":0,"why":"ม.20 ครอบคลุมการออกสูติบัตรทั้งสองกรณี เอกสารตาม ม.23 ไม่ใช่สูติบัตร","k":"หลายข้อความ"},{"tag":"สถานะบุคคลและสัญชาติ","ref":"ม.19/2 วรรคสอง","stem":"ในกรณีรัฐมนตรีพิจารณาแล้วว่าผู้ยื่นคำร้องเข้าเงื่อนไขครบ วันใดเป็นวันได้สัญชาติไทยตามมาตรานี้","list":null,"o":["วันที่รับคำร้อง","วันที่กำหนดครบ 120 วันเสมอ","วันที่รัฐมนตรีมีประกาศ","วันที่นายทะเบียนอำเภอออกเอกสารแสดงตน","วันที่ระยะอาศัยครบสิบปี"],"a":2,"why":"กฎหมายกำหนดกรอบให้รัฐมนตรีประกาศภายใน 120 วันนับแต่รับคำร้องเมื่อเข้าเงื่อนไข แต่สถานะสัญชาติเริ่มวันที่มีประกาศ","k":"จำตรงแบบดัก"},{"tag":"แจ้งตาย","ref":"ม.21","stem":"ข้อใดถูกเรื่องผู้แจ้งและการเริ่มนับเวลา","list":["ตายในบ้านและมีเจ้าบ้าน ให้เจ้าบ้านแจ้งภายใน 24 ชั่วโมงนับแต่เวลาตาย","ตายในบ้านแต่ไม่มีเจ้าบ้าน ให้ผู้พบศพนับ 24 ชั่วโมงจากเวลาพบศพ","ตายนอกบ้านและมีผู้พบศพ จะแจ้งต่อพนักงานฝ่ายปกครองหรือตำรวจก็ได้ตามกรณี","ท้องที่คมนาคมไม่สะดวกได้ 7 วันโดยอัตโนมัติ"],"o":["1, 2 และ 4","1, 2 และ 3","1, 3 และ 4","1 และ 2","1 และ 3"],"a":1,"why":"การขยายในท้องที่คมนาคมไม่สะดวกเป็นอำนาจผู้อำนวยการทะเบียนกลาง ไม่ใช่การขยายอัตโนมัติ","k":"หลายข้อความ"},{"tag":"แจ้งตาย","ref":"ม.21 (1)","stem":"มีคนตายในบ้านที่ไม่มีเจ้าบ้าน ผู้พบศพพบเวลา 10.00 น. วันจันทร์ กรณีนี้ไม่มีการขยายเวลา ต้องแจ้งภายในเมื่อใด","list":null,"o":["เที่ยงคืนวันจันทร์","เที่ยงคืนวันอังคาร","ครบ 15 วันจากวันพบศพ","10.00 น. วันอังคาร","24 ชั่วโมงนับแต่ได้รับหนังสือรับรองการตาย"],"a":3,"why":"สำหรับผู้พบศพในบ้านที่ไม่มีเจ้าบ้าน เริ่มนับจากเวลาพบศพ ไม่ใช่วันออกหนังสือรับรอง","k":"สถานการณ์"},{"tag":"แจ้งตาย","ref":"ม.21–22 และ ม.23","stem":"ข้อใดถูกในขั้นตอนการแจ้งตาย","list":["โดยหลักเมื่อนายทะเบียนผู้รับแจ้งรับแจ้งตาม ม.21 ให้ออกมรณบัตร เว้นแต่กรณี ม.25","หนังสือรับรองการตายตาม ม.23 และมรณบัตรเป็นเอกสารฉบับเดียวกัน","ผู้ทำคลอดหรือผู้รักษาพยาบาลมีหน้าที่ออกหนังสือรับรองการเกิดหรือการตายตาม ม.23 แล้วแต่กรณี","พื้นที่คมนาคมไม่สะดวก หากผู้อำนวยการทะเบียนกลางขยาย ให้ไม่เกินเจ็ดวันนับแต่เวลาตายหรือพบศพ"],"o":["1, 2 และ 3","1, 3 และ 4","1, 2 และ 4","1 และ 3","1 และ 4"],"a":1,"why":"แยกหนังสือรับรองของผู้ทำคลอด/ผู้รักษาพยาบาล ออกจากมรณบัตรของนายทะเบียนผู้รับแจ้ง","k":"หลายข้อความ"},{"tag":"ย้ายที่อยู่","ref":"ม.29–30","stem":"ข้อใดถูกเกี่ยวกับภูมิลำเนาและการย้ายออก","list":["ชื่อในทะเบียนบ้านทำให้มีข้อสันนิษฐานเบื้องต้นว่าอยู่และมีภูมิลำเนาที่นั่น","เมื่อย้ายเพื่อเปลี่ยนภูมิลำเนา เจ้าบ้านแจ้งภายใน 15 วันนับแต่ย้ายออก","ผู้ย้ายที่อายุครบ 15 ปีอาจแจ้งย้ายเองตามเงื่อนไขของกฎหมาย","เมื่อผู้ย้ายแจ้งย้ายออกเองแล้ว เจ้าบ้านเดิมต้องแจ้งซ้ำเสมอ"],"o":["1, 2 และ 4","1, 3 และ 4","1 และ 2","1, 2 และ 3","1 และ 3"],"a":3,"why":"ข้อสันนิษฐานไม่ใช่ข้อยุติเด็ดขาด และเมื่อผู้ย้ายแจ้งย้ายออกแล้ว หน้าที่แจ้งออกของเจ้าบ้านเดิมเป็นอันพับไป","k":"หลายข้อความ"},{"tag":"ย้ายที่อยู่","ref":"ม.30 วรรคหนึ่ง","stem":"ผู้ย้ายแจ้งย้ายออกแล้วโดยยังไม่ทราบบ้านปลายทาง นายทะเบียนควรดำเนินการกับชื่อและรายการอย่างไร","list":null,"o":["ขีดชื่อทิ้งโดยไม่ต้องนำเข้าทะเบียนใด","คงไว้ในบ้านเดิมจนกว่าจะครบ 180 วันทุกกรณี","เพิ่มไว้ในทะเบียนบ้านกลางตาม ม.30","เพิ่มเข้าบ้านปลายทางใดก็ได้โดยไม่ต้องตรวจ","ให้แจ้งเป็นคนหายทันทีเพื่อทำทะเบียนบ้านกลาง"],"a":2,"why":"ม.30 ครอบคลุมกรณีไม่ทราบบ้านปลายทาง หรือยังไม่ได้ย้ายเข้าในบ้านใดภายใน 30 วันนับแต่วันที่แจ้งย้าย; ไม่ใช่ ม.33 ที่มีเงื่อนไข 180 วัน","k":"สถานการณ์"},{"tag":"ย้ายที่อยู่","ref":"ม.30 วรรคสาม และ ม.30/1–30/2","stem":"ข้อใดถูกเกี่ยวกับการย้ายเข้า","list":["โดยหลักเจ้าบ้านแจ้งภายใน 15 วันนับแต่วันที่ผู้ย้ายเข้าอยู่โดยเจตนาถือเป็นภูมิลำเนา","ถ้ายังไม่ย้ายออกจากทะเบียนเดิม นายทะเบียนปลายทางต้องปฏิเสธทุกกรณี","เมื่อย้ายเข้าเสร็จโดยมีหนังสือยินยอมของเจ้าบ้านตาม ม.30 วรรคสาม เจ้าบ้านต้องแจ้งซ้ำ","อาจกำหนดค่าธรรมเนียมกรณีแจ้งที่ปลายทางโดยไม่ต้องแจ้งย้ายออก"],"o":["1 และ 2","1 และ 3","1, 2 และ 4","1, 3 และ 4","1 และ 4"],"a":4,"why":"ให้นายทะเบียนแจ้งประสานสำนักทะเบียนเดิมตามขั้นตอน ข้อยกเว้นแจ้งซ้ำใช้เมื่อย้ายเข้าเสร็จด้วยหนังสือยินยอมตาม ม.30 วรรคสาม และกรณีตาม ม.30/2 อาจกำหนดค่าธรรมเนียมได้","k":"หลายข้อความ"},{"tag":"ย้ายที่อยู่","ref":"ม.30 วรรคหนึ่ง และ ม.33 วรรคหนึ่ง","stem":"นาย ก แจ้งย้ายออกเองแล้วแต่ยังไม่ได้เข้าบ้านใด ผ่าน 31 วันนับแต่การแจ้ง ส่วน ข ไม่ได้แจ้งย้าย ออกไปอยู่ที่อื่นเกิน 180 วันและเจ้าบ้านไม่ทราบที่อยู่ ข้อใดจับคู่ถูก","list":null,"o":["ก อยู่ในกลไก ม.30 ส่วน ข ใช้ ม.33 วรรคหนึ่ง โดยเจ้าบ้านแจ้งใน 30 วันนับจากวันครบ 180 วัน","ทั้งสองรายต้องรอครบ 180 วันหลังวันที่แจ้งย้าย","ก ใช้ ม.33 และ ข ใช้ ม.30 โดยนับจากวันเจ้าบ้านทราบที่อยู่","ทั้งสองรายใช้ ม.30/1 เพราะเป็นการย้ายเข้าแน่นอนแล้ว","ข ไม่ต้องแจ้งเพราะเจ้าบ้านไม่ทราบที่อยู่"],"a":0,"why":"แม้ทั้งสองกรณีอาจลงทะเบียนบ้านกลาง แต่เหตุและจุดเริ่มนับต่างกัน ไม่ควรใช้เงื่อนไข 180 วันกับ ก","k":"เชื่อมมาตราแบบบิด"},{"tag":"ย้ายที่อยู่","ref":"ม.33 วรรคหนึ่ง","stem":"เจ้าบ้านทราบว่าบุคคลออกไปอยู่ที่อื่นนานกว่า 180 วัน แต่รู้แน่ว่าปัจจุบันอยู่บ้านใด ข้อใดถูกเฉพาะการใช้ ม.33 วรรคหนึ่ง","list":null,"o":["ใช้ได้ทันทีเพราะครบ 180 วัน ไม่ต้องสนใจว่ารู้ที่อยู่หรือไม่","ใช้ได้แต่ต้องนับ 30 วันจากวันที่ทราบบ้านใหม่","ยังใช้วรรคหนึ่งเพียงเพราะครบระยะไม่ได้ เพราะต้องไม่ทราบที่อยู่ด้วย","ใช้ได้ แต่ให้ผู้ย้ายเข้าทะเบียนบ้านกลางเองเท่านั้น","ต้องให้นายทะเบียนเพิ่มชื่อในทะเบียนบ้านกลางจากวันครบ 15 วัน"],"a":2,"why":"ม.33 วรรคหนึ่งใช้เมื่อล่วงเกิน 180 วันและเจ้าบ้านไม่ทราบว่าผู้นั้นอยู่ที่ใด ระยะเวลาอย่างเดียวจึงไม่พอ","k":"สถานการณ์"},{"tag":"ทะเบียนบ้านและเลขประจำบ้าน","ref":"ม.34","stem":"ข้อใดถูกเกี่ยวกับการกำหนดเลขประจำบ้าน","list":["กรอบของนายทะเบียนสำหรับบ้านในเขตสำนักทะเบียนท้องถิ่นคือ 7 วัน","กรอบของนายทะเบียนสำหรับบ้านนอกเขตสำนักทะเบียนท้องถิ่นคือ 30 วัน","กรอบ 7 วันและ 30 วันของนายทะเบียนนับจากวันที่รับคำขอ","มีเลขประจำบ้านเป็นหลักฐานเด็ดขาดว่าเป็นเจ้าของที่ดิน"],"o":["1, 2 และ 4","1, 3 และ 4","1 และ 2","1 และ 3","1, 2 และ 3"],"a":4,"why":"กำหนดเวลาต่างกันตามเขตและเริ่มจากรับคำขอ เลขบ้านมีหน้าที่ทางทะเบียนและไม่แสดงสิทธิในที่ดิน","k":"หลายข้อความ"},{"tag":"ทะเบียนบ้านและเลขประจำบ้าน","ref":"ม.34–36","stem":"เจ้าบ้านอ้างว่าได้รับเลขประจำบ้านและมีรายการในทะเบียนบ้านแล้ว จึงพิสูจน์ได้ว่าเป็นเจ้าของที่ดิน ข้อใดถูก","list":null,"o":["ใช้ได้เมื่อบ้านอยู่นอกเขตสำนักทะเบียนท้องถิ่น","ใช้ได้เมื่อออกทะเบียนบ้านครบเจ็ดวัน","ใช้ได้หากนายทะเบียนผู้รับแจ้งเป็นคนเดียวกับผู้ออกเลขประจำบ้าน","ใช้อ้างแสดงสิทธิในที่ดินหรือกรรมสิทธิ์จากการกำหนดเลขบ้านหรือจัดทำทะเบียนบ้านเพียงอย่างเดียวไม่ได้","ใช้ได้เมื่อมีคนมีชื่อในทะเบียนบ้านอย่างน้อยหนึ่งคน"],"a":3,"why":"ม.34 แยกวัตถุประสงค์ด้านทะเบียนและคุ้มครองสิทธิพื้นฐานออกจากเรื่องเอกสารหรือสิทธิในที่ดิน","k":"สถานการณ์"},{"tag":"ทะเบียนบ้านและเลขประจำบ้าน","ref":"ม.34–36","stem":"ข้อใดถูกเรื่องเลขประจำบ้านและทะเบียนบ้าน","list":["กรณีจำเป็นอาจขอเลขประจำบ้านและทะเบียนบ้านชั่วคราวก่อนสร้างเสร็จได้ตาม ม.34","บ้านหลายหลังในบริเวณเดียวกันต้องได้เลขแยกทุกรายการเสมอโดยไม่มีกรณีขอเพิ่ม","อาคารชุดให้กำหนดเลขประจำบ้านทุกห้องชุดตาม ม.35","กรณีไม่ได้แสดงหลักฐานตาม ม.36 นายทะเบียนให้ระบุว่าเป็นทะเบียนชั่วคราว"],"o":["1, 3 และ 4","1, 2 และ 3","1, 2 และ 4","1 และ 3","1 และ 4"],"a":0,"why":"บ้านหลายหลังในบริเวณเดียวกันโดยหลักกำหนดเลขเดียว แต่เจ้าบ้านขอเพิ่มได้ ต่างจากห้องชุดที่กฎหมายให้กำหนดทุกห้องชุด","k":"หลายข้อความ"},{"tag":"แจ้งตาย","ref":"ม.18, ม.21, ม.30 และ ม.34","stem":"ข้อใดจับคู่หน้าที่และกำหนดเวลาได้ถูกครบทั้งคู่","list":null,"o":["เจ้าบ้านแจ้งตายในบ้าน 24 ชั่วโมงนับแต่พบศพเสมอ; แจ้งเกิด 30 วันทุกกรณี","แจ้งเกิดในบ้าน 15 วันนับแต่เกิด; นายทะเบียนกำหนดเลขบ้านในเขตสำนักทะเบียนท้องถิ่น 7 วันนับแต่รับคำขอ","เจ้าบ้านแจ้งย้ายออก 15 วันนับแต่วันย้ายเข้าใหม่; กำหนดเลขบ้านนอกเขต 7 วัน","แจ้งตายนอกบ้าน 7 วันตามปกติ; แจ้งเกิดในบ้าน 24 ชั่วโมง","กำหนดเลขบ้านในเขต 30 วัน; แจ้งเกิดในบ้าน 15 วันนับแต่ได้รับหนังสือรับรองการเกิด"],"a":1,"why":"การแจ้งเกิดในบ้านนับจากวันเกิด ส่วนกรอบ 7 วันเป็นเวลาของนายทะเบียนนับแต่รับคำขอ ไม่ใช่กำหนดของเจ้าบ้าน","k":"เชื่อมมาตรา"}]
- const box=document.getElementById('registerQuizBody'), key='palad-register-quiz20-v1'
- const N=items.length, L='ABCDE'
- const ans=x=>Array.isArray(x)&&x.length===N&&x.every(y=>y===null||Number.isInteger(y)&&y>=0&&y<5)
- let state={run:null,last:null}, storageWorks=true, view='home', filter=false
- try{
-  const x=JSON.parse(localStorage.getItem(key)||'null')
-  if(x?.run&&ans(x.run.a)&&Number.isInteger(x.run.i)&&x.run.i>=0&&x.run.i<N)state.run=x.run
-  if(ans(x?.last?.a))state.last=x.last
- }catch{storageWorks=false}
- const put=()=>{try{localStorage.setItem(key,JSON.stringify(state));storageWorks=true}catch{storageWorks=false}}
- const node=(tag,t,cls)=>{const el=document.createElement(tag);if(t)el.textContent=t;if(cls)el.className=cls;return el}
- const button=(t,f,cls)=>{const b=node('button',t,cls);b.type='button';b.addEventListener('click',f);return b}
- const nav=(...x)=>{const e=node('nav');e.append(...x);box.append(e);return e}
- const score=a=>a.reduce((v,y,i)=>{v[y===null?'skip':y===items[i].a?'ok':'wrong']++;return v},{ok:0,wrong:0,skip:0})
- const go=(next,focus=false)=>{view=next;render();if(focus)box.querySelector('[data-local-title]')?.focus()}
- const head=t=>{const h=node('h3',t);h.tabIndex=-1;h.dataset.localTitle='';box.append(h)}
- const start=()=>{state.run={i:0,a:Array(N).fill(null)};put();go('run',true)}
- const goIndex=i=>{state.run.i=i;put();go('run',true)}
- const render=()=>{
-  box.replaceChildren()
-  if(!storageWorks)box.append(node('p','เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก การออกจากหน้านี้อาจทำให้รอบหาย','hint'))
-  if(view==='run'&&state.run){
-   const run=state.run,i=run.i,q=items[i],n=run.a.filter(v=>v!==null).length
-   head('ข้อ '+(i+1)+' / '+N+' · ตอบแล้ว '+n+' ข้อ')
-   const bar=node('progress');bar.max=N;bar.value=n;bar.setAttribute('aria-label','จำนวนข้อที่ตอบแล้ว');box.append(bar,node('p',q.stem))
-   if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));box.append(list)}
-   const options=node('div');options.setAttribute('role','group');options.setAttribute('aria-label','ตัวเลือก')
-   q.o.forEach((t,j)=>{
-    const b=button(L[j]+'. '+t,()=>{run.a[i]=j;put();go('run');box.querySelector('[aria-pressed="true"]')?.focus()},run.a[i]===j?'main':'')
-    b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;white-space:normal';b.setAttribute('aria-pressed',String(run.a[i]===j));options.append(b)
-   })
-   box.append(options)
-   const prev=button('ข้อก่อน',()=>goIndex(i-1));prev.disabled=i===0
-   const next=button('ข้อต่อไป',()=>goIndex(i+1));next.disabled=i===N-1
-   nav(prev,next,button('ล้างคำตอบข้อนี้',()=>{run.a[i]=null;put();go('run',true)}))
-   const jump=node('select');jump.setAttribute('aria-label','ข้ามไปที่ข้อ');items.forEach((_,k)=>{const o=node('option','ข้อ '+(k+1)+(run.a[k]===null?' · ยังไม่ตอบ':' · ตอบแล้ว'));o.value=String(k);jump.append(o)});jump.value=String(i);jump.addEventListener('change',()=>goIndex(Number(jump.value)))
-   nav(jump,button('พักไว้',()=>go('home',true)),button('ส่งคำตอบ',()=>{
-    const blank=score(run.a).skip
-    if(!confirm(blank?'ยังเว้น '+blank+' ข้อ ต้องการส่งหรือไม่?':'ยืนยันส่งคำตอบทั้งชุด?'))return
-    state.last={a:run.a.slice(),at:Date.now()};state.run=null;filter=false;put();go('result',true)
-   },'main'))
-   return
-  }
-  if(view==='result'&&state.last){
-   const a=state.last.a,v=score(a);head('ผลชุดล่าสุด '+v.ok+' / '+N)
-   box.append(node('p','ถูก '+v.ok+' · ผิด '+v.wrong+' · เว้น '+v.skip))
-   const groups=new Map()
-   items.forEach((q,i)=>{const g=groups.get(q.tag)||[0,0];g[0]+=a[i]===q.a?1:0;g[1]++;groups.set(q.tag,g)})
-   const topics=node('ul');for(const [k,g] of groups)topics.append(node('li',k+' '+g[0]+' / '+g[1]));box.append(topics)
-   nav(button(filter?'ดูเฉลยทุกข้อ':'ดูเฉพาะข้อผิดและเว้น',()=>{filter=!filter;go('result',true)}),button('กลับหน้าชุดสอบ',()=>go('home',true)))
-   let rows=0;items.forEach((q,i)=>{
-    if(filter&&a[i]===q.a)return
-    rows++
-    const d=node('details');d.append(node('summary','ข้อ '+(i+1)+' · '+(a[i]===null?'เว้น':a[i]===q.a?'ถูก':'ผิด')),node('p',q.stem))
-    if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));d.append(list)}
-    const choices=node('ul');q.o.forEach((t,j)=>choices.append(node('li',L[j]+'. '+t+(j===q.a?' (เฉลย)':''))));d.append(choices,node('p','คุณตอบ '+(a[i]===null?'ไม่ได้ตอบ':L[a[i]])+' · '+q.why+' ('+q.ref+')'));box.append(d)
-   })
-   if(!rows)box.append(node('p','ไม่มีข้อผิดหรือเว้น'))
-   return
-  }
-  head('ข้อสอบจำลอง · พ.ร.บ. การทะเบียนราษฎร')
-  if(state.run)box.append(node('p','มีรอบที่ยังไม่ส่ง · ตอบแล้ว '+state.run.a.filter(v=>v!==null).length+' / '+N))
-  if(state.last)box.append(node('p','คะแนนรอบล่าสุด '+score(state.last.a).ok+' / '+N))
-  const els=[]
-  if(state.run)els.push(button('ทำชุด 03 ต่อ',()=>go('run',true),'main'))
-  els.push(button(state.run?'เริ่มชุด 03 ใหม่':'เริ่มชุด 03',()=>{if(!state.run||confirm('เริ่มใหม่แทนรอบที่ยังไม่ส่ง? ผลรอบล่าสุดยังอยู่'))start()},state.run?'':'main'))
-  if(state.last)els.push(button('ดูผลชุด 03 ล่าสุด',()=>{filter=false;go('result',true)}))
-  nav(...els)
- }
- render()
-})();
-</script>
-<script>
-;(()=>{
- const items=[{"tag":"ผู้ต้องมีบัตร","ref":"ม.5","stem":"ข้อใดถูกเกี่ยวกับหน้าที่มีบัตรตาม ม.5?","list":["สัญชาติไทยเป็นเงื่อนไขหนึ่ง","อายุครบ 70 ปีบริบูรณ์ยังอยู่ในช่วงอายุที่มาตราระบุ","มีชื่อในทะเบียนบ้านอย่างเดียวก็มีหน้าที่ไม่ว่าสัญชาติใด","ถ้าได้รับยกเว้นตามกฎกระทรวง หน้าที่ตามวรรคหนึ่งไม่ใช้บังคับ"],"o":["1, 2 และ 3","1 และ 2","1, 2 และ 4","2, 3 และ 4","1 และ 3"],"a":2,"why":"ต้องตรวจสัญชาติ ช่วงอายุ ชื่อในทะเบียนบ้าน และข้อยกเว้นร่วมกัน จึงไม่อาจยึดชื่อในทะเบียนบ้านเพียงข้อเดียว","k":"หลายข้อความ"},{"tag":"บัตรครั้งแรก","ref":"ม.5–6","stem":"เด็กสัญชาติไทยอายุครบ 7 ปีแล้ว แต่ยังไม่มีชื่อในทะเบียนบ้าน เมื่อภายหลังนายทะเบียนเพิ่มชื่อและไม่มีข้อยกเว้น ให้ใช้วันใดเป็นจุดเริ่มของกรอบยื่นคำขอสำหรับกรณีนี้?","list":null,"o":["วันที่นายทะเบียนเพิ่มชื่อในทะเบียนบ้าน","วันเกิดครบ 7 ปี แม้ยังไม่เข้าเงื่อนไข ม.5","วันที่บุคคลรับทราบว่ามีชื่อ ไม่ว่ามีชื่อเมื่อใด","วันที่ได้สูติบัตรย้อนหลัง","วันที่พนักงานเจ้าหน้าที่นัดถ่ายรูป"],"a":0,"why":"เมื่อเพิ่งเข้าเงื่อนไขเพราะเพิ่มชื่อ ให้พิจารณา ม.6 (3) โดยนับ 60 วันจากวันที่นายทะเบียนเพิ่มชื่อ","k":"บิดเงื่อนไข"},{"tag":"บัตรครั้งแรก","ref":"ม.6 (1)–(4)","stem":"ข้อใดเป็นเหตุเริ่มนับกรอบ 60 วันตาม ม.6 สำหรับผู้เข้าเงื่อนไข ม.5 แล้ว?","list":["วันที่อายุครบ 7 ปีบริบูรณ์","วันที่ยื่นคำขอแปลงสัญชาติก่อนจะได้สัญชาติ","วันที่ได้กลับคืนสัญชาติไทยตามกฎหมายว่าด้วยสัญชาติ","วันที่นายทะเบียนเพิ่มชื่อในทะเบียนบ้านตามกฎหมายทะเบียนราษฎร"],"o":["1 และ 2","2 และ 4","1, 2 และ 3","3 และ 4","1, 3 และ 4"],"a":4,"why":"การยื่นเรื่องแปลงสัญชาติไม่ใช่การได้สัญชาติ ส่วนอีกสามวันเป็นเหตุที่ ม.6 ระบุไว้","k":"หลายข้อความ"},{"tag":"อายุบัตรและบัตรหมดอายุ","ref":"ม.6 ทวิ","stem":"บัตรออก 10 มีนาคม วันเกิดเจ้าของบัตรตรงกับ 20 สิงหาคมของทุกปี วันเริ่มใช้บัตรและวันตั้งต้นนับระยะ 8 ปีในกรณีทั่วไปคือวันใดตามลำดับ?","list":null,"o":["20 สิงหาคม และ 10 มีนาคม","10 มีนาคม และ 20 สิงหาคมที่มาถึงถัดจากวันออกบัตร","10 มีนาคม ทั้งสองกรณี","20 สิงหาคม ทั้งสองกรณี","1 มกราคมปีถัดไป ทั้งสองกรณี"],"a":1,"why":"วันเริ่มใช้คือวันออกบัตร ส่วนแปดปีตั้งต้นจากวันเกิดที่ถึงกำหนดภายหลังวันออกบัตร","k":"จำตรงแบบดัก"},{"tag":"อายุบัตรและบัตรหมดอายุ","ref":"ม.6 ทวิ และ ม.6 ตรี","stem":"ข้อใดถูกเกี่ยวกับอายุและการขอมีบัตรใหม่?","list":["ผู้ถือบัตรใช้บัตรได้ตั้งแต่วันออก","ระยะ 8 ปีนับจากวันยื่นคำขอ","ผู้ถือบัตรขอมีบัตรใหม่ได้ในช่วง 60 วันก่อนบัตรเดิมหมดอายุ","กรอบ 60 วันหลังหมดอายุทำให้บัตรเดิมมีอายุเพิ่มเอง"],"o":["1 และ 2","2 และ 4","1, 3 และ 4","1 และ 3","3 และ 4"],"a":3,"why":"วันเริ่มใช้บัตรต่างจากวันตั้งต้นอายุบัตร การขอล่วงหน้าทำได้ แต่กรอบยื่นหลังหมดอายุไม่ต่ออายุบัตรเดิม","k":"หลายข้อความ"},{"tag":"อายุบัตรและบัตรหมดอายุ","ref":"ม.6 ทวิ วรรคสอง","stem":"วันอายุครบ 70 ปี บัตรของ ก ยังใช้ได้ ส่วนบัตรของ ข หมดอายุไป 2 วัน ใครได้ใช้บัตรเดิมตลอดชีวิตตามวรรคสอง?","list":null,"o":["ทั้งสอง เพราะอายุครบ 70 ปีเหมือนกัน","ข เท่านั้น เพราะบัตรหมดอายุใกล้วันเกิด","ไม่มีใคร ทั้งคู่ต้องทำบัตรใหม่ก่อนจึงเข้าหลักนี้","ก เท่านั้น เพราะบัตรยังไม่หมดอายุในวันอายุครบ 70 ปี","ทั้งสอง แต่ต้องรอครบ 60 วัน"],"a":3,"why":"ดูสถานะบัตร ณ วันที่ผู้ถือบัตรอายุครบ 70 ปี ไม่ได้ดูเพียงว่าเคยมีบัตรหรืออยู่ในช่วงยื่นหลังหมดอายุ","k":"สถานการณ์"},{"tag":"เปลี่ยนบัตร","ref":"ม.6 จัตวา","stem":"ข้อใดเป็นเหตุที่ต้องยื่นขอมีบัตรใหม่หรือขอเปลี่ยนบัตรตาม ม.6 จัตวา วรรคหนึ่ง?","list":["บัตรถูกทำลาย","บัตรชำรุดในสาระสำคัญ","แก้ไขเฉพาะชื่อสกุลในทะเบียนบ้านแล้ว","ย้ายที่อยู่เพียงอย่างเดียว"],"o":["1 และ 4","1, 2 และ 3","2 และ 4","1, 3 และ 4","2 และ 3"],"a":1,"why":"บัตรถูกทำลาย ชำรุดในสาระสำคัญ และการแก้รายการชื่อสกุลเข้าเหตุวรรคหนึ่ง ส่วนย้ายที่อยู่อย่างเดียวเลือกเปลี่ยนได้","k":"หลายข้อความ"},{"tag":"เปลี่ยนบัตร","ref":"ม.6 จัตวา (3)","stem":"ได้รับอนุญาตให้เปลี่ยนชื่อสกุลวันที่ 1 มิถุนายน แก้รายการในทะเบียนบ้านวันที่ 5 มิถุนายน และมาที่อำเภอวันที่ 10 มิถุนายน วันใดเป็นเหตุเริ่มนับตาม ม.6 จัตวา (3)?","list":null,"o":["1 มิถุนายน วันที่ได้รับอนุญาต","10 มิถุนายน วันที่มาที่อำเภอ","30 มิถุนายน วันสุดท้ายของเดือน","วันที่ได้รับบัตรใหม่","5 มิถุนายน วันที่แก้ไขรายการในทะเบียนบ้าน"],"a":4,"why":"อนุมาตรานี้ให้ยึดวันที่แก้รายการในทะเบียนบ้าน ไม่ใช่วันอนุญาตหรือวันที่มายื่น","k":"สถานการณ์"},{"tag":"ผู้ยื่นคำขอ","ref":"ม.6 ฉ","stem":"เด็กอายุต่ำกว่า 15 ปี ขอบัตรตาม ม.6 หรือเปลี่ยนบัตรตาม ม.6 จัตวา ข้อใดถูก?","list":["บิดาหรือมารดายื่นได้","ผู้ปกครองหรือผู้ที่รับดูแลเด็กอยู่ยื่นได้","เด็กถูกตัดสิทธิยื่นด้วยตนเอง","ผู้รับดูแลต้องเป็นบิดาหรือมารดาเสมอ"],"o":["1 และ 2","1 และ 3","2 และ 3","2 และ 4","1, 2 และ 4"],"a":0,"why":"มาตราระบุผู้ยื่นแทนไว้หลายกลุ่มและไม่ตัดสิทธิเด็กยื่นเอง","k":"หลายข้อความ"},{"tag":"ผู้ยื่นคำขอ","ref":"ม.6 ฉ และ ม.11 วรรคสาม","stem":"เด็กอายุ 14 ปีต้องเปลี่ยนบัตรหลังบัตรชำรุดในสาระสำคัญ แต่ไปยื่นเองหลังพ้นกำหนด ข้อใดถูกเฉพาะเรื่องสิทธิยื่นและผลต่อผู้มีหน้าที่ยื่นแทน?","list":null,"o":["เด็กยื่นเองไม่ได้ ผู้รับดูแลจึงต้องยื่นใหม่ทุกกรณี","เด็กยื่นเองได้ แต่ผู้ยื่นแทนยังต้องรับโทษตาม ม.11 วรรคสาม","เด็กยื่นเองได้ และเมื่อยื่นเองแล้วผู้มีหน้าที่ยื่นแทนไม่ต้องรับโทษตาม ม.11 วรรคสาม","ยื่นเองได้เฉพาะบัตรใบแรก ไม่รวมบัตรชำรุด","ยื่นเองได้ต่อเมื่ออายุครบ 15 ปีในวันยื่น"],"a":2,"why":"กรณีบัตรชำรุดในสาระสำคัญอยู่ใน ม.6 จัตวา จึงอยู่ในขอบเขต ม.6 ฉ และต้องอ่านข้อยกเว้น ม.11 วรรคสามประกอบ","k":"บิดเงื่อนไข"},{"tag":"การขยายเวลา","ref":"ม.6 เบญจ","stem":"ข้อใดถูกเกี่ยวกับการขยายกำหนดเวลาตาม ม.6 เบญจ?","list":["รัฐมนตรีขยายได้เมื่อมีเหตุสมควร","ขยายได้เฉพาะกำหนดทำบัตรครั้งแรกตาม ม.6","ขยายสำหรับท้องที่ใดหรือบุคคลใดได้","ต้องประกาศในราชกิจจานุเบกษา"],"o":["1 และ 2","1, 3 และ 4","1, 2 และ 3","2 และ 4","3 และ 4"],"a":1,"why":"อำนาจครอบคลุม ม.6 ม.6 ตรี และ ม.6 จัตวา ใช้ได้เฉพาะตามเงื่อนไขและขอบเขตของประกาศ","k":"หลายข้อความ"},{"tag":"ค่าปรับเป็นพินัย","ref":"ม.11 และ พ.ร.บ. ว่าด้วยการปรับเป็นพินัย ม.39","stem":"สำหรับเพดานตาม ม.11 ของกรณีไม่ยื่นคำขอเมื่อพ้นกำหนด ข้อใดถูก?","list":null,"o":["ค่าธรรมเนียม 100 บาททุกกรณี","ค่าปรับเป็นพินัยอย่างน้อย 100 บาท","ค่าปรับเป็นพินัยไม่เกิน 200 บาท","ค่าปรับเป็นพินัยไม่เกิน 100 บาท","ต้องจำคุกเสมอเมื่อเลยกำหนด"],"a":3,"why":"100 บาทเป็นเพดานค่าปรับเป็นพินัยตามกฎหมาย ไม่ใช่อัตราตายตัวและไม่ใช่ค่าธรรมเนียม","k":"จำตรงแบบดัก"},{"tag":"บัตรครั้งแรก","ref":"ม.5 และ ม.6 (2), (4)","stem":"ข้อใดถูกเกี่ยวกับผู้ที่เข้าเกณฑ์ต้องมีบัตร?","list":["ได้สัญชาติไทยภายหลังโดยไม่ได้สัญชาติไทยโดยการเกิด ใช้วันที่ได้สัญชาติเป็นเหตุเริ่มนับ","ผู้พ้นสภาพได้รับยกเว้นใช้วันที่พ้นสภาพเป็นเหตุเริ่มนับ","ทั้งสองกรณีใช้กรอบ 15 วัน","ผู้ได้รับยกเว้นตามกฎกระทรวงที่ยังอยู่ในสถานะยกเว้นขอมีบัตรไม่ได้"],"o":["1 และ 2","1 และ 3","2 และ 4","1, 2 และ 3","3 และ 4"],"a":0,"why":"สองกรณีอยู่ใน ม.6 จึงใช้ 60 วัน ผู้ได้รับยกเว้นก็ยังขอมีบัตรได้ตาม ม.5","k":"หลายข้อความ"},{"tag":"เทียบกฎหมายทะเบียนราษฎร","ref":"พ.ร.บ. การทะเบียนราษฎร ม.30/1 และ พ.ร.บ. บัตรประจำตัวประชาชน ม.6 จัตวา","stem":"คนไทยย้ายเข้าไปอยู่บ้านใหม่โดยถือเป็นภูมิลำเนา เจ้าบ้านยังไม่ได้แจ้ง และไม่เข้าข้อยกเว้น ข้อใดแยกสองกฎหมายถูก?","list":null,"o":["ทั้งแจ้งย้ายเข้าและเปลี่ยนบัตรต้องทำภายใน 15 วัน","ทั้งสองเรื่องผู้ถือบัตรต้องทำภายใน 60 วัน","เจ้าบ้านแจ้งย้ายเข้าตามกฎหมายทะเบียนราษฎรภายใน 15 วัน ส่วนผู้ถือบัตรจะขอเปลี่ยนบัตรเพราะย้ายที่อยู่ก็ได้","เปลี่ยนบัตรแทนการแจ้งย้ายเข้าได้เสมอ","ทั้งสองเรื่องเลือกไม่ทำได้ทั้งหมด"],"a":2,"why":"กรอบ 15 วันเป็นหน้าที่แจ้งย้ายเข้าของเจ้าบ้าน ส่วนการเปลี่ยนบัตรเมื่อย้ายที่อยู่เป็นทางเลือกตาม ม.6 จัตวา","k":"เชื่อมกฎหมาย"},{"tag":"อายุบัตรและบัตรหมดอายุ","ref":"ม.6 ตรี และ ม.6 จัตวา","stem":"ข้อใดแยกจุดเริ่มนับกำหนดและลักษณะคำขอได้ถูก?","list":["หมดอายุ: กรอบหลังหมดอายุนับจากวันบัตรเดิมหมดอายุ","หาย: นับจากวันที่แจ้งความเสมอ","ชำรุดในสาระสำคัญ: นับจากวันที่ชำรุด","ย้ายที่อยู่: ต้องยื่นภายใน 60 วันนับจากวันที่ย้ายทุกกรณี"],"o":["1 และ 2","2 และ 4","1, 3 และ 4","2 และ 3","1 และ 3"],"a":4,"why":"กรณีหายยึดวันที่บัตรหาย ส่วนย้ายที่อยู่เพียงอย่างเดียวไม่ต้องเปลี่ยนบัตร","k":"หลายข้อความ"},{"tag":"การขยายเวลา","ref":"ม.6 เบญจ","stem":"ประกาศราชกิจจานุเบกษาขยายกำหนดตาม ม.6 ตรี ให้เฉพาะอำเภอ ก ผู้ถือบัตรในอำเภอ ข ซึ่งไม่อยู่ในเงื่อนไขประกาศขอใช้เวลาเพิ่มด้วย เจ้าหน้าที่ควรพิจารณาอย่างไร?","list":null,"o":["ใช้กำหนดที่ขยายโดยอัตโนมัติทั่วจังหวัด","ใช้ได้หากอำเภอทั้งสองอยู่ติดกัน","ขยายเองด้วยคำอนุญาตปากเปล่าตาม ม.6 เบญจ","ถือว่ากำหนดเดิมยกเลิกทั่วราชอาณาจักร","ใช้กำหนดเดิม เว้นแต่มีประกาศอื่นครอบคลุมบุคคลหรือท้องที่นั้น"],"a":4,"why":"ประกาศขยายเวลาตาม ม.6 เบญจ อาจจำกัดท้องที่หรือบุคคล จึงต้องอ่านขอบเขตจริง","k":"สถานการณ์"},{"tag":"ค่าปรับเป็นพินัย","ref":"ม.11 และ พ.ร.บ. ว่าด้วยการปรับเป็นพินัย ม.39","stem":"ข้อใดถูกเกี่ยวกับ ม.11?","list":["กรณีครบองค์ประกอบและเลยกำหนดเป็นเรื่องค่าปรับเป็นพินัย","ค่าปรับเป็นพินัยกับค่าธรรมเนียมทำบัตรเป็นเรื่องเดียวกัน","ผู้มีอายุไม่ถึง 15 ปีที่ยื่นด้วยตนเองอาจเข้าบทที่ให้ผู้มีหน้าที่ยื่นแทนไม่ต้องรับโทษ","ย้ายบ้านอย่างเดียวแล้วไม่เปลี่ยนบัตรต้องถูกปรับตาม ม.11 เสมอ"],"o":["1 และ 2","2 และ 3","1 และ 3","1, 3 และ 4","2 และ 4"],"a":2,"why":"ม.11 วรรคสามแยกผลสำหรับผู้ยื่นแทน และย้ายบ้านอย่างเดียวไม่ใช่คำขอภาคบังคับตาม ม.6 จัตวา วรรคหนึ่ง","k":"หลายข้อความ"},{"tag":"เปลี่ยนบัตร","ref":"ม.6 จัตวา","stem":"ก ทำบัตรหายและไปแจ้งความหลายวันต่อมา ส่วน ข มีรอยขีดข่วนเล็กน้อยที่ไม่ใช่การชำรุดในสาระสำคัญ ข้อใดถูก?","list":null,"o":["ก นับจากวันแจ้งความ ส่วน ข ต้องเปลี่ยนเมื่อมีรอยทุกกรณี","ก ไม่ต้องทำบัตรใหม่หากจำเลขบัตรได้ ส่วน ข ต้องเปลี่ยน","ทั้งสองต้องนับจากวันออกบัตรเดิม","ก นับกำหนดจากวันที่บัตรหาย ส่วน ข ไม่เข้าเหตุชำรุดในสาระสำคัญตามโจทย์","ข ต้องเปลี่ยนเสมอ ส่วน ก เลือกขอมีบัตรใหม่หรือไม่ก็ได้"],"a":3,"why":"การแจ้งความไม่ใช่จุดเริ่มที่มาตรากำหนด และรอยเล็กน้อยตามข้อเท็จจริงไม่เท่ากับชำรุดในสาระสำคัญ","k":"สถานการณ์"},{"tag":"ผู้ต้องมีบัตร","ref":"ม.5 และ ม.6 ทวิ","stem":"ข้อใดถูกเมื่อเทียบเกณฑ์อายุ 70 ปีตามสองมาตรา?","list":["ม.5 ใช้เกณฑ์ไม่เกิน 70 ปีบริบูรณ์สำหรับช่วงอายุของผู้ต้องมีบัตร","ม.5 ห้ามผู้มีอายุเกิน 70 ปีขอมีบัตร","ม.6 ทวิ ให้บัตรที่ยังไม่หมดอายุในวันอายุครบ 70 ปีใช้ได้ตลอดชีวิต","ม.6 ทวิ ทำให้บัตรที่หมดอายุไปแล้วกลับมาใช้ได้ทันทีในวันอายุครบ 70 ปี"],"o":["1 และ 2","1 และ 3","2 และ 4","2 และ 3","1, 3 และ 4"],"a":1,"why":"ม.5 เป็นเรื่องใครต้องมีบัตรหรือขอมีบัตรได้ ส่วน ม.6 ทวิ เป็นเรื่องอายุของบัตรที่มีอยู่แล้ว","k":"หลายข้อความ"},{"tag":"เทียบกฎหมายทะเบียนราษฎร","ref":"พ.ร.บ. การทะเบียนราษฎร ม.18 (1) และ พ.ร.บ. บัตรประจำตัวประชาชน ม.5–6","stem":"เด็กเกิดในบ้านและมีคุณสมบัติทำบัตรครบเมื่ออายุ 7 ปี ข้อใดจับคู่กำหนดปกติของสองเหตุการณ์ได้ถูก?","list":null,"o":["แจ้งเกิดในบ้านภายใน 15 วันนับแต่วันเกิด และยื่นขอบัตรครั้งแรกภายใน 60 วันนับแต่วันที่อายุครบ 7 ปี","แจ้งเกิดภายใน 60 วัน และทำบัตรภายใน 15 วัน","ทั้งแจ้งเกิดและทำบัตรภายใน 15 วันนับจากวันเกิด","แจ้งเกิดภายใน 24 ชั่วโมง และทำบัตรเมื่ออายุครบ 15 ปี","แจ้งเกิดภายใน 15 วัน และทำบัตรภายใน 60 วันนับจากวันออกสูติบัตร"],"a":0,"why":"ม.18 (1) ใช้กับการแจ้งเกิดในบ้าน ส่วน ม.6 (1) นับจากวันครบ 7 ปี เมื่อเข้าเงื่อนไข ม.5","k":"เชื่อมกฎหมาย"}]
- const box=document.getElementById('idcardQuizBody'), key='palad-idcard-quiz20-v1'
- const N=items.length, L='ABCDE'
- const ans=x=>Array.isArray(x)&&x.length===N&&x.every(y=>y===null||Number.isInteger(y)&&y>=0&&y<5)
- let state={run:null,last:null}, storageWorks=true, view='home', filter=false
- try{
-  const x=JSON.parse(localStorage.getItem(key)||'null')
-  if(x?.run&&ans(x.run.a)&&Number.isInteger(x.run.i)&&x.run.i>=0&&x.run.i<N)state.run=x.run
-  if(ans(x?.last?.a))state.last=x.last
- }catch{storageWorks=false}
- const put=()=>{try{localStorage.setItem(key,JSON.stringify(state));storageWorks=true}catch{storageWorks=false}}
- const node=(tag,t,cls)=>{const el=document.createElement(tag);if(t)el.textContent=t;if(cls)el.className=cls;return el}
- const button=(t,f,cls)=>{const b=node('button',t,cls);b.type='button';b.addEventListener('click',f);return b}
- const nav=(...x)=>{const e=node('nav');e.append(...x);box.append(e);return e}
- const score=a=>a.reduce((v,y,i)=>{v[y===null?'skip':y===items[i].a?'ok':'wrong']++;return v},{ok:0,wrong:0,skip:0})
- const go=(next,focus=false)=>{view=next;render();if(focus)box.querySelector('[data-local-title]')?.focus()}
- const head=t=>{const h=node('h3',t);h.tabIndex=-1;h.dataset.localTitle='';box.append(h)}
- const start=()=>{state.run={i:0,a:Array(N).fill(null)};put();go('run',true)}
- const goIndex=i=>{state.run.i=i;put();go('run',true)}
- const render=()=>{
-  box.replaceChildren()
-  if(!storageWorks)box.append(node('p','เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก การออกจากหน้านี้อาจทำให้รอบหาย','hint'))
-  if(view==='run'&&state.run){
-   const run=state.run,i=run.i,q=items[i],n=run.a.filter(v=>v!==null).length
-   head('ข้อ '+(i+1)+' / '+N+' · ตอบแล้ว '+n+' ข้อ')
-   const bar=node('progress');bar.max=N;bar.value=n;bar.setAttribute('aria-label','จำนวนข้อที่ตอบแล้ว');box.append(bar,node('p',q.stem))
-   if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));box.append(list)}
-   const options=node('div');options.setAttribute('role','group');options.setAttribute('aria-label','ตัวเลือก')
-   q.o.forEach((t,j)=>{
-    const b=button(L[j]+'. '+t,()=>{run.a[i]=j;put();go('run');box.querySelector('[aria-pressed="true"]')?.focus()},run.a[i]===j?'main':'')
-    b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;white-space:normal';b.setAttribute('aria-pressed',String(run.a[i]===j));options.append(b)
-   })
-   box.append(options)
-   const prev=button('ข้อก่อน',()=>goIndex(i-1));prev.disabled=i===0
-   const next=button('ข้อต่อไป',()=>goIndex(i+1));next.disabled=i===N-1
-   nav(prev,next,button('ล้างคำตอบข้อนี้',()=>{run.a[i]=null;put();go('run',true)}))
-   const jump=node('select');jump.setAttribute('aria-label','ข้ามไปที่ข้อ');items.forEach((_,k)=>{const o=node('option','ข้อ '+(k+1)+(run.a[k]===null?' · ยังไม่ตอบ':' · ตอบแล้ว'));o.value=String(k);jump.append(o)});jump.value=String(i);jump.addEventListener('change',()=>goIndex(Number(jump.value)))
-   nav(jump,button('พักไว้',()=>go('home',true)),button('ส่งคำตอบ',()=>{
-    const blank=score(run.a).skip
-    if(!confirm(blank?'ยังเว้น '+blank+' ข้อ ต้องการส่งหรือไม่?':'ยืนยันส่งคำตอบทั้งชุด?'))return
-    state.last={a:run.a.slice(),at:Date.now()};state.run=null;filter=false;put();go('result',true)
-   },'main'))
-   return
-  }
-  if(view==='result'&&state.last){
-   const a=state.last.a,v=score(a);head('ผลชุดล่าสุด '+v.ok+' / '+N)
-   box.append(node('p','ถูก '+v.ok+' · ผิด '+v.wrong+' · เว้น '+v.skip))
-   const groups=new Map()
-   items.forEach((q,i)=>{const g=groups.get(q.tag)||[0,0];g[0]+=a[i]===q.a?1:0;g[1]++;groups.set(q.tag,g)})
-   const topics=node('ul');for(const [k,g] of groups)topics.append(node('li',k+' '+g[0]+' / '+g[1]));box.append(topics)
-   nav(button(filter?'ดูเฉลยทุกข้อ':'ดูเฉพาะข้อผิดและเว้น',()=>{filter=!filter;go('result',true)}),button('กลับหน้าชุดสอบ',()=>go('home',true)))
-   let rows=0;items.forEach((q,i)=>{
-    if(filter&&a[i]===q.a)return
-    rows++
-    const d=node('details');d.append(node('summary','ข้อ '+(i+1)+' · '+(a[i]===null?'เว้น':a[i]===q.a?'ถูก':'ผิด')),node('p',q.stem))
-    if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));d.append(list)}
-    const choices=node('ul');q.o.forEach((t,j)=>choices.append(node('li',L[j]+'. '+t+(j===q.a?' (เฉลย)':''))));d.append(choices,node('p','คุณตอบ '+(a[i]===null?'ไม่ได้ตอบ':L[a[i]])+' · '+q.why+' ('+q.ref+')'));box.append(d)
-   })
-   if(!rows)box.append(node('p','ไม่มีข้อผิดหรือเว้น'))
-   return
-  }
-  head('ข้อสอบจำลอง · พ.ร.บ. บัตรประจำตัวประชาชน')
-  if(state.run)box.append(node('p','มีรอบที่ยังไม่ส่ง · ตอบแล้ว '+state.run.a.filter(v=>v!==null).length+' / '+N))
-  if(state.last)box.append(node('p','คะแนนรอบล่าสุด '+score(state.last.a).ok+' / '+N))
-  const els=[]
-  if(state.run)els.push(button('ทำชุด 04 ต่อ',()=>go('run',true),'main'))
-  els.push(button(state.run?'เริ่มชุด 04 ใหม่':'เริ่มชุด 04',()=>{if(!state.run||confirm('เริ่มใหม่แทนรอบที่ยังไม่ส่ง? ผลรอบล่าสุดยังอยู่'))start()},state.run?'':'main'))
-  if(state.last)els.push(button('ดูผลชุด 04 ล่าสุด',()=>{filter=false;go('result',true)}))
-  nav(...els)
- }
- render()
-})();
-</script>
-<script>
-;(()=>{
- const items=[{"tag":"ขอบเขตกฎหมาย","ref":"ม.3 และ ม.5","stem":"ข้อใดถูกเกี่ยวกับกฎหมายกลาง กฎหมายเฉพาะ และรูปแบบการใช้อำนาจ?","list":["กฎหมายเฉพาะที่กำหนดวิธีไว้และมีมาตรฐานไม่ต่ำกว่าอาจใช้แทนหลักทั่วไปในเรื่องนั้น","เกณฑ์เปรียบเทียบมาตรฐานตาม ม.3 วรรคหนึ่งไม่ใช้กับขั้นตอนและระยะเวลาอุทธรณ์ที่กฎหมายกำหนด","ชื่อเอกสารว่า ‘ประกาศ’ ทำให้เป็นกฎเสมอ","การอนุญาตให้ผู้ขอรายหนึ่งโดยใช้อำนาจตามกฎหมายอาจเป็นคำสั่งทางปกครอง"],"o":["1, 2 และ 3","1, 2 และ 4","1 และ 3","2, 3 และ 4","2 และ 4"],"a":1,"why":"ต้องพิจารณาผลของเอกสาร ไม่ใช่ป้ายชื่อ ส่วน ม.3 วรรคสองแยกเรื่องขั้นตอนและกำหนดอุทธรณ์ออกจากการเทียบมาตรฐาน","k":"หลายข้อความ"},{"tag":"อำนาจและความเป็นกลาง","ref":"ม.12–14 และ ม.16","stem":"เจ้าหน้าที่ผู้ได้รับมอบอำนาจให้พิจารณาคำขอเป็นเจ้าหนี้ของผู้ยื่นคำขอ กรณีพิจารณาคนเดียว ควรทำอย่างไร?","list":null,"o":["ทำต่อได้เมื่อมีคำสั่งมอบอำนาจเป็นหนังสือ","รอจนคู่กรณีคัดค้านจึงต้องหยุด","ทำต่อได้หากตนประเมินว่าเป็นกลาง โดยแจ้งภายหลังตาม ม.16","หยุดพิจารณาไว้ก่อนและแจ้งผู้บังคับบัญชาเหนือตนขึ้นไปชั้นหนึ่ง","ส่งให้นายทะเบียนท้องถิ่นวินิจฉัยแทนเสมอ"],"a":3,"why":"การมีอำนาจตาม ม.12 ไม่ลบเหตุห้ามตาม ม.13 (5) และกรณีเจ้าหน้าที่คนเดียวใช้ ม.14","k":"สถานการณ์"},{"tag":"อำนาจและความเป็นกลาง","ref":"ม.12–16","stem":"ข้อใดถูกเกี่ยวกับอำนาจและการคัดค้าน?","list":["ต้องตรวจอำนาจหน้าที่ของผู้ทำคำสั่งตามกฎหมาย","ผู้เป็นคู่สมรสของคู่กรณีเข้ากรณีที่ ม.13 ระบุ","เหตุร้ายแรงอื่นจะใช้ ม.16 ได้ต่อเมื่อเป็นญาติที่ระบุใน ม.13 ด้วย","ถ้าถูกคัดค้านด้วยเหตุอื่นตาม ม.16 และผู้ถูกคัดค้านเห็นว่าไม่มีเหตุ อาจทำต่อได้แต่ต้องแจ้งผู้ที่กฎหมายระบุ"],"o":["1, 2 และ 4","1 และ 3","2 และ 3","1, 3 และ 4","1 และ 4"],"a":0,"why":"ม.16 มีไว้สำหรับเหตุร้ายแรงอื่น ข้อ (4) เป็นกรณีผู้ถูกคัดค้านประเมินว่าไม่มีเหตุ และยังต้องแจ้งผู้บังคับบัญชาหรือประธานตามกรณี","k":"หลายข้อความ"},{"tag":"รับฟังคู่กรณี","ref":"ม.30–32","stem":"ก่อนออกคำสั่ง คู่กรณีขอตรวจหลักฐานที่จำเป็นเพื่อโต้แย้งและขอดูต้นร่างคำวินิจฉัยด้วย สมมติหลักฐานนั้นไม่ลับ ควรแยกอย่างไร?","list":null,"o":["ให้ดูทั้งสองประเภท เพราะเอกสารไม่ลับ","ให้ดูต้นร่างอย่างเดียว เพราะหลักฐานเป็นเอกสารภายในสำนวน","รอให้ออกคำสั่งก่อนจึงดูหลักฐานได้ทุกกรณี","ให้เข้าดูหลักฐานเฉพาะเมื่ออีกคู่กรณียินยอม","ให้ตรวจหลักฐานที่จำเป็น แต่คู่กรณีไม่มีสิทธิขอดูต้นร่างคำวินิจฉัยก่อนทำคำสั่ง"],"a":4,"why":"ม.31 ให้ตรวจเอกสารจำเป็นต่อการโต้แย้ง แต่ไม่ให้ตรวจต้นร่างก่อนทำคำสั่ง","k":"สถานการณ์"},{"tag":"รับฟังคู่กรณี","ref":"ม.30","stem":"ข้อใดถูกเกี่ยวกับหลักรับฟังคู่กรณีและข้อยกเว้น?","list":["ถ้าคำสั่งอาจกระทบสิทธิ โดยหลักต้องให้ทราบข้อเท็จจริงเพียงพอและเปิดโอกาสโต้แย้ง","ความเร่งด่วนที่เกิดเพียงเพราะเจ้าหน้าที่ไม่อยากเลื่อนนัดเข้า (1) โดยอัตโนมัติ","ข้อเท็จจริงที่คู่กรณีให้ไว้เองอาจเข้าข้อยกเว้นวรรคสอง","ถ้าเปิดโอกาสแล้วจะเสียหายร้ายแรงต่อประโยชน์สาธารณะ วรรคสามห้ามเปิดโอกาสตามวรรคหนึ่ง"],"o":["1, 2 และ 3","1 และ 2","1, 3 และ 4","2 และ 4","3 และ 4"],"a":2,"why":"ข้อเร่งด่วนมีเงื่อนไขเรื่องความเสียหายหรือผลกระทบ ไม่ใช่แค่ความสะดวกในการนัดหมาย","k":"หลายข้อความ"},{"tag":"รูปแบบและเหตุผล","ref":"ม.34–35","stem":"ผู้รับคำสั่งด้วยวาจาที่ชัดเจนจะขอให้ยืนยันเป็นหนังสือตาม ม.35 ต้องทำอย่างไร?","list":null,"o":["ร้องขอภายใน 7 วันนับจากวันพบหลักฐานใหม่","ร้องขอภายใน 15 วันนับแต่มีคำสั่ง โดยไม่ต้องมีเหตุ","ร้องขอภายใน 30 วันนับแต่วันที่ยื่นคำขอเดิม","รอให้มีหนังสือแจ้งสิทธิอุทธรณ์ก่อน กำหนดจึงเริ่ม","ร้องขอโดยมีเหตุสมควรภายใน 7 วันนับแต่วันที่มีคำสั่ง"],"a":4,"why":"ม.35 นับจากวันที่มีคำสั่งและต้องมีเหตุสมควร ไม่ใช่กรอบอุทธรณ์ตาม ม.44","k":"จำตรงแบบดัก"},{"tag":"รูปแบบและเหตุผล","ref":"ม.36–37","stem":"ข้อใดถูกเกี่ยวกับคำสั่งที่ทำเป็นหนังสือ?","list":["ต้องมีวันที่ ชื่อ ตำแหน่ง และลายมือชื่อเจ้าหน้าที่ผู้ทำคำสั่งตาม ม.36","เหตุผลตาม ม.37 วรรคหนึ่งต้องมีข้อเท็จจริงอันเป็นสาระสำคัญ","ระบุข้อกฎหมายอย่างเดียวก็เพียงพอสำหรับเหตุผลตามหลักทั่วไป","ข้อพิจารณาและข้อสนับสนุนในการใช้ดุลพินิจเป็นองค์ประกอบหนึ่งของเหตุผล"],"o":["1 และ 3","2, 3 และ 4","1, 2 และ 4","1, 2 และ 3","2 และ 4"],"a":2,"why":"ม.36 วางรูปแบบขั้นต่ำ ส่วน ม.37 วางองค์ประกอบเหตุผลสามส่วน การมีข้อกฎหมายอย่างเดียวจึงไม่พอ","k":"หลายข้อความ"},{"tag":"การออกและแจ้งคำสั่ง","ref":"ม.39/1 และ ม.42","stem":"คำขอออกคำสั่งเป็นหนังสือไม่มีกรอบเวลาเฉพาะ ยื่นครั้งแรกวันที่ 2 เอกสารครบวันที่ 8 ลงนามวันที่ 20 และผู้ขอได้รับแจ้งวันที่ 24 จุดเริ่มนับกรอบ 30 วันกับวันที่ใช้ยันผู้ขอคือวันใดตามลำดับ?","list":null,"o":["วันที่ 2 และวันที่ 20","วันที่ 8 และวันที่ 24","วันที่ 2 และวันที่ 24","วันที่ 8 และวันที่ 20","วันที่ 20 และวันที่ 24"],"a":1,"why":"ม.39/1 นับจากคำขอและเอกสารถูกต้องครบถ้วน ส่วน ม.42 ใช้ยันเมื่อผู้ขอได้รับแจ้ง","k":"สถานการณ์"},{"tag":"การออกและแจ้งคำสั่ง","ref":"ม.39/1 และ ม.42","stem":"ข้อใดแยกกำหนดออกคำสั่งและผลของคำสั่งได้ถูก?","list":["กรอบ 30 วันตาม ม.39/1 ใช้แทนกำหนดเฉพาะทุกครั้ง","เมื่อเข้าเงื่อนไข ม.39/1 ให้นับกรอบจากวันที่ได้รับคำขอและเอกสารถูกต้องครบถ้วน","คำสั่งใช้ยันต่อผู้รับแจ้งเมื่อผู้นั้นได้รับแจ้ง","วันที่เซ็นคำสั่งทำให้ใช้ยันคู่กรณีได้เสมอแม้ยังไม่แจ้ง"],"o":["1 และ 2","1 และ 3","2 และ 4","2 และ 3","3 และ 4"],"a":3,"why":"กำหนดเฉพาะอาจกันการใช้กรอบ 30 วัน และวันลงนามไม่แทนการได้รับแจ้ง","k":"หลายข้อความ"},{"tag":"สิทธิและกำหนดอุทธรณ์","ref":"ม.40 และ ม.44","stem":"คำสั่งเข้า ม.44 แต่ไม่แจ้งสิทธิอุทธรณ์ครบ ต่อมาเจ้าหน้าที่ส่งหลักเกณฑ์ที่ครบถ้วนให้และคู่กรณีได้รับแล้ว ข้อใดถูก?","list":null,"o":["เริ่มนับกรอบ 15 วันใหม่จากวันที่คู่กรณีได้รับแจ้งหลักเกณฑ์ครบ","เริ่มนับหนึ่งปีจากวันที่ได้รับแจ้งหลักเกณฑ์ครบ","ใช้ 15 วันเดิมจากวันได้รับคำสั่งโดยไม่เปลี่ยนแปลง","เริ่มนับ 15 วันใหม่จากวันที่เจ้าหน้าที่ลงนามหนังสือแจ้งหลักเกณฑ์","ใช้หนึ่งปีจากวันที่ได้รับคำสั่งเสมอแม้แจ้งครบในภายหลัง"],"a":0,"why":"เมื่อมีการแจ้งหลักเกณฑ์ใหม่ครบ ให้ใช้หลักเริ่มนับใหม่ กรอบหนึ่งปีเป็นกรณีไม่มีการแจ้งใหม่และกำหนดเดิมสั้นกว่าหนึ่งปี","k":"บิดเงื่อนไข"},{"tag":"สิทธิและกำหนดอุทธรณ์","ref":"ม.40","stem":"ข้อใดถูกเกี่ยวกับคำสั่งที่อุทธรณ์หรือโต้แย้งต่อไปได้?","list":["ต้องระบุกรณีที่อาจอุทธรณ์หรือโต้แย้ง วิธีการยื่น และระยะเวลา","ถ้าแจ้งหลักเกณฑ์ใหม่ครบ ให้เริ่มนับใหม่ตั้งแต่วันที่ได้รับแจ้งนั้น","ถ้าไม่แจ้งใหม่และกำหนดเดิมสั้นกว่าหนึ่งปี ให้ขยายเป็นหนึ่งปีนับแต่ได้รับคำสั่ง","ถ้ากำหนดเดิมยาวเกินหนึ่งปี กฎหมายลดเป็นหนึ่งปีเมื่อไม่แจ้งใหม่"],"o":["1 และ 4","2 และ 4","1, 3 และ 4","1, 2 และ 3","2 และ 3"],"a":3,"why":"มาตรานี้ขยายกำหนดที่สั้นกว่าหนึ่งปีในกรณีที่ระบุ ไม่ได้ตัดกำหนดที่ยาวกว่าให้สั้นลง","k":"หลายข้อความ"},{"tag":"สิทธิและกำหนดอุทธรณ์","ref":"ม.44 วรรคหนึ่ง","stem":"เมื่อเข้าเงื่อนไขการอุทธรณ์ทั่วไปตาม ม.44 ข้อใดจับคู่ผู้รับเรื่องและจุดเริ่มนับได้ถูก?","list":null,"o":["ยื่นต่อเจ้าหน้าที่ผู้ทำคำสั่งภายใน 15 วันนับแต่ได้รับแจ้งคำสั่ง","ยื่นต่อผู้บังคับบัญชาผู้ทำคำสั่งภายใน 15 วันนับแต่ได้รับแจ้ง","ยื่นต่อเจ้าหน้าที่ผู้ทำคำสั่งภายใน 15 วันนับแต่วันลงนาม","ยื่นต่อผู้มีอำนาจพิจารณาอุทธรณ์ชั้นถัดไปภายใน 30 วันนับแต่ได้รับแจ้ง","ยื่นต่อเจ้าหน้าที่ผู้ทำคำสั่งภายใน 30 วันนับแต่ยื่นคำขอเดิม"],"a":0,"why":"แยกการยื่นต่อผู้ทำคำสั่ง 15 วันจากกรอบทำงานของเจ้าหน้าที่เมื่อได้รับอุทธรณ์ตาม ม.45","k":"จำตรงแบบดัก"},{"tag":"สิทธิและกำหนดอุทธรณ์","ref":"ม.44 และ ม.63/2","stem":"ข้อใดถูกเกี่ยวกับการอุทธรณ์ตามหลักทั่วไป?","list":["คำสั่งรัฐมนตรีไม่อยู่ในช่องทางทั่วไปตาม ม.44 วรรคหนึ่ง","ถ้ามีกฎหมายกำหนดขั้นตอนอุทธรณ์ภายในฝ่ายปกครองไว้เฉพาะ ไม่ใช้ช่องทางทั่วไปแทน","ยื่นอุทธรณ์แล้วทุเลาการบังคับทันทีทุกกรณี","คำอุทธรณ์ทำเป็นหนังสือ ระบุข้อโต้แย้งและข้อเท็จจริงหรือข้อกฎหมายอ้างอิง"],"o":["1, 2 และ 3","1 และ 3","2, 3 และ 4","2 และ 4","1, 2 และ 4"],"a":4,"why":"การอุทธรณ์ไม่ทุเลาเอง ต้องแยกจากคำสั่งทุเลาตาม ม.63/2","k":"หลายข้อความ"},{"tag":"พิจารณาอุทธรณ์และแก้ข้อบกพร่อง","ref":"ม.45","stem":"ผู้ทำคำสั่งเห็นด้วยกับอุทธรณ์เพียงบางส่วน แล้วส่งรายงานความเห็นพร้อมเหตุผลแก่ผู้มีอำนาจพิจารณาอุทธรณ์ กรอบ 30 วันของฝ่ายหลังเริ่มเมื่อใด?","list":null,"o":["เมื่อคู่กรณีได้รับแจ้งคำสั่งเดิม","เมื่อคู่กรณียื่นอุทธรณ์ต่อผู้ทำคำสั่ง","เมื่อฝ่ายหลังได้รับรายงาน","เมื่อผู้ทำคำสั่งลงนามในรายงาน","เมื่อผู้อุทธรณ์ได้รับสำเนารายงาน"],"a":2,"why":"ม.45 วรรคสองใช้วันรับรายงานของผู้มีอำนาจ ไม่ใช่วันเริ่มนับกรอบชั้นแรก","k":"สถานการณ์"},{"tag":"พิจารณาอุทธรณ์และแก้ข้อบกพร่อง","ref":"ม.45","stem":"ข้อใดถูกเกี่ยวกับกรอบพิจารณาอุทธรณ์เมื่อไม่มีกฎหมายเฉพาะกำหนดเป็นอย่างอื่น?","list":["ผู้ทำคำสั่งพิจารณาและแจ้งผู้อุทธรณ์ไม่เกิน 30 วันนับแต่ได้รับอุทธรณ์","หากไม่เห็นด้วยทั้งหมดหรือบางส่วน ให้ส่งความเห็นพร้อมเหตุผลภายในกรอบชั้นแรก","ชั้นถัดไปเริ่มนับ 30 วันจากวันที่ผู้ทำคำสั่งได้รับอุทธรณ์","ชั้นถัดไปขยายอีกไม่เกิน 30 วันได้เมื่อจำเป็นและมีหนังสือแจ้งก่อนครบกำหนด"],"o":["1, 2 และ 3","1, 2 และ 4","1 และ 4","2 และ 3","3 และ 4"],"a":1,"why":"กรอบชั้นถัดไปนับจากการได้รับรายงาน และการขยายต้องแจ้งเป็นหนังสือก่อนครบกำหนด","k":"หลายข้อความ"},{"tag":"พิจารณาอุทธรณ์และแก้ข้อบกพร่อง","ref":"ม.41","stem":"คำสั่งที่ต้องมีเหตุผลออกไปโดยไม่มีเหตุผลครบถ้วน มีขั้นตอนอุทธรณ์ และขั้นตอนนั้นสิ้นสุดแล้ว เจ้าหน้าที่เพิ่งเพิ่มเหตุผลพร้อมแจ้งคู่กรณีภายหลัง ใช้ ม.41 รักษาผลคำสั่งเดิมด้วยวิธีนี้ได้ไหม?","list":null,"o":["ไม่ได้ด้วยวิธีนี้ เพราะจัดเหตุผลภายหลังเกินขั้นตอนที่ ม.41 กำหนด","ได้เสมอหากเจ้าหน้าที่แจ้งคู่กรณีเป็นหนังสือแล้ว","ได้โดยอัตโนมัติ เพราะการเพิ่มเหตุผลไม่ติดกรอบเวลา","ได้เมื่อเพิ่มเหตุผลภายใน 90 วันจากวันรู้เหตุ","ไม่ได้ทุกกรณี เพราะขาดเหตุผลเป็นข้อบกพร่องที่แก้ภายหลังไม่ได้เลย"],"a":0,"why":"การขาดเหตุผลแก้ภายหลังได้ตาม (2) แต่ในกรณีอุทธรณ์ต้องทำก่อนสิ้นสุดกระบวนการ การแจ้งไม่ชดเชยการแก้เกินขั้นตอน","k":"บิดเงื่อนไข"},{"tag":"พิจารณาอุทธรณ์และแก้ข้อบกพร่อง","ref":"ม.41","stem":"ข้อใดถูกเกี่ยวกับการแก้ข้อบกพร่องภายหลัง?","list":["การรับฟังที่ยังไม่สมบูรณ์อาจรับฟังเพิ่มเติมภายในขั้นตอนที่กำหนด","การขาดความเห็นชอบจากเจ้าหน้าที่อื่นอาจแก้ด้วยความเห็นชอบภายหลังตามเงื่อนไข","ข้อบกพร่องใด ๆ รวมถึงไม่มีอำนาจ ย่อมแก้ได้ทุกกรณีตาม ม.41","ถ้าจะแก้แล้วคงผลตามคำสั่งเดิม ต้องบันทึกและแจ้งคู่กรณีเป็นหนังสือตามมาตรานี้"],"o":["1, 2 และ 3","1 และ 3","2 และ 4","3 และ 4","1, 2 และ 4"],"a":4,"why":"มาตรา 41 เป็นรายการข้อบกพร่องเฉพาะ ไม่ใช่บทให้แก้การไม่มีอำนาจหรือทุกความบกพร่อง","k":"หลายข้อความ"},{"tag":"เพิกถอนและบังคับ","ref":"ม.49–50","stem":"พ้นขั้นตอนอุทธรณ์แล้ว เจ้าหน้าที่พบเหตุเพิกถอนคำสั่งให้ประโยชน์มา 25 วันและไม่มีเหตุยกเว้นเรื่องเวลา ข้อใดถูกเฉพาะหลักเรื่องอำนาจและกรอบเวลา?","list":null,"o":["ทำไม่ได้เมื่อพ้นอุทธรณ์ไม่ว่ากรณีใด","ยังทำได้เพราะ 90 วันนับจากวันผู้รับได้รับแจ้งการเพิกถอน","ทำได้ทันทีโดยไม่ต้องคำนึงถึงหลักคุ้มครองผู้รับประโยชน์","ยังพิจารณาเพิกถอนได้ตามเงื่อนไข กรอบทั่วไป 90 วันนับแต่รู้เหตุเพิกถอน","ทำได้เฉพาะเมื่อศาลสั่งให้เพิกถอนเท่านั้น"],"a":3,"why":"ม.49 แยกเพิกถอนจากขั้นตอนอุทธรณ์ และการยังอยู่ในกรอบเวลาไม่ตัดหลักเงื่อนไขของคำสั่งให้ประโยชน์","k":"สถานการณ์"},{"tag":"เพิกถอนและบังคับ","ref":"ม.49–50 และ ม.63/2, ม.63/22","stem":"ข้อใดถูกเกี่ยวกับการเพิกถอนและมาตรการบังคับ?","list":["การเพิกถอนคำสั่งไม่ชอบอาจทำทั้งหมดหรือบางส่วน","คำสั่งไม่ชอบที่ถูกเพิกถอนต้องกำหนดผลย้อนหลังทุกกรณี","ใช้มาตรการบังคับเท่าที่จำเป็นและกระทบผู้ถูกบังคับน้อยที่สุด","คำเตือนตาม ม.63/22 ไม่กำหนดหลายมาตรการในคราวเดียว"],"o":["1 และ 2","1, 3 และ 4","2 และ 3","1, 2 และ 4","3 และ 4"],"a":1,"why":"ม.50 เปิดให้กำหนดผลย้อนหลัง ไม่ย้อนหลัง หรือในอนาคตตามเงื่อนไข ส่วนการบังคับต้องพอจำเป็นและคำเตือนเลือกหนึ่งมาตรการ","k":"หลายข้อความ"},{"tag":"เพิกถอนและบังคับ","ref":"ม.63/21–63/22 เทียบกับ พ.ร.บ. บัตรประจำตัวประชาชน ม.11","stem":"ข้อใดแยกค่าปรับบังคับการจากค่าปรับเป็นพินัยกรณียื่นทำบัตรเกินกำหนดได้ถูก?","list":null,"o":["ทั้งสองอย่างเป็นค่าธรรมเนียมซึ่งเรียกทุกครั้งที่มีคำขอ","เพดาน 100 บาทของเรื่องบัตรใช้กับค่าปรับบังคับการด้วย","ค่าปรับบังคับการเป็นมาตรการเพื่อให้ปฏิบัติตามคำสั่งให้ทำหรืองดทำ ส่วนค่าปรับเป็นพินัยกรณีทำบัตรเกิดจากการไม่ยื่นตามกำหนดเมื่อครบองค์ประกอบ","เลือกใช้ชื่อค่าปรับอย่างใดอย่างหนึ่งแทนกันได้ถ้าคนถูกสั่งเป็นคนเดียวกัน","เมื่อครบกำหนดทำบัตรให้ใช้ ม.63/21 เรียกค่าปรับรายวันตามหลักเสมอ"],"a":2,"why":"ค่าปรับบังคับการมีวัตถุประสงค์ให้ทำตามคำสั่ง ส่วนความผิดทางพินัยต้องดูองค์ประกอบเฉพาะของกฎหมายบัตร","k":"เชื่อมกฎหมาย"}]
- const box=document.getElementById('procedureQuizBody'), key='palad-procedure-quiz20-v1'
- const N=items.length, L='ABCDE'
- const ans=x=>Array.isArray(x)&&x.length===N&&x.every(y=>y===null||Number.isInteger(y)&&y>=0&&y<5)
- let state={run:null,last:null}, storageWorks=true, view='home', filter=false
- try{
-  const x=JSON.parse(localStorage.getItem(key)||'null')
-  if(x?.run&&ans(x.run.a)&&Number.isInteger(x.run.i)&&x.run.i>=0&&x.run.i<N)state.run=x.run
-  if(ans(x?.last?.a))state.last=x.last
- }catch{storageWorks=false}
- const put=()=>{try{localStorage.setItem(key,JSON.stringify(state));storageWorks=true}catch{storageWorks=false}}
- const node=(tag,t,cls)=>{const el=document.createElement(tag);if(t)el.textContent=t;if(cls)el.className=cls;return el}
- const button=(t,f,cls)=>{const b=node('button',t,cls);b.type='button';b.addEventListener('click',f);return b}
- const nav=(...x)=>{const e=node('nav');e.append(...x);box.append(e);return e}
- const score=a=>a.reduce((v,y,i)=>{v[y===null?'skip':y===items[i].a?'ok':'wrong']++;return v},{ok:0,wrong:0,skip:0})
- const go=(next,focus=false)=>{view=next;render();if(focus)box.querySelector('[data-local-title]')?.focus()}
- const head=t=>{const h=node('h3',t);h.tabIndex=-1;h.dataset.localTitle='';box.append(h)}
- const start=()=>{state.run={i:0,a:Array(N).fill(null)};put();go('run',true)}
- const goIndex=i=>{state.run.i=i;put();go('run',true)}
- const render=()=>{
-  box.replaceChildren()
-  if(!storageWorks)box.append(node('p','เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก การออกจากหน้านี้อาจทำให้รอบหาย','hint'))
-  if(view==='run'&&state.run){
-   const run=state.run,i=run.i,q=items[i],n=run.a.filter(v=>v!==null).length
-   head('ข้อ '+(i+1)+' / '+N+' · ตอบแล้ว '+n+' ข้อ')
-   const bar=node('progress');bar.max=N;bar.value=n;bar.setAttribute('aria-label','จำนวนข้อที่ตอบแล้ว');box.append(bar,node('p',q.stem))
-   if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));box.append(list)}
-   const options=node('div');options.setAttribute('role','group');options.setAttribute('aria-label','ตัวเลือก')
-   q.o.forEach((t,j)=>{
-    const b=button(L[j]+'. '+t,()=>{run.a[i]=j;put();go('run');box.querySelector('[aria-pressed="true"]')?.focus()},run.a[i]===j?'main':'')
-    b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;white-space:normal';b.setAttribute('aria-pressed',String(run.a[i]===j));options.append(b)
-   })
-   box.append(options)
-   const prev=button('ข้อก่อน',()=>goIndex(i-1));prev.disabled=i===0
-   const next=button('ข้อต่อไป',()=>goIndex(i+1));next.disabled=i===N-1
-   nav(prev,next,button('ล้างคำตอบข้อนี้',()=>{run.a[i]=null;put();go('run',true)}))
-   const jump=node('select');jump.setAttribute('aria-label','ข้ามไปที่ข้อ');items.forEach((_,k)=>{const o=node('option','ข้อ '+(k+1)+(run.a[k]===null?' · ยังไม่ตอบ':' · ตอบแล้ว'));o.value=String(k);jump.append(o)});jump.value=String(i);jump.addEventListener('change',()=>goIndex(Number(jump.value)))
-   nav(jump,button('พักไว้',()=>go('home',true)),button('ส่งคำตอบ',()=>{
-    const blank=score(run.a).skip
-    if(!confirm(blank?'ยังเว้น '+blank+' ข้อ ต้องการส่งหรือไม่?':'ยืนยันส่งคำตอบทั้งชุด?'))return
-    state.last={a:run.a.slice(),at:Date.now()};state.run=null;filter=false;put();go('result',true)
-   },'main'))
-   return
-  }
-  if(view==='result'&&state.last){
-   const a=state.last.a,v=score(a);head('ผลชุดล่าสุด '+v.ok+' / '+N)
-   box.append(node('p','ถูก '+v.ok+' · ผิด '+v.wrong+' · เว้น '+v.skip))
-   const groups=new Map()
-   items.forEach((q,i)=>{const g=groups.get(q.tag)||[0,0];g[0]+=a[i]===q.a?1:0;g[1]++;groups.set(q.tag,g)})
-   const topics=node('ul');for(const [k,g] of groups)topics.append(node('li',k+' '+g[0]+' / '+g[1]));box.append(topics)
-   nav(button(filter?'ดูเฉลยทุกข้อ':'ดูเฉพาะข้อผิดและเว้น',()=>{filter=!filter;go('result',true)}),button('กลับหน้าชุดสอบ',()=>go('home',true)))
-   let rows=0;items.forEach((q,i)=>{
-    if(filter&&a[i]===q.a)return
-    rows++
-    const d=node('details');d.append(node('summary','ข้อ '+(i+1)+' · '+(a[i]===null?'เว้น':a[i]===q.a?'ถูก':'ผิด')),node('p',q.stem))
-    if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));d.append(list)}
-    const choices=node('ul');q.o.forEach((t,j)=>choices.append(node('li',L[j]+'. '+t+(j===q.a?' (เฉลย)':''))));d.append(choices,node('p','คุณตอบ '+(a[i]===null?'ไม่ได้ตอบ':L[a[i]])+' · '+q.why+' ('+q.ref+')'));box.append(d)
-   })
-   if(!rows)box.append(node('p','ไม่มีข้อผิดหรือเว้น'))
-   return
-  }
-  head('ข้อสอบจำลอง · พ.ร.บ. วิธีปฏิบัติราชการทางปกครอง')
-  if(state.run)box.append(node('p','มีรอบที่ยังไม่ส่ง · ตอบแล้ว '+state.run.a.filter(v=>v!==null).length+' / '+N))
-  if(state.last)box.append(node('p','คะแนนรอบล่าสุด '+score(state.last.a).ok+' / '+N))
-  const els=[]
-  if(state.run)els.push(button('ทำชุด 05 ต่อ',()=>go('run',true),'main'))
-  els.push(button(state.run?'เริ่มชุด 05 ใหม่':'เริ่มชุด 05',()=>{if(!state.run||confirm('เริ่มใหม่แทนรอบที่ยังไม่ส่ง? ผลรอบล่าสุดยังอยู่'))start()},state.run?'':'main'))
-  if(state.last)els.push(button('ดูผลชุด 05 ล่าสุด',()=>{filter=false;go('result',true)}))
-  nav(...els)
- }
- render()
-})();
-;(()=>{
- const items=[{"tag":"ช่องทางเข้าถึง","ref":"ม.7(4), ม.8 และ ม.9(4)","stem":"อำเภอแยกเอกสารที่ต้องเผยแพร่กับเอกสารที่จัดไว้ให้ตรวจดู ข้อความใดถูกต้องทั้งหมด?","list":["หนังสือเวียนที่มีสภาพอย่างกฎและมีผลทั่วไปต่อเอกชนเข้าข่ายลงราชกิจจานุเบกษา","หนังสือเวียนที่เข้าข่ายแต่ยังไม่ลงราชกิจจานุเบกษา ใช้ในทางไม่เป็นคุณได้เสมอ","การรู้จริงล่วงหน้าพอสมควรเป็นข้อยกเว้นของข้อจำกัดตาม ม.8","คู่มือปฏิบัติงานที่กระทบสิทธิหน้าที่เอกชนอยู่ในกลุ่มข้อมูลที่จัดไว้ให้ตรวจดู"],"o":["1, 2, 3","1, 3, 4","1, 2, 4","2, 3, 4","3, 4"],"a":1,"why":"พิจารณาสภาพและผลทั่วไปของเอกสารตาม ม.7(4) ไม่ใช่ชื่อเอกสาร ข้อ 2 ผิดเพราะมีข้อจำกัดตาม ม.8","k":"หลายข้อความ"},{"tag":"ช่องทางเข้าถึง","ref":"ม.9(3) และวรรคสาม","stem":"ประชาชนไทยจากต่างจังหวัดขอตรวจงบประมาณรายจ่ายของปีที่อำเภอกำลังดำเนินการ เอกสารไม่มีส่วนต้องห้าม อำเภอจะปฏิเสธเพราะเขาไม่มีส่วนได้เสียได้หรือไม่?","list":null,"o":["ได้ เพราะต้องเป็นผู้เสียภาษีในอำเภอ","ได้ เพราะต้องเป็นคู่สัญญาของอำเภอ","ไม่ได้ แต่มีสิทธิดูเฉพาะปีก่อน","ไม่ได้ เพราะการตรวจดูข้อมูลตาม ม.9 ไม่ต้องมีส่วนได้เสีย","ได้ เว้นแต่นายอำเภออนุญาตเป็นรายคน"],"a":3,"why":"งบประมาณปีที่กำลังดำเนินการอยู่ใน ม.9(3) ผู้ขอไม่ต้องแสดงส่วนได้เสีย","k":"จำตรงแบบดัก"},{"tag":"ช่องทางเข้าถึง","ref":"ม.9(1), (3), (6) และวรรคสอง","stem":"ศูนย์ข้อมูลอำเภอตรวจรายการที่จะจัดไว้ให้ประชาชน ข้อความใดถูกต้องทั้งหมด?","list":["คำวินิจฉัยที่มีผลโดยตรงต่อเอกชนเป็นข้อมูลในรายการตาม ม.9","แผนงานและงบประมาณปีที่กำลังดำเนินการอยู่ในรายการ","สัญญาสัมปทานอยู่ในรายการ","หากมีส่วนต้องห้ามต้องงดเปิดทั้งฉบับ แม้ตัดแยกได้"],"o":["1, 2, 3","1, 2, 4","1, 3, 4","2, 3, 4","2, 3"],"a":0,"why":"หากมีส่วนที่ต้องห้ามให้ปกปิดเฉพาะส่วนนั้น ไม่ใช่ปิดทั้งฉบับโดยอัตโนมัติ","k":"หลายข้อความ"},{"tag":"ช่องทางเข้าถึง","ref":"ม.7(4), ม.8","stem":"หนังสือเวียนที่มีสภาพอย่างกฎและมีผลทั่วไปยังไม่ลงราชกิจจานุเบกษา นาย ก รู้เนื้อหาจริงล่วงหน้าพอสมควร แต่นาย ข ไม่รู้ หน่วยงานจะใช้ในทางไม่เป็นคุณกับใครได้ เมื่อพิจารณาเฉพาะข้อจำกัดตาม ม.8?","list":null,"o":["ใช้กับทั้งสองได้ เพราะส่งหนังสือเวียนภายในแล้ว","ใช้กับทั้งสองไม่ได้โดยไม่มีข้อยกเว้น","ใช้กับนาย ข ได้ เพราะเป็นประชาชนทั่วไป","ใช้กับนาย ก ได้ต่อเมื่อเซ็นรับรองเท่านั้น","ใช้กับนาย ก ได้ แต่นำไปใช้กับนาย ข ไม่ได้"],"a":4,"why":"ข้อยกเว้นดูว่าบุคคลที่จะถูกใช้กฎรู้จริงก่อนแล้วพอสมควรหรือไม่ ไม่ใช่เพียงหน่วยงานส่งเวียน","k":"บิดเงื่อนไขขั้นสูง"},{"tag":"ขอข้อมูลและร้องเรียน","ref":"ม.11","stem":"ผู้ขอระบุเอกสารได้ชัดเจนและเอกสารไม่ได้จัดไว้ตาม ม.7 ม.9 หรือ ม.26 ข้อความใดถูกต้องทั้งหมด?","list":["กำหนดในตัวบทคือภายในเวลาอันสมควร","การขอจำนวนมากหรือบ่อยโดยไม่มีเหตุผลสมควรเป็นข้อยกเว้น","หน่วยงานมีหน้าที่จัดทำบทวิเคราะห์ใหม่เสมอ","สำหรับเอกสารเปราะบาง อาจขอขยายเวลาหรือทำสำเนาในรูปแบบที่ป้องกันความเสียหายได้"],"o":["1, 2, 3","1, 3, 4","1, 2, 4","2, 3, 4","1, 4"],"a":2,"why":"หลักคือจัดหาข้อมูลที่มีอยู่แล้วและพร้อมให้ ไม่ใช่ต้องผลิตบทวิเคราะห์ใหม่ และตัวบทไม่ได้กำหนดให้ส่งมอบภายใน 15 วันทุกคำขอ","k":"หลายข้อความ"},{"tag":"ขอข้อมูลและร้องเรียน","ref":"ม.11 วรรคสามและวรรคสี่","stem":"ผู้ขอให้อำเภอวิเคราะห์ตารางใหม่จากหลายแฟ้มเพื่อปกป้องสิทธิของตน ไม่ใช่แสวงหากำไร และไม่ได้ขอเพียงแปลงไฟล์ที่บันทึกไว้เป็นเอกสาร ต้องทำให้หรือไม่?","list":null,"o":["ต้องวิเคราะห์ให้ทุกครั้งที่ไม่แสวงหากำไร","ต้องทำให้เพราะการวิเคราะห์ใหม่คือการแปลงไฟล์ทุกกรณี","ไม่ต้องจัดทำใหม่โดยอัตโนมัติ แต่อาจจัดหาให้ได้หากหน่วยงานเห็นว่าเข้าเงื่อนไข","ห้ามทำให้แม้ตรงกับอำนาจหน้าที่ปกติ","ต้องส่งคำขอให้คณะกรรมการเป็นผู้ทำตาราง"],"a":2,"why":"ต้องแยกการผลิตข้อมูลใหม่จากการแปรสภาพข้อมูลบันทึกไว้ และข้อยกเว้นนี้เป็นอำนาจพิจารณา ไม่ใช่หน้าที่อัตโนมัติ","k":"สถานการณ์"},{"tag":"ขอข้อมูลและร้องเรียน","ref":"ม.12 และ ม.16","stem":"อำเภอได้รับคำขอเอกสารที่หน่วยงานอื่นเกี่ยวข้อง ข้อความใดถูกต้องทั้งหมด?","list":["ถ้าอยู่ในการควบคุมของหน่วยงานอื่น โดยหลักให้แนะนำที่ยื่นคำขอโดยไม่ชักช้า","ถ้าเอกสารทำโดยหน่วยงานอื่นและระบุห้ามเปิดตามระเบียบ ม.16 ให้ส่งคำขอไปยังผู้จัดทำ","ทุกคำขอที่ยื่นผิดแห่งต้องส่งต่อโดยไม่ต้องพิจารณาเงื่อนไข","เมื่อมีเงื่อนไขส่งต่อ ผู้จัดทำเป็นผู้พิจารณาออกคำสั่งต่อไป"],"o":["1, 2, 3","1, 3, 4","2, 3","3, 4","1, 2, 4"],"a":4,"why":"คำแนะนำกับการส่งคำขอเป็นคนละกรณี การส่งตามวรรคสองต้องมีทั้งผู้จัดทำเป็นหน่วยงานอื่นและข้อระบุห้ามตามระเบียบ","k":"หลายข้อความ"},{"tag":"ขอข้อมูลและร้องเรียน","ref":"ม.13","stem":"หน่วยงานรับคำขอชัดเจนแล้วนิ่งเฉยเกินเวลาอันสมควรและยังไม่มีคำสั่งปฏิเสธ ควรใช้ช่องทางใดตามกฎหมายนี้?","list":null,"o":["อุทธรณ์ตาม ม.18 ต่อผู้บังคับบัญชาของเจ้าหน้าที่","ร้องเรียนต่อคณะกรรมการข้อมูลข่าวสารของราชการ","อุทธรณ์แก้ไขข้อมูลตนตาม ม.25","คัดค้านตาม ม.17 ต่อนายอำเภอ","ขอให้คณะกรรมการวินิจฉัยการเปิดเผยฯ รับอุทธรณ์คำสั่งปฏิเสธที่ยังไม่มี"],"a":1,"why":"ความล่าช้าโดยยังไม่มีคำสั่งไม่เปิดเผยเป็นเรื่องร้องเรียน ม.13 ไม่ใช่อุทธรณ์คำสั่ง","k":"สถานการณ์"},{"tag":"ขอข้อมูลและร้องเรียน","ref":"ม.13, ม.18 และ ม.25","stem":"จำแนกเรื่องร้องเรียนและระยะพิจารณา ข้อความใดถูกต้องทั้งหมด?","list":["ไม่จัดข้อมูลให้ตรวจดูตาม ม.9 เป็นเหตุร้องเรียนได้","เริ่มนับกรอบพิจารณาเรื่องร้องเรียน 30 วันจากวันที่คณะกรรมการได้รับคำร้อง","หากจำเป็นและแสดงเหตุผล ขยายได้โดยรวมแล้วไม่เกิน 60 วัน","เมื่อถูกปฏิเสธแก้ข้อมูลส่วนบุคคลตาม ม.25 ต้องร้องเรียนตาม ม.13 แทนอุทธรณ์"],"o":["1, 2, 4","1, 3, 4","2, 3, 4","1, 2, 3","2, 3"],"a":3,"why":"60 วันคือเพดานรวม ไม่ใช่เพิ่มอีก 60 วัน ส่วนคำสั่งไม่แก้ข้อมูลมีช่องอุทธรณ์เฉพาะ","k":"หลายข้อความ"},{"tag":"ข้อยกเว้นการเปิดเผย","ref":"ม.14 และ ม.15","stem":"เจ้าหน้าที่ต้องจำแนกความลับแต่ละประเภท ข้อความใดถูกต้องทั้งหมด?","list":["ข้อมูลที่อาจก่อความเสียหายต่อสถาบันพระมหากษัตริย์อยู่ในข้อห้ามตาม ม.14","ข้อมูลทุกชนิดที่เข้ากลุ่ม ม.15 ต้องปิดเสมอโดยไม่ชั่งน้ำหนัก","การชั่งน้ำหนักตาม ม.15 คำนึงถึงหน้าที่ตามกฎหมาย ประโยชน์สาธารณะ และประโยชน์เอกชนที่เกี่ยวข้อง","คำสั่งไม่เปิดตาม ม.15 ต้องระบุประเภทและเหตุผล"],"o":["1, 3, 4","1, 2, 3","1, 2, 4","2, 3, 4","3, 4"],"a":0,"why":"ม.14 เป็นข้อห้าม ส่วน ม.15 เป็นอำนาจพิจารณาโดยชั่งประโยชน์และต้องระบุเหตุผล","k":"หลายข้อความ"},{"tag":"ข้อยกเว้นการเปิดเผย","ref":"ม.15(3)","stem":"แฟ้มมีทั้งข้อเสนอแนะภายในและรายงานข้อเท็จจริงที่ใช้ทำข้อเสนอแนะ เจ้าหน้าที่จะปิดทั้งสองอย่างโดยอ้างแต่ข้อยกเว้นความเห็นภายในได้หรือไม่?","list":null,"o":["ได้ เพราะติดแฟ้มเดียวกัน","ได้ เพราะรายงานข้อเท็จจริงที่ประกอบความเห็นกลายเป็นความเห็นทุกครั้ง","ไม่ได้ เพราะต้องเปิดทั้งแฟ้มเสมอแม้มีเหตุปิดตามมาตราอื่น","ได้ แต่ต้องให้ผู้ขอลงชื่อยินยอมก่อน","ไม่ได้ ข้อยกเว้นนี้ไม่ครอบคลุมรายงานข้อเท็จจริง แต่ให้ตรวจเหตุปิดอื่นแยกต่างหาก"],"a":4,"why":"ข้อยกเว้นสำหรับความเห็นหรือคำแนะนำภายในไม่ครอบคลุมรายงานข้อเท็จจริงหรือข้อมูลที่ใช้ทำความเห็นนั้น","k":"สถานการณ์"},{"tag":"ข้อยกเว้นการเปิดเผย","ref":"ม.9 วรรคสอง และ ม.15(5)","stem":"สัญญาสัมปทานจัดไว้ให้ตรวจดู แต่มีรายละเอียดสุขภาพแนบท้าย ซึ่งในกรณีนี้หน่วยงานชั่งน้ำหนักแล้วเห็นว่าการเปิดเป็นการรุกล้ำสิทธิส่วนบุคคลโดยไม่สมควร และตัดแยกได้ ควรทำอย่างไร?","list":null,"o":["ปิดทั้งสัญญาแม้ส่วนที่เหลือแยกได้","เปิดทั้งหมด เพราะชื่อเอกสารเป็นสัญญาสัมปทาน","ปกปิดข้อมูลสุขภาพที่ไม่เปิด แล้วจัดส่วนที่เหลือให้ตรวจดู","เปิดทั้งหมด แต่ให้ผู้ตรวจรับปากไม่เผยแพร่","เปิดเฉพาะรายละเอียดสุขภาพเพื่อให้ตรวจสอบง่าย"],"a":2,"why":"มาตรา 9 ให้ตัดทอนส่วนที่ต้องห้ามหรือไม่เปิดเผย ไม่ต้องละทิ้งสิทธิเข้าถึงส่วนที่แยกออกได้","k":"สถานการณ์"},{"tag":"คัดค้านและอุทธรณ์","ref":"ม.17","stem":"ก่อนเปิดเอกสาร เจ้าหน้าที่เห็นว่าอาจกระทบประโยชน์ได้เสียของบุคคลที่สาม ข้อความใดถูกต้องทั้งหมด?","list":["ต้องแจ้งให้ผู้มีประโยชน์ได้เสียมีโอกาสคัดค้าน","ต้องให้เวลาคัดค้านไม่น้อยกว่า 15 วันนับแต่ได้รับแจ้ง","ผู้คัดค้านต้องยื่นเป็นหนังสือต่อเจ้าหน้าที่ผู้รับผิดชอบ","แค่เจ้าหน้าที่ไม่รับฟังคำคัดค้าน ก็เปิดเผยได้ทันที"],"o":["1, 2, 4","1, 3, 4","2, 3, 4","1, 2, 3","2, 3"],"a":3,"why":"เมื่อไม่รับฟังคำคัดค้านต้องแจ้งและยังเปิดไม่ได้จนพ้นช่วงอุทธรณ์ หรือมีคำวินิจฉัยให้เปิดแล้ว","k":"หลายข้อความ"},{"tag":"คัดค้านและอุทธรณ์","ref":"ม.17 และ ม.18","stem":"ผู้คัดค้านได้รับแจ้งคำสั่งไม่รับฟังคำคัดค้านเมื่อ 2 วันก่อน และยื่นอุทธรณ์ตามช่องทางแล้ว เจ้าหน้าที่จะเปิดเอกสารทันทีเมื่อครบ 15 วันโดยไม่รอผลอุทธรณ์ได้หรือไม่?","list":null,"o":["ไม่ได้ เมื่ออุทธรณ์ทันกำหนด ต้องรอคำวินิจฉัยให้เปิดได้ก่อน","ได้ เพราะครบ 15 วันนับแต่รับแจ้งเสมอ","ได้ เพราะยื่นอุทธรณ์แล้วถือว่ายินยอม","ได้ หากผู้ขอทำหนังสือยืนยัน","ไม่ได้ เพราะเมื่อคัดค้านแล้วไม่มีทางเปิดได้อีก"],"a":0,"why":"อย่าปะปนระยะยื่นอุทธรณ์กับผลของการอุทธรณ์ที่ยื่นทัน ระยะครบแล้วไม่ได้ลบการอุทธรณ์ที่ยังค้าง","k":"บิดเงื่อนไขขั้นสูง"},{"tag":"คัดค้านและอุทธรณ์","ref":"ม.17 และ ม.18","stem":"เทียบการคัดค้านกับการอุทธรณ์ ข้อความใดถูกต้องทั้งหมด?","list":["ผู้ได้รับคำสั่งไม่เปิดเผยตาม ม.15 มีช่องอุทธรณ์ตาม ม.18","ผู้ได้รับแจ้งไม่รับฟังคำคัดค้านมีช่องอุทธรณ์ตาม ม.18","กำหนดตาม ม.18 คือ 15 วันนับแต่ได้รับแจ้งคำสั่ง","ผู้ลงคำสั่งเดิมเป็นผู้วินิจฉัยชั้นอุทธรณ์ตาม ม.18"],"o":["1, 2, 4","1, 2, 3","1, 3, 4","2, 3, 4","1, 3"],"a":1,"why":"ยื่นอุทธรณ์ต่อคณะกรรมการข้อมูลข่าวสารฯ เพื่อให้คณะกรรมการวินิจฉัยการเปิดเผยฯ พิจารณา ไม่ใช่เจ้าหน้าที่เดิม","k":"หลายข้อความ"},{"tag":"คัดค้านและอุทธรณ์","ref":"ม.18; พ.ร.บ. วิธีปฏิบัติราชการทางปกครองฯ ม.3 วรรคสอง และ ม.44","stem":"หนังสือปฏิเสธเปิดเผยตาม ม.15 แจ้งช่องทางและกำหนดอุทธรณ์ครบ ผู้ขอโต้ว่าให้อุทธรณ์ต่อเจ้าหน้าที่ผู้ออกคำสั่งตาม ม.44 เพราะเป็นคำสั่งทางปกครอง คำตอบใดถูก?","list":null,"o":["ใช้ ม.44 เสมอเพราะกฎหมายกลางใช้กับทุกคำสั่ง","ยื่นตาม ม.13 เพราะเป็นเพียงข้อร้องเรียน","ใช้ ม.25 เพราะคำขอเอกสารทั้งหมดเป็นข้อมูลส่วนบุคคล","ใช้ช่องทางเฉพาะ ม.18 ยื่นต่อคณะกรรมการข้อมูลข่าวสารฯ ภายใน 15 วันนับแต่ได้รับแจ้ง","เลือกยื่นทางใดก็ได้เพราะต่างมีกำหนด 15 วัน"],"a":3,"why":"กำหนดเวลาเท่ากันไม่ได้ทำให้ปลายทางเหมือนกัน เรื่องนี้ใช้ขั้นตอนอุทธรณ์ที่กฎหมายเฉพาะกำหนด","k":"เชื่อมกฎหมาย"},{"tag":"ข้อมูลส่วนบุคคล","ref":"ม.23(1)–(5)","stem":"อำเภอปรับระบบเก็บข้อมูลข่าวสารส่วนบุคคล ข้อความใดถูกต้องทั้งหมด?","list":["เก็บเท่าที่เกี่ยวข้องและจำเป็นต่อภารกิจ และยกเลิกเมื่อหมดความจำเป็น","พยายามเก็บข้อมูลโดยตรงจากเจ้าของข้อมูล โดยเฉพาะกรณีกระทบประโยชน์ได้เสียโดยตรง","ตรวจแก้ข้อมูลให้ถูกต้องอยู่เสมอ","ถ้าข้อมูลเก็บในคอมพิวเตอร์ไม่ต้องวางระบบรักษาความปลอดภัย"],"o":["1, 2, 4","1, 2, 3","1, 3, 4","2, 3, 4","1, 3"],"a":1,"why":"มาตรา 23 กำหนดหน้าที่ดูแลความปลอดภัยของระบบ ไม่ได้ยกเว้นเมื่อจัดเก็บในคอมพิวเตอร์","k":"หลายข้อความ"},{"tag":"ข้อมูลส่วนบุคคล","ref":"ม.24(1), (3), (4), (7)","stem":"อำเภอพิจารณากรณีเปิดข้อมูลส่วนบุคคลโดยไม่มีความยินยอมเป็นหนังสือ ข้อความใดถูกต้องทั้งหมด?","list":["เจ้าหน้าที่ในหน่วยงานเดียวกันที่ใช้ตามอำนาจหน้าที่อาจเข้าข้อยกเว้น","การส่งให้หน่วยงานรัฐที่ทำงานด้านสถิติและมีหน้าที่เก็บข้อมูลส่วนบุคคลไว้ไม่เปิดต่อ อาจเข้าข้อยกเว้น","งานวิจัยทุกชิ้นเปิดข้อมูลที่ระบุตัวบุคคลได้โดยไม่ต้องพิจารณาที่มาหรือเงื่อนไข","เมื่อจำเป็นเพื่อป้องกันหรือระงับอันตรายต่อชีวิตหรือสุขภาพ อาจเข้าข้อยกเว้น"],"o":["1, 2, 3","1, 3, 4","2, 3, 4","1, 4","1, 2, 4"],"a":4,"why":"มาตรา 24(3) กำหนดเงื่อนไขแก่หน่วยงานรัฐผู้รับ ส่วนการให้เพื่อศึกษาวิจัยตาม (4) ต้องไม่ระบุชื่อหรือส่วนที่ทำให้รู้ตัวบุคคล และกรณีตาม (3), (4) และ (7) ต้องจัดทำบัญชีแสดงการเปิดเผย","k":"หลายข้อความ"},{"tag":"ข้อมูลส่วนบุคคล","ref":"ม.25","stem":"หน่วยงานปฏิเสธเป็นหนังสือไม่แก้รายการส่วนบุคคลที่ผู้ขอเห็นว่าไม่ตรงความจริง ระยะอุทธรณ์เฉพาะกรณีนี้เท่าใด?","list":null,"o":["15 วันนับแต่ได้รับแจ้งคำสั่ง","15 วันนับแต่ยื่นคำขอแก้ไข","30 วันนับแต่วันที่ได้รับแจ้งคำสั่งไม่แก้ไข","30 วันนับแต่ยื่นคำขอแก้ไข","60 วันนับแต่วันที่หน่วยงานลงนาม"],"a":2,"why":"ม.25 ให้เวลา 30 วันนับแต่ได้รับแจ้งคำสั่ง ไม่ใช่ 15 วันแบบอุทธรณ์ตาม ม.18","k":"จำตรงแบบดัก"},{"tag":"ข้อมูลส่วนบุคคล","ref":"ม.25","stem":"เจ้าของข้อมูลยื่นคำขอแก้รายการแล้วถูกปฏิเสธ นอกจากใช้อุทธรณ์ตามกำหนดแล้ว ม.25 ให้ขออะไรได้อีก?","list":null,"o":["ขอให้หน่วยงานหมายเหตุคำขอแก้ไขไว้กับข้อมูลส่วนบุคคลส่วนที่เกี่ยวข้องได้","สั่งให้เจ้าหน้าที่ลบข้อมูลเองได้ทันที","ให้เปิดข้อมูลของบุคคลอื่นเพื่อพิสูจน์โดยไม่พิจารณาข้อยกเว้น","ยกเลิกคำสั่งได้ด้วยการร้องเรียนอย่างเดียว","ขอหมายเหตุได้ต่อเมื่อชนะอุทธรณ์เท่านั้น"],"a":0,"why":"เจ้าของข้อมูลมีสิทธิขอหมายเหตุคำขอไว้กับข้อมูลที่เกี่ยวข้องได้ ไม่ต้องรอให้ชนะอุทธรณ์","k":"สถานการณ์"}]
- const box=document.getElementById('informationQuizBody'), key='palad-information-quiz20-v1'
- const N=items.length, L='ABCDE'
- const ans=x=>Array.isArray(x)&&x.length===N&&x.every(y=>y===null||Number.isInteger(y)&&y>=0&&y<5)
- let state={run:null,last:null}, storageWorks=true, view='home', filter=false
- try{
-  const x=JSON.parse(localStorage.getItem(key)||'null')
-  if(x?.run&&ans(x.run.a)&&Number.isInteger(x.run.i)&&x.run.i>=0&&x.run.i<N)state.run=x.run
-  if(ans(x?.last?.a))state.last=x.last
- }catch{storageWorks=false}
- const put=()=>{try{localStorage.setItem(key,JSON.stringify(state));storageWorks=true}catch{storageWorks=false}}
- const node=(tag,t,cls)=>{const el=document.createElement(tag);if(t)el.textContent=t;if(cls)el.className=cls;return el}
- const button=(t,f,cls)=>{const b=node('button',t,cls);b.type='button';b.addEventListener('click',f);return b}
- const nav=(...x)=>{const e=node('nav');e.append(...x);box.append(e);return e}
- const score=a=>a.reduce((v,y,i)=>{v[y===null?'skip':y===items[i].a?'ok':'wrong']++;return v},{ok:0,wrong:0,skip:0})
- const go=(next,focus=false)=>{view=next;render();if(focus)box.querySelector('[data-local-title]')?.focus()}
- const head=t=>{const h=node('h3',t);h.tabIndex=-1;h.dataset.localTitle='';box.append(h)}
- const start=()=>{state.run={i:0,a:Array(N).fill(null)};put();go('run',true)}
- const goIndex=i=>{state.run.i=i;put();go('run',true)}
- const render=()=>{
-  box.replaceChildren()
-  if(!storageWorks)box.append(node('p','เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก การออกจากหน้านี้อาจทำให้รอบหาย','hint'))
-  if(view==='run'&&state.run){
-   const run=state.run,i=run.i,q=items[i],n=run.a.filter(v=>v!==null).length
-   head('ข้อ '+(i+1)+' / '+N+' · ตอบแล้ว '+n+' ข้อ')
-   const bar=node('progress');bar.max=N;bar.value=n;bar.setAttribute('aria-label','จำนวนข้อที่ตอบแล้ว');box.append(bar,node('p',q.stem))
-   if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));box.append(list)}
-   const options=node('div');options.setAttribute('role','group');options.setAttribute('aria-label','ตัวเลือก')
-   q.o.forEach((t,j)=>{
-    const b=button(L[j]+'. '+t,()=>{run.a[i]=j;put();go('run');box.querySelector('[aria-pressed="true"]')?.focus()},run.a[i]===j?'main':'')
-    b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;white-space:normal';b.setAttribute('aria-pressed',String(run.a[i]===j));options.append(b)
-   })
-   box.append(options)
-   const prev=button('ข้อก่อน',()=>goIndex(i-1));prev.disabled=i===0
-   const next=button('ข้อต่อไป',()=>goIndex(i+1));next.disabled=i===N-1
-   nav(prev,next,button('ล้างคำตอบข้อนี้',()=>{run.a[i]=null;put();go('run',true)}))
-   const jump=node('select');jump.setAttribute('aria-label','ข้ามไปที่ข้อ');items.forEach((_,k)=>{const o=node('option','ข้อ '+(k+1)+(run.a[k]===null?' · ยังไม่ตอบ':' · ตอบแล้ว'));o.value=String(k);jump.append(o)});jump.value=String(i);jump.addEventListener('change',()=>goIndex(Number(jump.value)))
-   nav(jump,button('พักไว้',()=>go('home',true)),button('ส่งคำตอบ',()=>{
-    const blank=score(run.a).skip
-    if(!confirm(blank?'ยังเว้น '+blank+' ข้อ ต้องการส่งหรือไม่?':'ยืนยันส่งคำตอบทั้งชุด?'))return
-    state.last={a:run.a.slice(),at:Date.now()};state.run=null;filter=false;put();go('result',true)
-   },'main'))
-   return
-  }
-  if(view==='result'&&state.last){
-   const a=state.last.a,v=score(a);head('ผลชุดล่าสุด '+v.ok+' / '+N)
-   box.append(node('p','ถูก '+v.ok+' · ผิด '+v.wrong+' · เว้น '+v.skip))
-   const groups=new Map()
-   items.forEach((q,i)=>{const g=groups.get(q.tag)||[0,0];g[0]+=a[i]===q.a?1:0;g[1]++;groups.set(q.tag,g)})
-   const topics=node('ul');for(const [k,g] of groups)topics.append(node('li',k+' '+g[0]+' / '+g[1]));box.append(topics)
-   nav(button(filter?'ดูเฉลยทุกข้อ':'ดูเฉพาะข้อผิดและเว้น',()=>{filter=!filter;go('result',true)}),button('กลับหน้าชุดสอบ',()=>go('home',true)))
-   let rows=0;items.forEach((q,i)=>{
-    if(filter&&a[i]===q.a)return
-    rows++
-    const d=node('details');d.append(node('summary','ข้อ '+(i+1)+' · '+(a[i]===null?'เว้น':a[i]===q.a?'ถูก':'ผิด')),node('p',q.stem))
-    if(q.list){const list=node('ol');q.list.forEach(t=>list.append(node('li',t)));d.append(list)}
-    const choices=node('ul');q.o.forEach((t,j)=>choices.append(node('li',L[j]+'. '+t+(j===q.a?' (เฉลย)':''))));d.append(choices,node('p','คุณตอบ '+(a[i]===null?'ไม่ได้ตอบ':L[a[i]])+' · '+q.why+' ('+q.ref+')'));box.append(d)
-   })
-   if(!rows)box.append(node('p','ไม่มีข้อผิดหรือเว้น'))
-   return
-  }
-  head('ข้อสอบจำลอง · พ.ร.บ. ข้อมูลข่าวสารของราชการ')
-  if(state.run)box.append(node('p','มีรอบที่ยังไม่ส่ง · ตอบแล้ว '+state.run.a.filter(v=>v!==null).length+' / '+N))
-  if(state.last)box.append(node('p','คะแนนรอบล่าสุด '+score(state.last.a).ok+' / '+N))
-  const els=[]
-  if(state.run)els.push(button('ทำชุด 06 ต่อ',()=>go('run',true),'main'))
-  els.push(button(state.run?'เริ่มชุด 06 ใหม่':'เริ่มชุด 06',()=>{if(!state.run||confirm('เริ่มใหม่แทนรอบที่ยังไม่ส่ง? ผลรอบล่าสุดยังอยู่'))start()},state.run?'':'main'))
-  if(state.last)els.push(button('ดูผลชุด 06 ล่าสุด',()=>{filter=false;go('result',true)}))
-  nav(...els)
- }
- render()
-})();
-</script>
-<script>
-;(()=>{
- const items=[{"type":"multi","tag":"ขอบเขตและคู่กรณี","stem":"ทบทวนการจำแนกคู่กรณีตาม พ.ร.บ. นี้ ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["ลูกจ้างของรัฐอาจอยู่ในนิยามเจ้าหน้าที่","การแต่งตั้งเป็นกรรมการไม่ได้กันบุคคลออกจากนิยามเจ้าหน้าที่","ราชการส่วนภูมิภาคต้องมีพระราชกฤษฎีกากำหนดชื่อเพิ่มทุกราย","รัฐวิสาหกิจที่ตั้งโดยพระราชกฤษฎีกาอยู่ในนิยามหน่วยงานของรัฐ","หากทำละเมิดนอกหน้าที่ต้องฟ้องหน่วยงานต้นสังกัดก่อน"],"ref":"ม. 4 และ 6","why":"ก ข ง ตรงกับนิยามตาม ม. 4 ส่วน ค ราชการส่วนภูมิภาคอยู่ในนิยามโดยตรง และ จ ละเมิดนอกหน้าที่ฟ้องเจ้าหน้าที่ได้โดยตรง","o":["ก, ข และ ค","ก, ข และ ง","ก, ค และ ง","ข, ง และ จ","ข, ค และ จ"],"a":1},{"type":"scenario","tag":"ขอบเขตและคู่กรณี","stem":"เจ้าหน้าที่ที่สังกัดกรม ก. ขับรถส่งอุปกรณ์ตามที่ได้รับมอบหมายและทำละเมิดต่อผู้ค้าริมทาง ในการฟ้องเรียกค่าเสียหายตามพระราชบัญญัตินี้ ผู้ค้าควรฟ้องใคร","ref":"ม. 5","why":"โจทย์ระบุทั้งการปฏิบัติหน้าที่และต้นสังกัด ผู้เสียหายฟ้องกรม ก. โดยตรง ไม่ฟ้องคนขับ ส่วนกระทรวงการคลังเป็นทางเฉพาะเมื่อเจ้าหน้าที่ไม่สังกัดหน่วยงานใด","o":["คนขับ โดยให้กรม ก. รับผิดในภายหลัง","กระทรวงการคลังแทนกรม ก. เพราะเป็นรถราชการ","กรม ก. และคนขับเป็นจำเลยร่วมเสมอ","กรม ก. ซึ่งเป็นหน่วยงานต้นสังกัด","ผู้สั่งงานเป็นการส่วนตัวแทนหน่วยงาน"],"a":3},{"type":"multi","tag":"ขอบเขตและคู่กรณี","stem":"พิจารณาวิธีแก้กรณีโต้แย้งตัวผู้รับผิดในคดี ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["หน่วยงานที่ถูกฟ้องขอให้ศาลที่พิจารณาคดีเรียกเจ้าหน้าที่เข้าคดีได้เมื่อเห็นว่าเจ้าหน้าที่ต้องรับผิด","เจ้าหน้าที่ที่ถูกฟ้องต้องยื่นขอต่อศาลอีกแห่งเพื่อเรียกหน่วยงานเข้าคดี","มาตรานี้ใช้ได้เฉพาะกรณีที่ผู้ยื่นเห็นว่าอีกฝ่ายต้องรับผิดทั้งหมดเพียงฝ่ายเดียว","หน่วยงานที่ถูกฟ้องมีสิทธิขอให้เรียกเจ้าหน้าที่เมื่อเห็นว่าเจ้าหน้าที่ต้องร่วมรับผิด","เจ้าหน้าที่ที่ถูกฟ้องมีสิทธิยื่นคำขอเมื่อเห็นว่าหน่วยงานต้องรับผิด"],"ref":"ม. 7 วรรคหนึ่ง","why":"ก ง จ เป็นสิทธิของฝ่ายที่ถูกฟ้อง ข ต้องขอต่อศาลที่กำลังพิจารณาคดี ค ขอได้ทั้งกรณีที่เห็นว่าต้องรับผิดหรือร่วมรับผิด","o":["ก, ข และ ง","ก, ค และ จ","ข, ค และ ง","ข, ง และ จ","ก, ง และ จ"],"a":4},{"type":"direct","tag":"อายุความ","stem":"มาตรา 9 ให้เริ่มนับอายุความหนึ่งปีสำหรับสิทธิไล่เบี้ยระหว่างหน่วยงานของรัฐกับเจ้าหน้าที่จากเหตุใด","ref":"ม. 9","why":"นับจากการจ่ายจริงแก่ผู้เสียหาย ไม่ใช่วันเริ่มรับคำขอ วันพิพากษา หรือวันสั่งเรียกเงิน ส่วนวันรู้สององค์ประกอบเป็นหลักของ ม. 10","o":["วันที่ฝ่ายที่ใช้สิทธิได้ชำระค่าสินไหมแก่ผู้เสียหาย","วันที่ผู้เสียหายยื่นคำขอให้หน่วยงานชดใช้","วันที่หน่วยงานรู้ว่ามีละเมิดและรู้ตัวเจ้าหน้าที่","วันที่คำพิพากษาให้ชดใช้ค่าสินไหมถึงที่สุด","วันที่ออกคำสั่งเรียกชำระถึงตัวเจ้าหน้าที่"],"a":0},{"type":"multi","tag":"การเรียกชดใช้และแบ่งส่วน","stem":"หลังหน่วยงานชดใช้ให้บุคคลภายนอกแล้ว พิจารณาวิธีเรียกเงินจากเจ้าหน้าที่ตามมาตรา 8 ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["ประมาทธรรมดาก็เรียกตามมาตรานี้ได้ หากยอดเสียหายสูงพอ","ความจงใจหรือประมาทเลินเล่ออย่างร้ายแรงเข้าเงื่อนไขการเรียก","จำนวนที่เรียกอาจไม่เต็มความเสียหาย โดยดูความร้ายแรงและความเป็นธรรม","ความบกพร่องของระบบที่ก่อให้เกิดละเมิดต้องถูกหักส่วนออก","เมื่อเจ้าหน้าที่หลายคนทำละเมิด เรียกคนเดียวทั้งหมดได้ในฐานะลูกหนี้ร่วม"],"ref":"ม. 8","why":"ข ค ง เป็นเงื่อนไขและวิธีคำนวณตามมาตรา ก เอายอดความเสียหายมาแทนระดับความผิดไม่ได้ ส่วน จ ใช้หลักลูกหนี้ร่วมไม่ได้ในกรณีนี้","o":["ก, ข และ ค","ก, ค และ จ","ข, ค และ ง","ข, ง และ จ","ค, ง และ จ"],"a":2},{"type":"scenario","tag":"การเรียกชดใช้และแบ่งส่วน","stem":"จังหวัดชดใช้ค่าเสียหายแก่ประชาชนแล้ว ผลสอบข้อเท็จจริงยืนยันว่าความเสียหายเกิดจากความประมาทธรรมดาของเจ้าหน้าที่ในการปฏิบัติหน้าที่ ไม่มีข้อเท็จจริงอื่น จังหวัดควรทำอย่างไรในเรื่องเรียกชดใช้ตามมาตรา 8","ref":"ม. 8","why":"การจ่ายเงินแล้วไม่แทนเงื่อนไขความจงใจหรือประมาทเลินเล่ออย่างร้ายแรง การลดจำนวนหรือกำหนดสัดส่วนไม่ทำให้กรณีประมาทธรรมดากลายเป็นกรณีเรียกได้","o":["เรียกคืนเท่าที่จ่ายจริง เพราะจังหวัดเป็นฝ่ายชดใช้ไปแล้ว","เรียกคืนเฉพาะส่วนที่สูงกว่าความเสียหายตามปกติ","ออกคำสั่งเรียกก่อน แล้วให้เจ้าหน้าที่พิสูจน์ว่าควรลดเงิน","ไม่เรียกตามมาตรา 8 เพราะไม่ถึงระดับความผิดที่กำหนด","เรียกคืนตามสัดส่วนของเงินเดือนเพื่อให้ได้จำนวนที่เป็นธรรม"],"a":3},{"type":"multi","tag":"อายุความ","stem":"ข้อใดเป็นข้อความที่ถูกต้องเมื่อนำมาตรา 9 มาเทียบกับมาตรา 10 (เลือกหนึ่งคำตอบ)","list":["มาตรา 9 คุ้มเฉพาะกรณีหน่วยงานจ่ายให้ผู้เสียหาย ไม่รวมกรณีเจ้าหน้าที่จ่าย","มาตรา 10 ใช้ได้เมื่อหน่วยงานที่เสียหายไม่ใช่ต้นสังกัดของเจ้าหน้าที่","มาตรา 10 ให้นับสองปีทันทีที่รู้ว่ามีละเมิด แม้ยังไม่รู้ผู้จะพึงชดใช้","เจ้าหน้าที่ทำละเมิดนอกหน้าที่ต่อหน่วยงานของรัฐ มาตรา 10 วรรคหนึ่ง ให้ใช้หลักประมวลกฎหมายแพ่งและพาณิชย์","ถ้าหน่วยงานเสียหายโดยตรงจากการปฏิบัติหน้าที่ มาตรา 10 ให้นำหลักมาตรา 8 มาใช้โดยอนุโลม"],"ref":"ม. 9–10","why":"ข ง จ ถูกตามตัวบท ก ม. 9 กล่าวถึงได้ทั้งสองฝ่าย ค เกณฑ์สองปีตาม ม. 10 ต้องรู้ถึงละเมิดและรู้ตัวเจ้าหน้าที่ผู้จะพึงใช้เงิน","o":["ข, ง และ จ","ก, ข และ ง","ก, ค และ จ","ข, ค และ ง","ค, ง และ จ"],"a":0},{"type":"advanced","tag":"อายุความ","stem":"หน่วยงานเสียหายโดยตรง รู้เหตุและรู้ตัวเจ้าหน้าที่ตั้งแต่เดือนแรก แต่ลงความเห็นว่าไม่ต้องรับผิด ต่อมากระทรวงการคลังตรวจแล้วเห็นว่าต้องรับผิด หน่วยงานจึงมีคำสั่งตามความเห็นนั้นหลังได้รับหนังสือหลายสัปดาห์ กำหนดเฉพาะกรณีหลังนี้ให้ใช้คู่ใด","ref":"ม. 10 วรรคสอง","why":"กรณีพิเศษครบทั้งความเห็นเดิมว่าไม่ต้องรับผิดและความเห็นตรวจสอบตรงข้าม จุดนับคือวันที่หน่วยงานมีคำสั่งตามความเห็น ไม่ใช่วันทำหรือรับหนังสือ","o":["หนึ่งปี จากวันที่หน่วยงานได้รับหนังสือกระทรวงการคลัง","หนึ่งปี จากวันที่กระทรวงการคลังลงนามในความเห็น","หนึ่งปี จากวันที่หน่วยงานมีคำสั่งตามความเห็นกระทรวงการคลัง","สองปี จากวันที่หน่วยงานมีคำสั่งตามความเห็นกระทรวงการคลัง","สองปี จากวันที่หน่วยงานมีความเห็นเดิมว่าไม่ต้องรับผิด"],"a":2},{"type":"multi","tag":"คำขอและคำสั่ง","stem":"พิจารณาขั้นตอนรับคำขอค่าสินไหมจากผู้เสียหายตามมาตรา 11 ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["การยื่นคำขอเป็นช่องทางที่ผู้เสียหายอาจเลือกเมื่อเห็นว่าหน่วยงานต้องรับผิดตามมาตรา 5","กรอบ 180 วันเริ่มจากวันที่รัฐมนตรีรับหนังสือขอขยาย","กำหนดพิจารณาตามวรรคสองคือ 180 วัน","หากพบว่าจะพิจารณาไม่ทัน หัวหน้าหน่วยงานลงนามขยายได้เองตามมาตรานี้","ระยะขยายที่รัฐมนตรีผู้มีอำนาจอนุมัติให้ได้ไม่เกินอีก 180 วัน"],"ref":"ม. 11","why":"ก เป็นทางเลือก ค คือกรอบเดิม จ คือเพดานส่วนขยาย ข กรอบเดิมใช้กับคำขอที่หน่วยงานได้รับ ง ต้องรายงานปัญหาและขออนุมัติจากรัฐมนตรีที่เกี่ยวข้อง","o":["ก, ข และ ค","ก, ค และ ง","ข, ค และ จ","ข, ง และ จ","ก, ค และ จ"],"a":4},{"type":"scenario","tag":"คำขอและคำสั่ง","stem":"ประชาชนยื่นคำขอต่อหน่วยงานที่รับเรื่องตามมาตรา 11 เจ้าหน้าที่รับแฟ้มแล้ว แต่ยังไม่ได้ประเมินว่าจะจ่ายค่าเสียหายหรือไม่ หน่วยงานต้องทำอะไรในขั้นรับเรื่องและพิจารณา","ref":"ม. 11 วรรคหนึ่ง","why":"ใบรับเป็นหลักฐานว่าหน่วยงานได้รับคำขอ ไม่ใช่หลักฐานว่าอนุมัติให้ชดใช้ ตัวบทให้ทั้งออกใบรับและพิจารณาโดยไม่ชักช้า","o":["รอให้ประเมินเบื้องต้นเสร็จจึงออกใบรับคำขอ","ออกใบรับคำขอและเริ่มพิจารณาโดยไม่ชักช้า","ออกใบรับเมื่อผู้ยื่นขอนำหลักฐานมาเพิ่มครบเท่านั้น","เริ่มพิจารณาได้ แต่ไม่ต้องออกใบรับหากจดรับไว้ในระบบแล้ว","ออกใบรับแล้วเก็บรอไว้จนใกล้ครบกรอบพิจารณา"],"a":1},{"type":"multi","tag":"คำขอและคำสั่ง","stem":"เรื่องอำนาจออกคำสั่งและการผ่อนชำระ ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["หน่วยงานที่เสียหายออกคำสั่งตามมาตรา 12 ได้ในกรณีต้องชดใช้ที่เข้าเงื่อนไขมาตรา 10 ประกอบมาตรา 8","การไม่ได้สังกัดหน่วยงานที่เสียหายทำให้ใช้อำนาจตามมาตรา 12 ไม่ได้ทุกกรณี","มาตรา 12 ให้อำนาจกำหนดเวลาชำระในคำสั่ง","มาตรา 13 วางให้มีระเบียบเกี่ยวกับการผ่อนชำระและให้คำนึงถึงฐานะและพฤติการณ์","การขอผ่อนชำระทำให้จำนวนความรับผิดลดลงโดยอัตโนมัติ"],"ref":"ม. 10, 12–13","why":"ก ค ง ถูกตามฐานอำนาจและแนวพิจารณาผ่อน ข สังกัดต่างหน่วยไม่ใช่ข้อห้าม และ จ การแบ่งชำระไม่ใช่การลดเงินต้นโดยอัตโนมัติ","o":["ก, ข และ ง","ก, ค และ จ","ก, ค และ ง","ข, ง และ จ","ค, ง และ จ"],"a":2},{"type":"scenario","tag":"ขอบเขตและคู่กรณี","stem":"สมมติว่ากรรมการคนหนึ่งเป็นเจ้าหน้าที่ตามมาตรา 4 และไม่สังกัดหน่วยงานของรัฐแห่งใด ระหว่างปฏิบัติหน้าที่ของกรรมการได้ทำละเมิดต่อบุคคลภายนอก หน่วยงานใดถือเป็นฝ่ายรับผิดตามมาตรา 5 วรรคสอง","ref":"ม. 4 และ 5 วรรคสอง","why":"เมื่อกำหนดให้เป็นเจ้าหน้าที่แต่ไม่มีสังกัดและละเมิดในหน้าที่ ตัวบทให้ถือกระทรวงการคลังเป็นหน่วยงานผู้รับผิด ที่ประชุม พื้นที่ และผู้จ่ายเบี้ยประชุมไม่ใช่เกณฑ์แทน","o":["สำนักงานที่เป็นที่ตั้งของการประชุม","กระทรวงการคลัง","หน่วยงานที่มีกรรมการร่วมอยู่มากที่สุด","กรมที่จ่ายค่าเบี้ยประชุมในครั้งนั้น","ราชการส่วนภูมิภาคที่เกิดความเสียหาย"],"a":1},{"type":"multi","tag":"ขอบเขตและคู่กรณี","stem":"ใน 5 ข้อความต่อไปนี้ ข้อความใดถูกต้องเกี่ยวกับพระราชกฤษฎีกากำหนดหน่วยงานของรัฐ (ฉบับที่ 32) พ.ศ. 2569 และผลตาม พ.ร.บ. นี้ (เลือกหนึ่งคำตอบ)","list":["ชื่อหน่วยงานที่เพิ่มคือสภาการสาธารณสุขชุมชน","เครื่องมือที่ใช้เพิ่มรายชื่อเป็นพระราชบัญญัติแก้ไขมาตรา 4","วันเริ่มใช้คือวันถัดจากวันประกาศในราชกิจจานุเบกษา","เมื่อมีชื่ออยู่ตามพระราชกฤษฎีกา เจ้าหน้าที่ของสภาต้องถูกฟ้องส่วนตัวทุกครั้ง แม้ทำละเมิดในหน้าที่","การเป็นหน่วยงานของรัฐตามกฤษฎีกานี้ไม่ได้ทำให้ละเมิดนอกหน้าที่กลายเป็นละเมิดในหน้าที่"],"ref":"ม. 4–6; พระราชกฤษฎีกา ฉบับที่ 32 ม. 2–3","why":"ก ค จ ถูก ฉบับนี้ประกาศ 24 พ.ย. 2569 จึงใช้ 25 พ.ย. 2569 ข ใช้พระราชกฤษฎีกากำหนดรายชื่อ ไม่ใช่แก้ตัวบท พ.ร.บ. ง ยังต้องแยกความรับผิดในหน้าที่กับนอกหน้าที่","o":["ก, ข และ จ","ก, ค และ ง","ข, ค และ จ","ก, ค และ จ","ค, ง และ จ"],"a":3},{"type":"direct","tag":"ขอบเขตและคู่กรณี","stem":"มาตรา 7 วรรคสอง ขยายอายุความไปถึงหกเดือนนับจากวันใดเมื่อศาลยกฟ้องเพราะฟ้องผิดฝ่ายและผู้ต้องรับผิดไม่ได้ถูกเรียกเข้ามาในคดี","ref":"ม. 7 วรรคสอง","why":"ใช้วันที่คำพิพากษาถึงที่สุด ไม่จำเป็นต้องเป็นวันอ่านหรือรับสำเนา และไม่ใช่หลักอายุความจากวันรู้ตัวผู้รับผิด","o":["วันที่ศาลชั้นต้นอ่านคำพิพากษายกฟ้อง","วันที่ผู้เสียหายได้รับสำเนาคำพิพากษา","วันที่ผู้ถูกฟ้องยกข้อต่อสู้เรื่องผู้รับผิด","วันที่ผู้เสียหายทราบตัวผู้ต้องรับผิด","วันที่คำพิพากษายกฟ้องถึงที่สุด"],"a":4},{"type":"multi","tag":"การเรียกชดใช้และแบ่งส่วน","stem":"เจ้าหน้าที่ ก. และ ข. ทำให้อุปกรณ์ของรัฐเสียหายโดยตรงระหว่างทำงาน ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["ต้องแยกระดับความผิดของ ก. และ ข. ก่อนพิจารณาเรียกชดใช้","ถ้า ก. ประมาทร้ายแรง แต่ ข. ประมาทธรรมดา การเรียกตามมาตรา 8 ใช้กับทั้งคู่เพราะทำงานร่วมกัน","หากอุปกรณ์เป็นของหน่วยงานรัฐอื่น จะใช้มาตรา 10 ไม่ได้","ถ้าระบบของหน่วยงานมีส่วนก่อให้เกิดความเสียหาย ต้องหักส่วนนั้นจากความรับผิดของเจ้าหน้าที่","ถ้าทั้งสองเข้าเงื่อนไข ให้คนหนึ่งรับผิดเฉพาะส่วนตน แต่อีกคนรับผิดส่วนที่เหลือแทนระบบได้เสมอ"],"ref":"ม. 8 และ 10","why":"ก ง ถูกเพราะใช้มาตรา 8 โดยอนุโลม ข ต้องพิจารณาระดับของแต่ละคน ค ครอบคลุมหน่วยงานที่ไม่ใช่ต้นสังกัด จ ไม่ผลักส่วนระบบให้ใครรับแทน","o":["ก และ ง","ก และ ข","ค และ ง","ข และ จ","ง และ จ"],"a":0},{"type":"advanced","tag":"คำขอและคำสั่ง","stem":"ผู้เสียหายเลือกยื่นคำขอตามมาตรา 11 ทันกำหนด ในข้อพิพาทที่อยู่ในอำนาจศาลปกครอง หน่วยงานแจ้งผลไม่ชดใช้พร้อมข้อมูลการฟ้องครบถ้วนและผู้เสียหายไม่พอใจ สำหรับการฟ้องโต้แย้งผลที่แจ้งนี้ ข้อใดตรงกับมาตรา 11 ประกอบมาตรา 14","ref":"ม. 11 และ 14; สำนักงานศาลปกครอง","why":"เมื่อจัดตั้งศาลปกครองแล้ว ม. 14 ให้ใช้สิทธิฟ้องศาลปกครองแทนช่องทางร้องทุกข์เดิม เกณฑ์ 90 วันในข้อนี้นับจากการแจ้งผล ไม่ใช่กรอบพิจารณาคำขอ 180 วันหรือกำหนดของช่องทางอื่น","o":["ฟ้องศาลปกครองภายใน 90 วันนับแต่ยื่นคำขอเดิม","ฟ้องศาลปกครองภายใน 180 วันนับแต่ได้รับแจ้งผล","ร้องคณะกรรมการวินิจฉัยร้องทุกข์ภายใน 90 วันนับแต่แจ้งผล","ฟ้องศาลปกครองภายใน 90 วันนับแต่ได้รับแจ้งผล","ฟ้องศาลปกครองภายในหนึ่งปีนับแต่ได้รับแจ้งผล"],"a":3},{"type":"multi","tag":"อายุความ","stem":"หน่วยงานรับแจ้งเหตุรถยนต์ของตนเสียหายจากการปฏิบัติหน้าที่ ในชั้นแรกทราบว่ามีการละเมิด แต่ยังไม่รู้ตัวผู้จะพึงชดใช้ จากนั้นจึงระบุตัวได้ โดยไม่มีความเห็นแย้งของกระทรวงการคลัง ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["วันรู้ความเสียหายเพียงอย่างเดียวทำให้อายุความมาตรา 10 เริ่มทันที","เมื่อหน่วยงานรู้ถึงละเมิดและรู้ตัวเจ้าหน้าที่ผู้จะพึงชดใช้ หลักทั่วไปให้ใช้กำหนดสองปี","หน่วยงานต้องจ่ายเงินให้ผู้เสียหายภายนอกก่อนจึงจะเริ่มนับตามมาตรา 10","ถ้าเพียงสงสัยเจ้าหน้าที่หลายคนและยังไม่รู้ว่าใครเป็นผู้จะพึงชดใช้ ยังขาดองค์ประกอบของการเริ่มนับอายุความตามหลักทั่วไป","หากเจ้าหน้าที่ไม่อยู่ในสังกัดของหน่วยงานที่เสียหาย กำหนดสองปีเปลี่ยนเป็นหนึ่งปีเสมอ"],"ref":"ม. 9–10","why":"ข ง ถูกเพราะโจทย์ใช้หลักทั่วไปของ ม. 10 ก ขาดเงื่อนไขรู้ตัวผู้จะพึงชดใช้ ค ยืมเหตุเริ่มนับของ ม. 9 มาใช้ผิด จ ต่างสังกัดไม่ได้ทำให้เปลี่ยนกำหนดเวลา","o":["ก และ ข","ข และ ค","ข และ ง","ค และ ง","ง และ จ"],"a":2},{"type":"scenario","tag":"การเรียกชดใช้และแบ่งส่วน","stem":"เจ้าหน้าที่สองคนประมาทร้ายแรงในการปฏิบัติหน้าที่ หน่วยงานจ่ายแก่ผู้เสียหายแล้ว 200,000 บาท และพิสูจน์ได้ว่าระบบของหน่วยงานก่อความเสียหาย 40,000 บาท วิธีประเมินที่ตรงกับมาตรา 8 คือข้อใด","ref":"ม. 8 วรรคสองถึงวรรคสี่","why":"ต้องกันความบกพร่องของระบบออก เหลือยอดสำหรับประเมิน 160,000 บาท โดยดูความร้ายแรงและความเป็นธรรมของแต่ละคน ไม่ได้แปลว่าต้องเรียกเต็มยอด หารเท่ากัน หรือใช้ลูกหนี้ร่วม","o":["หัก 40,000 บาทก่อน แล้วเรียกยอดที่เหลือทั้งหมดจากคนใดคนหนึ่ง","เรียกคนละ 100,000 บาทก่อน แล้วให้ทั้งสองยื่นขอหักส่วนระบบ","เรียก 200,000 บาทจากคนที่มีอาวุโสกว่า แล้วให้เรียกคืนจากอีกคน","แบ่งยอด 160,000 บาทคนละครึ่งโดยไม่พิจารณาระดับความผิด","หัก 40,000 บาทก่อน แล้วประเมินเฉพาะส่วนของแต่ละคนตามพฤติการณ์"],"a":4},{"type":"multi","tag":"ขอบเขตและคู่กรณี","stem":"พิจารณาความต่างระหว่างความรับผิดต่อผู้เสียหายกับความรับผิดที่หน่วยงานเรียกคืน ข้อความใดถูกต้อง (เลือกหนึ่งคำตอบ)","list":["หากละเมิดนอกหน้าที่ ผู้เสียหายฟ้องเจ้าหน้าที่โดยตรงได้","หากละเมิดในหน้าที่และประมาทร้ายแรง ผู้เสียหายต้องเปลี่ยนมาฟ้องเจ้าหน้าที่แทนหน่วยงาน","ระดับความผิดเพื่อเรียกคืนตามมาตรา 8 กับการเลือกฝ่ายฟ้องตามมาตรา 5 เป็นคนละประเด็น","การที่หน่วยงานเรียกคืนภายหลังไม่ได้เปลี่ยนว่าคดีเรียกค่าสินไหมต่อผู้เสียหายตามมาตรา 5 ฟ้องฝ่ายใด","หน่วยงานต้องรอให้เจ้าหน้าที่ชำระคืนก่อนจึงจะมีความรับผิดต่อผู้เสียหาย"],"ref":"ม. 5–6 และ 8","why":"ก ค ง แยกความรับผิดภายนอกจากความสัมพันธ์ภายใน ข ประมาทร้ายแรงไม่ได้ย้ายตัวผู้ถูกฟ้องตาม ม. 5 จ ความรับผิดภายนอกไม่ได้รอให้หน่วยงานไล่เบี้ยสำเร็จ","o":["ก, ข และ ค","ก, ค และ ง","ก, ค และ จ","ข, ค และ ง","ค, ง และ จ"],"a":1},{"type":"scenario","tag":"คำขอและคำสั่ง","stem":"หลังได้รับคำสั่งเรียกชำระที่เข้าเงื่อนไขตามมาตรา 12 เจ้าหน้าที่ขอผ่อนโดยแจ้งรายได้ ภาระครอบครัว และพฤติการณ์ประกอบ ผู้พิจารณาควรทำอย่างไร","ref":"ม. 12–13","why":"ม. 13 ให้มีระเบียบรองรับการผ่อนและให้คำนึงถึงรายได้ ฐานะ ครอบครัว ความรับผิดชอบ และพฤติการณ์ ไม่ใช่อนุมัติอัตโนมัติ ลดหนี้ หรือใช้เกณฑ์เดียวกับทุกคน","o":["พิจารณาตามระเบียบผ่อนชำระโดยคำนึงถึงข้อเท็จจริงเหล่านี้","ยุติความรับผิดทันทีเมื่อพิสูจน์ว่ามีภาระครอบครัว","อนุมัติผ่อนตามงวดที่ขอเสมอเมื่อคำขอแนบหลักฐานรายได้","กำหนดงวดเท่ากันสำหรับทุกคนโดยใช้เฉพาะยอดหนี้เป็นเกณฑ์","ตัดรายได้ออกจากการพิจารณาแล้วใช้เฉพาะความร้ายแรงของเหตุ"],"a":0}]
- const box=document.getElementById('liabilityQuizBody'), key='palad-liability-quiz20-v1'
- const N=items.length, L='ABCDE'
- const order=()=>{const z=[0,1,2,3,4];for(let k=4;k>0;k--){const j=Math.floor(Math.random()*(k+1));[z[k],z[j]]=[z[j],z[k]]}return z}
- const goodOrder=z=>Array.isArray(z)&&z.length===N&&z.every(row=>Array.isArray(row)&&row.length===5&&[0,1,2,3,4].every(n=>row.includes(n)))
- const statements=q=>{const list=node('ul');list.style.listStyle='none';list.style.paddingInlineStart='0';q.list.forEach((txt,i)=>list.append(node('li','กขคงจ'[i]+'. '+txt)));return list}
- const ans=x=>Array.isArray(x)&&x.length===N&&x.every(y=>y===null||Number.isInteger(y)&&y>=0&&y<5)
- let state={run:null,last:null}, storageWorks=true, view='home', filter=false
- try{
-  const x=JSON.parse(localStorage.getItem(key)||'null')
-  if(x?.run&&ans(x.run.a)&&goodOrder(x.run.orders)&&Number.isInteger(x.run.i)&&x.run.i>=0&&x.run.i<N)state.run=x.run
-  if(ans(x?.last?.a)&&goodOrder(x.last.orders))state.last=x.last
- }catch{storageWorks=false}
- const put=()=>{try{localStorage.setItem(key,JSON.stringify(state));storageWorks=true}catch{storageWorks=false}}
- const node=(tag,t,cls)=>{const el=document.createElement(tag);if(t)el.textContent=t;if(cls)el.className=cls;return el}
- const button=(t,f,cls)=>{const b=node('button',t,cls);b.type='button';b.addEventListener('click',f);return b}
- const nav=(...x)=>{const e=node('nav');e.append(...x);box.append(e);return e}
- const score=a=>a.reduce((v,y,i)=>{v[y===null?'skip':y===items[i].a?'ok':'wrong']++;return v},{ok:0,wrong:0,skip:0})
- const go=(next,focus=false)=>{view=next;render();if(focus)box.querySelector('[data-local-title]')?.focus()}
- const head=t=>{const h=node('h3',t);h.tabIndex=-1;h.dataset.localTitle='';box.append(h)}
- const start=()=>{state.run={i:0,a:Array(N).fill(null),orders:items.map(order)};put();go('run',true)}
- const goIndex=i=>{state.run.i=i;put();go('run',true)}
- const render=()=>{
-  box.replaceChildren()
-  if(!storageWorks)box.append(node('p','เบราว์เซอร์นี้ไม่อนุญาตให้บันทึก การออกจากหน้านี้อาจทำให้รอบหาย','hint'))
-  if(view==='run'&&state.run){
-   const run=state.run,i=run.i,q=items[i],n=run.a.filter(v=>v!==null).length
-   head('ข้อ '+(i+1)+' / '+N+' · ตอบแล้ว '+n+' ข้อ')
-   const bar=node('progress');bar.max=N;bar.value=n;bar.setAttribute('aria-label','จำนวนข้อที่ตอบแล้ว');box.append(bar,node('p',q.stem))
-   if(q.list)box.append(statements(q))
-   const options=node('div');options.setAttribute('role','group');options.setAttribute('aria-label','ตัวเลือก')
-   run.orders[i].forEach((j,pos)=>{
-    const b=button(L[pos]+'. '+q.o[j],()=>{run.a[i]=j;put();go('run');box.querySelector('[aria-pressed="true"]')?.focus()},run.a[i]===j?'main':'')
-    b.style.cssText='display:block;width:100%;text-align:left;margin:6px 0;white-space:normal';b.setAttribute('aria-pressed',String(run.a[i]===j));options.append(b)
-   })
-   box.append(options)
-   const prev=button('ข้อก่อน',()=>goIndex(i-1));prev.disabled=i===0
-   const next=button('ข้อต่อไป',()=>goIndex(i+1));next.disabled=i===N-1
-   nav(prev,next,button('ล้างคำตอบข้อนี้',()=>{run.a[i]=null;put();go('run',true)}))
-   const jump=node('select');jump.setAttribute('aria-label','ข้ามไปที่ข้อ');items.forEach((_,k)=>{const o=node('option','ข้อ '+(k+1)+(run.a[k]===null?' · ยังไม่ตอบ':' · ตอบแล้ว'));o.value=String(k);jump.append(o)});jump.value=String(i);jump.addEventListener('change',()=>goIndex(Number(jump.value)))
-   nav(jump,button('พักไว้',()=>go('home',true)),button('ส่งคำตอบ',()=>{
-    const blank=score(run.a).skip
-    if(!confirm(blank?'ยังเว้น '+blank+' ข้อ ต้องการส่งหรือไม่?':'ยืนยันส่งคำตอบทั้งชุด?'))return
-    state.last={a:run.a.slice(),orders:run.orders,at:Date.now()};state.run=null;filter=false;put();go('result',true)
-   },'main'))
-   return
-  }
-  if(view==='result'&&state.last){
-   const a=state.last.a,v=score(a);head('ผลชุดล่าสุด '+v.ok+' / '+N)
-   box.append(node('p','ถูก '+v.ok+' · ผิด '+v.wrong+' · เว้น '+v.skip))
-   const groups=new Map()
-   items.forEach((q,i)=>{const g=groups.get(q.tag)||[0,0];g[0]+=a[i]===q.a?1:0;g[1]++;groups.set(q.tag,g)})
-   const topics=node('ul');for(const [k,g] of groups)topics.append(node('li',k+' '+g[0]+' / '+g[1]));box.append(topics)
-   nav(button(filter?'ดูเฉลยทุกข้อ':'ดูเฉพาะข้อผิดและเว้น',()=>{filter=!filter;go('result',true)}),button('กลับหน้าชุดสอบ',()=>go('home',true)))
-   let rows=0;items.forEach((q,i)=>{
-    if(filter&&a[i]===q.a)return
-    rows++
-    const d=node('details');d.append(node('summary','ข้อ '+(i+1)+' · '+(a[i]===null?'เว้น':a[i]===q.a?'ถูก':'ผิด')),node('p',q.stem))
-    if(q.list)d.append(statements(q))
-    const p=state.last.orders[i],choices=node('ul');p.forEach((j,pos)=>choices.append(node('li',L[pos]+'. '+q.o[j]+(j===q.a?' (เฉลย)':''))));d.append(choices,node('p','คุณตอบ '+(a[i]===null?'ไม่ได้ตอบ':L[p.indexOf(a[i])])+' · '+q.why+' ('+q.ref+')'));box.append(d)
-   })
-   if(!rows)box.append(node('p','ไม่มีข้อผิดหรือเว้น'))
-   return
-  }
-  head('ข้อสอบจำลอง · พ.ร.บ. ความรับผิดทางละเมิดของเจ้าหน้าที่')
-  if(state.run)box.append(node('p','มีรอบที่ยังไม่ส่ง · ตอบแล้ว '+state.run.a.filter(v=>v!==null).length+' / '+N))
-  if(state.last)box.append(node('p','คะแนนรอบล่าสุด '+score(state.last.a).ok+' / '+N))
-  const els=[]
-  if(state.run)els.push(button('ทำชุด 07 ต่อ',()=>go('run',true),'main'))
-  els.push(button(state.run?'เริ่มชุด 07 ใหม่':'เริ่มชุด 07',()=>{if(!state.run||confirm('เริ่มใหม่แทนรอบที่ยังไม่ส่ง? ผลรอบล่าสุดยังอยู่'))start()},state.run?'':'main'))
-  if(state.last)els.push(button('ดูผลชุด 07 ล่าสุด',()=>{filter=false;go('result',true)}))
-  nav(...els)
- }
- render()
-})();
-</script>
+
 <script type="module">
 const $=id=>document.getElementById(id), msg=t=>{$('syncMsg').textContent=t;$('accountToggle').textContent=t==='ซิงก์แล้ว'?'☁ ✓ บัญชี':t.includes('ไม่สำเร็จ')||t.includes('ต่างกัน')?'⚠ บัญชี':'บัญชี'}
 try {
@@ -1273,7 +461,7 @@ try {
    try{
     const cloud=snap.data(),current=JSON.stringify(db)
     if(!first&&cloud?.rev===rev)return
-    if(!first&&(busy||current!==last||!reader.hidden||editor.open||testBox.open||fullExam.open)){
+    if(!first&&(busy||current!==last||!reader.hidden||editor.open)){
      if(busy&&cloud?.rev===rev+1)return
      return pause('อีกเครื่องมีการเปลี่ยนแปลง · กลับชั้นหนังสือแล้วเริ่มซิงก์ใหม่')
     }
@@ -1288,7 +476,7 @@ try {
       if(useCloud){
        localStorage.setItem(key+'-before-sync',current)
        localStorage.setItem(key,last);db=remote
-       if(isExamLink()&&!examPage.hidden){refreshStudy();if(pane)examPane(pane)}else home()
+       if(examPage.hidden)home()
       }else if(!confirm('แทนที่ข้อมูลบนคลาวด์ด้วยข้อมูลเครื่องนี้ทั้งหมด?'))return pause('เก็บในเครื่อง')
       else localStorage.setItem(key+'-before-sync',last)
      }
