@@ -34,7 +34,33 @@ body.playing #packs{background:none;border:0;padding:0;margin:0}
 .grid8 .marked:after{content:"";position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:#ffcc64;border:1px solid #171d25}
 .tray8{background:#131a22;border:1px solid #2c3743;border-radius:15px;padding:12px}.foot8{margin:12px 3px 0}.foot8 small{text-align:center}
 @media(max-width:550px){.top8 button,.foot8 button{padding:9px 7px;font-size:13px}.top8 b{font-size:14px}.top8 small{font-size:12px}.card8{margin:12px 0;padding:13px}.card8 .choice8,#answers button{padding:12px 10px;gap:10px;font-size:16px}.grid8,#map{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:5px;max-height:164px}.tray8{padding:8px}.flag8{font-size:13px}.row8 i,.choice8 i,#answers i{width:30px;height:30px}}
-body:has(#taking:not([hidden]))>:not(#taking){display:none!important}#taking:not([hidden]){display:flex;flex-direction:column}#taking #map{order:5}#taking nav:last-child{order:6;justify-content:space-between}#taking #conf:not([hidden]){order:4}#taking #counter{color:#ffb868}.scorePop{background:#151a21;color:#f5f6f8;border:1px solid #39404b;border-radius:20px;padding:clamp(16px,4vw,28px);width:min(94vw,540px);max-height:90dvh;box-shadow:0 22px 80px #0009}.scorePop::backdrop{background:#030609c9}.scorePop .scoreCard{background:#10332e;color:#80f1d3;text-align:center;padding:22px 8px;border-radius:16px;margin:18px 0}.scorePop strong{display:block;font-size:clamp(34px,10vw,58px);line-height:1.3}.scorePop button{margin:4px 0}.scorePop .action{width:100%}.roundLine{padding:14px;border:1px solid #37404c;border-radius:12px;margin:8px 0}.roundLine b:first-child{float:right;color:#71eaca;font-size:20px;margin-left:10px}</style></head><body><script>(()=>{
+body:has(#taking:not([hidden]))>:not(#taking){display:none!important}#taking:not([hidden]){display:flex;flex-direction:column}#taking #map{order:5}#taking nav:last-child{order:6;justify-content:space-between}#taking #conf:not([hidden]){order:4}#taking #counter{color:#ffb868}.scorePop{background:#151a21;color:#f5f6f8;border:1px solid #39404b;border-radius:20px;padding:clamp(16px,4vw,28px);width:min(94vw,540px);max-height:90dvh;box-shadow:0 22px 80px #0009}.scorePop::backdrop{background:#030609c9}.scorePop .scoreCard{background:#10332e;color:#80f1d3;text-align:center;padding:22px 8px;border-radius:16px;margin:18px 0}.scorePop strong{display:block;font-size:clamp(34px,10vw,58px);line-height:1.3}.scorePop button{margin:4px 0}.scorePop .action{width:100%}.roundLine{padding:14px;border:1px solid #37404c;border-radius:12px;margin:8px 0}.roundLine b:first-child{float:right;color:#71eaca;font-size:20px;margin-left:10px}
+.weakPane{margin:22px 0 28px;font-variant-numeric:tabular-nums}
+.weakPane h3{margin:0;font-size:21px}
+.weakPane small{display:block;line-height:1.55}
+.weakMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+.weakMetrics div{background:#10161e;border:1px solid #33404e;border-radius:13px;text-align:center;padding:12px 2px;font-size:13px;color:#ccd6e0}
+.weakMetrics b{display:block;color:#63e2c4;font-size:26px;line-height:1.3}
+.weakMetrics div:nth-child(2) b{color:#ffac61}
+.weakMetrics div:last-child b{color:#ff9191}
+.weakTools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.weakTools>*{min-width:0;flex:1 1 150px;padding:9px;font-size:14px}
+.weakPane details{padding:12px;margin:9px 0;background:#10161e;border-radius:13px}
+.weakPane summary{color:#e4ebf5;font-weight:600}
+.weakPane .weakRow{background:#1e2834;border:1px solid #354352;margin:8px 0;padding:14px;border-radius:13px}
+.weakHead,.weakFoot{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.weakHead b{line-height:1.4}
+.weakHead strong{font-size:20px;color:#73e4cb;white-space:nowrap}
+.weakBar{height:7px;margin:10px 0;background:#394655;border-radius:9px;overflow:hidden;display:flex;gap:2px}
+.weakBar i{background:#55d8b7}
+.weakBar i:last-child{background:#ff827d}
+.weakFoot{flex-wrap:wrap;justify-content:flex-start;gap:4px 13px;color:#c6d0de;font-size:14px}
+.weakFoot em{font-weight:bold;font-style:normal;color:#ff9791}
+.weakFoot mark{color:#ffc186;background:#492e1c;border-radius:6px;padding:1px 6px}
+.weakPane .weakMore{width:100%;font-size:14px;margin:5px 0}
+.weakPane .weakRepeat p{padding:12px 0;margin:0;border-top:1px solid #344153}
+.weakRepeat b{color:#ffab61}
+</style></head><body><script>(()=>{
 const box=document.createElement('details')
 box.style.cssText='margin:10px auto;max-width:820px;padding:10px;border:1px solid #80808066;border-radius:12px;overflow-wrap:anywhere'
 box.innerHTML='<summary style="cursor:pointer;font-weight:bold">ประวัติสอบและจุดอ่อน · ในเครื่องนี้</summary><p>เก็บรอบที่ส่งแล้วในเบราว์เซอร์นี้ แยกจากการซิงก์ สำรองก่อนล้างข้อมูล</p><select aria-label="เลือกชุดสอบ"><option value="">ทุกชุด</option></select> <button type="button">ส่งออก JSON ทุกชุด</button><div></div>'
@@ -103,12 +129,61 @@ async function draw(){
  else{s.bad++;if(x.confidence===3)s.sure++;miss.set(x.prompt,(miss.get(x.prompt)||0)+1)}
  stats.set(t,s)
  }
- el(out,'h3','จุดอ่อนจาก '+rounds.length+' รอบ · เรียงตามจำนวนครั้งที่ผิด')
- el(out,'small','ความแม่นยำคิดเฉพาะที่ตอบ รวมการฝึกซ้ำ ควรดูจำนวนครั้งประกอบ')
- for(const [t,s] of [...stats].sort((a,b)=>b[1].bad-a[1].bad))el(out,'p',t+' · '+pct(s.ok,s.ok+s.bad)+' · ถูก '+s.ok+' ผิด '+s.bad+' เว้น '+s.skip+' มั่นใจแต่ผิด '+s.sure)
- const repeat=[...miss].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1])
- if(repeat.length)el(out,'h3','ข้อผิดซ้ำ 10 อันดับแรก')
- for(const [q,n] of repeat.slice(0,10))el(out,'p','ผิด '+n+' ครั้ง · '+q)
+ const panel=el(out,'div','');panel.className='weakPane'
+ const list=[...stats].map(([name,v])=>({...v,name:String(name||'ไม่ระบุหัวข้อ'),n:v.ok+v.bad}))
+ const sum=k=>list.reduce((a,x)=>a+x[k],0)
+ el(panel,'h3','จุดอ่อนของฉัน')
+ el(panel,'small','จาก '+rounds.length+' รอบ · รวมการทำซ้ำ · ไม่รวมข้อเว้นในความแม่นยำ')
+ const metrics=el(panel,'div','');metrics.className='weakMetrics'
+ for(const [v,label] of [[pct(sum('ok'),sum('n')),'แม่นยำ'],[list.filter(x=>x.bad).length,'หัวข้อที่ผิด'],[sum('sure'),'มั่นใจแต่ผิด (ครั้ง)']]){
+ const card=el(metrics,'div','');el(card,'b',v);el(card,'span',label)
+ }
+ const tools=el(panel,'div','');tools.className='weakTools'
+ const search=el(tools,'input','');search.type='search';search.placeholder='ค้นหาหัวข้อ…';search.setAttribute('aria-label','ค้นหาหัวข้อ')
+ const sort=el(tools,'select','');sort.setAttribute('aria-label','เรียงจุดอ่อน')
+ ;['ผิดบ่อยสุด','แม่นยำต่ำสุด','มั่นใจแต่ผิดมากสุด'].forEach((v,i)=>sort.add(new Option(v,i)))
+ const body=el(panel,'div','')
+ function renderWeak(){
+ body.replaceChildren()
+ const visible=list.filter(x=>x.name.toLowerCase().includes(search.value.trim().toLowerCase()))
+ const low=(a,b)=>a.ok/a.n-b.ok/b.n
+ const bad=visible.filter(x=>x.bad).sort((a,b)=>(sort.value==='2'?b.sure-a.sure:sort.value==='1'?low(a,b):0)||b.bad-a.bad||low(a,b))
+ function row(parent,x){
+ const c=el(parent,'div','');c.className='weakRow'
+ const head=el(c,'div','');head.className='weakHead'
+ el(head,'b',x.name);el(head,'strong',pct(x.ok,x.n))
+ const bar=el(c,'div','');bar.className='weakBar';bar.setAttribute('aria-hidden','true')
+ for(const n of [x.ok,x.bad]){const i=el(bar,'i','');i.style.flex=String(n);i.hidden=!n}
+ const foot=el(c,'div','');foot.className='weakFoot'
+ el(foot,'span','ถูก '+x.ok)
+ if(x.bad)el(foot,'em','ผิด '+x.bad)
+ if(x.skip)el(foot,'span','เว้น '+x.skip)
+ if(x.sure)el(foot,'mark','มั่นใจแต่ผิด '+x.sure)
+ }
+ if(!visible.length){el(body,'p','ไม่พบหัวข้อนี้');return}
+ if(bad.length){
+ el(body,'b','ควรทบทวน · '+bad.length+' หัวข้อ')
+ bad.slice(0,5).forEach(x=>row(body,x))
+ if(bad.length>5){
+ const extra=el(body,'div','');extra.hidden=true
+ const more=el(body,'button','');more.type='button';more.className='weakMore'
+ const label='ดูอีก '+(bad.length-5)+' หัวข้อ'
+ more.textContent=label;more.setAttribute('aria-expanded','false')
+ more.onclick=()=>{if(!extra.children.length)bad.slice(5).forEach(x=>row(extra,x));extra.hidden=!extra.hidden;more.textContent=extra.hidden?label:'แสดงเฉพาะ 5 อันดับแรก';more.setAttribute('aria-expanded',String(!extra.hidden));if(extra.hidden)more.scrollIntoView({block:'nearest'})}
+ }
+ }
+ for(const [label,group] of [['เว้นทั้งหมด',visible.filter(x=>!x.n)],['ตอบแล้วไม่พบข้อผิด',visible.filter(x=>x.n&&!x.bad)]]){
+ if(!group.length)continue
+ const fold=el(body,'details','');el(fold,'summary',label+' · '+group.length+' หัวข้อ')
+ group.forEach(x=>row(fold,x));fold.open=!!search.value.trim()||(!bad.length&&!group[0].n)
+ }
+ }
+ search.oninput=sort.onchange=renderWeak;renderWeak()
+ const repeat=[...miss].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,10)
+ if(repeat.length){
+ const fold=el(panel,'details','');fold.className='weakRepeat';el(fold,'summary','ข้อที่ผิดซ้ำ · '+repeat.length+' อันดับแรก')
+ for(const [q,n] of repeat){const p=el(fold,'p','');el(p,'b','ผิด '+n+' ครั้ง  ');el(p,'span',q)}
+ }
  el(out,'h3','ผลรายรอบ · กดเพื่อดูคำตอบ')
  for(const r of rounds){
  const d=el(out,'details',''),ok=r.rows.filter(x=>x.selected===x.correct).length
