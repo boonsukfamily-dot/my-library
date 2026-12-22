@@ -34,7 +34,7 @@ body.playing #packs{background:none;border:0;padding:0;margin:0}
 .grid8 .marked:after{content:"";position:absolute;top:0;right:0;width:8px;height:8px;border-radius:50%;background:#ffcc64;border:1px solid #171d25}
 .tray8{background:#131a22;border:1px solid #2c3743;border-radius:15px;padding:12px}.foot8{margin:12px 3px 0}.foot8 small{text-align:center}
 @media(max-width:550px){.top8 button,.foot8 button{padding:9px 7px;font-size:13px}.top8 b{font-size:14px}.top8 small{font-size:12px}.card8{margin:12px 0;padding:13px}.card8 .choice8,#answers button{padding:12px 10px;gap:10px;font-size:16px}.grid8,#map{grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:5px;max-height:164px}.tray8{padding:8px}.flag8{font-size:13px}.row8 i,.choice8 i,#answers i{width:30px;height:30px}}
-body:has(#taking:not([hidden]))>:not(#taking){display:none!important}#taking:not([hidden]){display:flex;flex-direction:column}#taking #map{order:5}#taking nav:last-child{order:6;justify-content:space-between}#taking #conf:not([hidden]){order:4}#taking #counter{color:#ffb868}</style></head><body><script>(()=>{
+body:has(#taking:not([hidden]))>:not(#taking){display:none!important}#taking:not([hidden]){display:flex;flex-direction:column}#taking #map{order:5}#taking nav:last-child{order:6;justify-content:space-between}#taking #conf:not([hidden]){order:4}#taking #counter{color:#ffb868}.scorePop{background:#151a21;color:#f5f6f8;border:1px solid #39404b;border-radius:20px;padding:clamp(16px,4vw,28px);width:min(94vw,540px);max-height:90dvh;box-shadow:0 22px 80px #0009}.scorePop::backdrop{background:#030609c9}.scorePop .scoreCard{background:#10332e;color:#80f1d3;text-align:center;padding:22px 8px;border-radius:16px;margin:18px 0}.scorePop strong{display:block;font-size:clamp(34px,10vw,58px);line-height:1.3}.scorePop button{margin:4px 0}.scorePop .action{width:100%}.roundLine{padding:14px;border:1px solid #37404c;border-radius:12px;margin:8px 0}.roundLine b:first-child{float:right;color:#71eaca;font-size:20px;margin-left:10px}</style></head><body><script>(()=>{
 const box=document.createElement('details')
 box.style.cssText='margin:10px auto;max-width:820px;padding:10px;border:1px solid #80808066;border-radius:12px;overflow-wrap:anywhere'
 box.innerHTML='<summary style="cursor:pointer;font-weight:bold">ประวัติสอบและจุดอ่อน · ในเครื่องนี้</summary><p>เก็บรอบที่ส่งแล้วในเบราว์เซอร์นี้ แยกจากการซิงก์ สำรองก่อนล้างข้อมูล</p><select aria-label="เลือกชุดสอบ"><option value="">ทุกชุด</option></select> <button type="button">ส่งออก JSON ทุกชุด</button><div></div>'
@@ -49,6 +49,24 @@ async function dbio(row){
 async function persist(r){
  try{await dbio(r)}catch{try{if(localStorage.getItem(prefix+r.id))return}catch{}alert('บันทึกประวัติรอบนี้ไม่ได้ โปรดตรวจพื้นที่ว่าง');return}
  try{localStorage.removeItem(prefix+r.id)}catch{}
+}
+window.showRoundScore=(host,name,ids,answers,key,jump,exit)=>{
+ const rated=ids.filter(i=>key(i)!=null),total=rated.length,ok=rated.filter(i=>answers[i]===key(i)).length
+ const blank=rated.filter(i=>answers[i]==null).length,first=ids.findIndex(i=>key(i)!=null&&answers[i]!=null&&answers[i]!==key(i))
+ const d=document.createElement('dialog')
+ d.className='scorePop';d.setAttribute('aria-labelledby','roundHeading')
+ d.innerHTML='<button style="float:right" aria-label="ปิด">✕</button><h2 id="roundHeading">ผลการทำข้อสอบ</h2><small></small><div class="scoreCard"><span aria-hidden="true" style="font-size:32px">🏆</span><strong></strong><div></div></div><p></p><button class="main action"></button><button class="action">ดูข้อที่ผิดข้อแรก</button><button class="action">ประวัติสอบและจุดอ่อน</button>'
+ d.querySelector('small').textContent=name
+ d.querySelector('strong').textContent=total?Math.round(ok*100/total)+'%':'รอเฉลย'
+ d.querySelector('.scoreCard div').textContent=total?'ตอบถูก '+ok+' จาก '+total+' ข้อที่คิดคะแนน':'ยังไม่คิดคะแนนรอบนี้'
+ d.querySelector('p').textContent='ผิด '+(total-ok-blank)+' · เว้นในข้อที่คิดคะแนน '+blank+' · รอเฉลย '+(ids.length-total)
+ const [close,review,wrong,history]=d.querySelectorAll('button')
+ close.onclick=()=>d.close()
+ review.textContent=total?'ทบทวนคำตอบและเฉลย':'ทบทวนคำตอบ'
+ review.onclick=()=>{d.close();jump(0)}
+ wrong.hidden=first<0;wrong.onclick=()=>{d.close();jump(first)}
+ history.hidden=!total;history.onclick=()=>{d.close();exit();sel.value='';box.open=true;draw();box.scrollIntoView()}
+ d.onclose=()=>d.remove();host.append(d);d.showModal()
 }
 window.cddArchive=(name,mode,ids,get,ans,times={},conf={},orders={})=>{
  const date=Date.now(),id=date+'-'+Math.random().toString(36).slice(2)
@@ -94,7 +112,11 @@ async function draw(){
  el(out,'h3','ผลรายรอบ · กดเพื่อดูคำตอบ')
  for(const r of rounds){
  const d=el(out,'details',''),ok=r.rows.filter(x=>x.selected===x.correct).length
- el(d,'summary',new Date(r.date).toLocaleString('th-TH')+' · '+r.name+' · '+r.mode+' · '+ok+'/'+r.rows.length)
+ d.className='roundLine'
+ const line=el(d,'summary','')
+ el(line,'b',Math.round(100*ok/r.rows.length)+'%')
+ el(line,'span',r.name+' · '+r.mode)
+ el(line,'br','');el(line,'small',new Date(r.date).toLocaleString('th-TH')+' · ถูก '+ok+'/'+r.rows.length+' · ดูคำตอบ')
  d.ontoggle=()=>{if(!d.open||d.children.length>1)return
  r.rows.forEach((x,j)=>{
  const letter=k=>(x.options.length===4?'กขคง':'ABCDE')[x.order.indexOf(k)]
@@ -255,6 +277,7 @@ function finish(){
  session.ids.forEach(i=>{if(session.exam||session.ans[i]==null)log(i)});session.at=Math.max(0,session.ids.findIndex(i=>!state.records[i].ok))
  cddArchive($('scope').selectedOptions[0].textContent,session.exam?'สอบ':'ฝึก',session.ids,i=>items[i],session.ans,session.times,session.conf,session.orders)
  state.last=session;delete state.active;saveLocal();reviewLast()
+ window.showRoundScore($('taking'),$('scope').selectedOptions[0].textContent,session.ids,session.ans,i=>items[i].answerIndex,j=>{session.at=j;draw()},leave)
 }
 function draw(scroll=true){
  $('setup').hidden=true;$('taking').hidden=false
@@ -427,6 +450,7 @@ function show(){
  view=true;let ids=run.ids.filter(j=>bank[j].key!=null)
  if(ids.length)window.cddArchive?.('ติวเตอร์ · '+run.name,'สอบ',ids,j=>({...bank[j],answerIndex:bank[j].key,reference:bank[j].source}),run.a,run.times,run.conf,run.orders)
  go(0)
+ window.showRoundScore(P,run.name,run.ids,run.a,i=>bank[i].key,go,back)
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){lap();sync()}else if(run&&!view)stamp=Date.now()})
