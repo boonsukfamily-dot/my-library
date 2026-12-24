@@ -61,7 +61,7 @@ dialog{color:inherit;width:min(720px,96%);max-height:90vh;margin:auto}dialog::ba
 #analytics .coach h3{color:var(--accent)}#analytics a{display:inline-block;padding:6px}
 @media(max-width:520px){.modegrid button{padding:10px;font-size:14px}.coach{padding:11px}#examNav button{padding:7px;font-size:13px}.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}.pathways{width:min(94%,1000px);margin:0 auto 18px;display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--panel);padding:5px;border-radius:15px;border:1px solid var(--line)}.pathways a{text-align:center;text-decoration:none;color:var(--mut);padding:10px;border-radius:11px;font-weight:700}.pathways a[aria-current]{color:white;background:linear-gradient(110deg,#db5100,#cc2353)}.pathways a:hover{outline:1px solid var(--accent)}.pathways a[aria-current],section{background:linear-gradient(125deg,#08735d,#087f88 60%,#15599a)}.brand{color:#22bc9e!important}#cddDepth01{box-sizing:border-box;width:min(720px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;line-height:1.65;overflow-wrap:anywhere}
 #cddDepth01 h3{margin:1.15em 0 .3em}#cddDepth01 section p{margin:0}#cddDepth01 form{display:flex;justify-content:flex-end}#cddDepth01Open:not([hidden]){margin:8px 0}
-</style><style>
+#warmReview{width:min(94vw,560px);max-height:88dvh;overscroll-behavior:contain;border-top:3px solid var(--accent);overflow-wrap:anywhere}#warmReview h2{margin:0 0 6px;color:var(--accent)}#warmReview h3{font-size:18px;white-space:pre-line}#warmReview .warmSkip{float:right;font-size:14px}#warmReview small{display:block;clear:both;color:var(--mut)}#warmReview .warmChoice,#warmReview .warmGo{display:block;width:100%;margin-top:10px;padding:12px;white-space:normal;text-align:left;background:var(--soft);border:1px solid var(--line);color:var(--txt);opacity:1}#warmReview .warmGo{background:#ff883e;color:#211006;text-align:center;font-weight:700}#warmReview .warmYes{background:#115647;color:white}#warmReview .warmNo{background:#812d36;color:white}</style><style>
 .focusBar{border:1px solid var(--line);background:var(--soft);padding:12px 15px;border-radius:14px;display:flex;align-items:center;gap:10px 15px;flex-wrap:wrap;margin:14px 0}
 .focusBar .focusToggle{font-size:14px;padding:8px 12px;cursor:pointer;line-height:1.5}
 .focusToggle[aria-pressed=true]{border-color:#ed873d;color:var(--text);font-weight:700}
@@ -168,12 +168,90 @@ async function draw(){
  })}
  }
 }
+
+function warmQueue(rounds,log){
+ const seen=new Set(),queue=[]
+ for(const r of [...rounds].sort((a,b)=>b.date-a.date)){
+ for(const [rowIndex,x] of (r.rows||[]).entries()){
+ if(!x.prompt||!Array.isArray(x.options)||!Number.isInteger(x.selected)||x.selected<0||x.selected>=x.options.length||!Number.isInteger(x.correct)||x.correct<0||x.correct>=x.options.length)continue
+ const key=JSON.stringify([x.prompt,x.statements,x.options])
+ if(seen.has(key))continue
+ seen.add(key)
+ if(x.selected===x.correct)continue
+ const id=r.id+'-'+rowIndex
+ if(log[id]?.ok)continue
+ queue.push({id,x,last:log[id]?.time||0})
+ }
+ }
+ return queue.sort((a,b)=>a.last-b.last||Number(b.x.confidence===3)-Number(a.x.confidence===3)).slice(0,3)
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const dayKey='cdd.warm.day',logKey='cdd.warm.log'
+ const button=document.getElementById('warmOpen')
+ let busy=false
+ async function launch(auto){
+ if(busy)return
+ busy=true
+ try{
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'})
+ if(auto&&(location.hash||localStorage.getItem(dayKey)===today))return
+ const pendingRows=pending()
+ const rows=[...new Map([...pendingRows,...await dbio()].map(r=>[r.id,r])).values()]
+ const log=JSON.parse(localStorage.getItem(logKey)||'{}')
+ const queue=warmQueue(rows,log)
+ if(auto&&(!queue.length||document.querySelector('dialog[open]')||location.hash||window.scrollY>80||localStorage.getItem(dayKey)===today))return
+ const d=document.createElement('dialog');d.id='warmReview';d.setAttribute('aria-labelledby','warmHeading')
+ document.body.append(d)
+ d.onclose=()=>{d.remove();busy=false}
+ let pos=0,score=0
+ const action=(label,fn)=>{const b=el(d,'button',label);b.type='button';b.onclick=fn;return b}
+ function display(){
+ d.replaceChildren()
+ action('ข้ามไปอ่าน →',()=>d.close()).className='warmSkip'
+ const title=el(d,'h2','ทวนก่อนอ่าน');title.id='warmHeading'
+ if(pos===queue.length){
+ title.textContent=pos?'ตอบถูก '+score+' จาก '+pos+' ข้อ':'ยังไม่มีข้อผิดที่ต้องทวน'
+ el(d,'p',pos?'ข้อที่ยังผิดจะกลับมาทบทวนได้อีกครั้ง':'ใช้ประวัติที่ส่งคำตอบในเบราว์เซอร์นี้ เฉพาะข้อที่มีเฉลย')
+ action('ไปอ่านหนังสือ',()=>d.close()).className='warmGo'
+ return
+ }
+ const {x,id}=queue[pos]
+ el(d,'small','ข้อ '+(pos+1)+' / '+queue.length+' · '+x.topic+' · ไม่คิดคะแนนสอบ')
+ el(d,'h3',x.prompt)
+ x.statements?.forEach((v,j)=>el(d,'p','กขคงจ'[j]+'. '+v))
+ const seq=x.options.map((_,j)=>j)
+ const order=Array.isArray(x.order)&&x.order.length===seq.length&&seq.every(i=>x.order.includes(i))?x.order:seq
+ const letters=seq.length===4?'กขคง':'ABCDE'
+ const choices=order.map((i,j)=>{
+ const b=action(letters[j]+'. '+x.options[i],()=>{
+ if(b.disabled)return
+ const ok=i===x.correct
+ if(ok)score++
+ choices.forEach((c,k)=>{c.disabled=true;if(order[k]===x.correct)c.classList.add('warmYes');else if(k===j)c.classList.add('warmNo')})
+ log[id]={ok,time:Date.now()}
+ try{localStorage.setItem(logKey,JSON.stringify(log))}catch{el(d,'p','บันทึกผลทบทวนในเครื่องไม่ได้')}
+ const note=el(d,'p',(ok?'ตอบถูกแล้ว':'ลองจำอีกครั้ง')+' · เฉลย '+letters[order.indexOf(x.correct)]+'. '+x.options[x.correct]);note.setAttribute('role','status')
+ if(typeof x.reference==='string'&&x.reference)el(d,'small',x.reference)
+ const next=action(pos+1<queue.length?'ข้อต่อไป →':'ดูผลทบทวน',()=>{pos++;display();d.scrollTop=0})
+ next.className='warmGo';next.focus()
+ })
+ b.className='warmChoice';return b
+ })
+ }
+ display();d.showModal()
+ localStorage.setItem(dayKey,today)
+ }catch{busy=false;if(!auto)alert('เปิดประวัติในเครื่องไม่ได้ กรุณาตรวจสิทธิ์เก็บข้อมูลของเบราว์เซอร์')}
+ finally{if(!document.getElementById('warmReview'))busy=false}
+ }
+ button.onclick=()=>launch(false)
+ launch(true)
+})
 box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 })()</script>
 <header><button class="brand" onclick="libraryPage()">พัฒนากร</button><button id="theme" aria-label="สลับโหมดสี" onclick="toggleTheme()">☼</button><button id="favorites" aria-label="บทเรียนติดดาว" onclick="showStars()">☆ 0</button><button id="accountToggle" title="เข้าสู่ระบบและซิงก์" onclick="accountArea.hidden=!accountArea.hidden">บัญชี</button></header><nav class="pathways" aria-label="เลือกหลักสูตร"><a href="./">ปลัดอำเภอ</a><a href="./cdd.html" aria-current="page">พัฒนากร</a></nav>
 <aside id="accountArea" hidden><button id="login" disabled>เข้าสู่ระบบด้วย Google</button> <small id="syncMsg" role="status">เก็บในเครื่อง · กำลังโหลด Firebase</small><details hidden id="accountPanel"><summary id="who"></summary><p id="uidLabel" style="overflow-wrap:anywhere"></p><button id="enableSync">เริ่มซิงก์</button> <button id="logout">ออกจากระบบ</button><p>ใช้เครื่องส่วนตัวเท่านั้น ข้อมูลในเครื่องยังอยู่หลังออกจากระบบ รอให้ขึ้น “ซิงก์แล้ว” ก่อนสลับเครื่อง เมื่อแก้พร้อมกันระบบจะหยุดให้เลือกข้อมูล</p></details></aside><main id="shelf"><section><h1>นักวิชาการพัฒนาชุมชนปฏิบัติการ</h1><p>กรมการพัฒนาชุมชน · เตรียมข้อเขียน 200 คะแนน</p>
 <div class="metrics"><div><b id="totalGroups"></b>หมวด</div><div><b id="totalBooks"></b>บทเรียน</div><div><b id="totalCards"></b>บัตรคำ</div></div>
-<button id="resume">อ่านต่อ · <span id="recent"></span> →</button></section><div class="coach"><b>บทอ่านตามประกาศ 5.1–5.5</b><p class="hint">มีบทอ่านเชิงลึกและแหล่งราชการในทุกหมวด อยู่ระหว่างเพิ่มรายละเอียดและตรวจความเป็นปัจจุบัน</p><nav><button class="main" id="newTopics" onclick="addTopics()">เพิ่มบทเรียนชุดใหม่</button></nav><div class="row"><button onclick="openExams()">ฝึกทำข้อสอบ</button><a href="./cdd-tutor.html">ชุดเสริมจากเล่มติว ↗</a><a href="https://personnel.cdd.go.th/th/content/category/detail/id/13/iid/454282" target="_blank" rel="noopener">ประกาศกรมฯ 18 ธ.ค. 2569 ↗</a></div></div>
+<button id="resume">อ่านต่อ · <span id="recent"></span> →</button></section><div class="coach"><b>บทอ่านตามประกาศ 5.1–5.5</b><p class="hint">มีบทอ่านเชิงลึกและแหล่งราชการในทุกหมวด อยู่ระหว่างเพิ่มรายละเอียดและตรวจความเป็นปัจจุบัน</p><nav><button class="main" id="newTopics" onclick="addTopics()">เพิ่มบทเรียนชุดใหม่</button></nav><div class="row"><button id="warmOpen" type="button">ทวนข้อผิด</button><button onclick="openExams()">ฝึกทำข้อสอบ</button><a href="./cdd-tutor.html">ชุดเสริมจากเล่มติว ↗</a><a href="https://personnel.cdd.go.th/th/content/category/detail/id/13/iid/454282" target="_blank" rel="noopener">ประกาศกรมฯ 18 ธ.ค. 2569 ↗</a></div></div>
 <div class="row" style="margin-bottom:14px"><button hidden id="backShelf" onclick="libraryPage()">← ห้องสมุด</button><input id="search" placeholder="ค้นหาชื่อบท มาตรา หรือเนื้อหา" oninput="searchAll()"><button class="main" onclick="edit(false)">＋ เพิ่มบทเรียน</button></div>
 <div id="readingTopics" aria-labelledby="readingTopicsTitle">
 <h2 id="readingTopicsTitle">บทอ่านตามหัวข้อสอบ</h2>
