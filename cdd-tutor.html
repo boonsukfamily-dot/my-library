@@ -287,7 +287,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
 <section id="studyOnly" hidden><h2>รอตรวจ · ไม่คิดคะแนน</h2><select id="holding" onchange="browse(0)"></select><p id="waitCount"></p><div id="held"></div><nav><button id="older" onclick="browse(offset-10)">ก่อนหน้า</button><button id="later" onclick="browse(offset+10)">ถัดไป</button></nav></section><section id="config"><h2 id="titleSet"></h2><p id="overview" class="summary"></p><nav><select id="topic" aria-label="หัวข้อ" onchange="counts()"></select><select id="sizeSet" aria-label="จำนวนข้อ" onchange="counts()"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>50</option><option>100</option><option value="9999">ทั้งหมด</option></select></nav>
-<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> เน้นข้อที่ผิดบ่อย</label></nav><p class="dim">ใช้ผลล่าสุดสูงสุด 12 ครั้งต่อข้อในชุดนี้ เลือกน้อยกว่าจำนวนข้อในคลังเพื่อเน้นจุดอ่อน หากเลือกทั้งหมดจะได้ครบทุกข้อ</p>
+<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label></nav><p class="dim">เป้าหมายต่อชุด · ใหม่ 60% · ผิดล่าสุด 30% · ทบทวนอื่น 10% เลี่ยงข้อจากรอบก่อนเมื่อมีข้ออื่นพอ และเติมจากกลุ่มที่เหลือจนครบ</p>
 <nav><button id="begin" class="main" onclick="start(false)"></button><button id="fix" onclick="start(true)">ฝึกข้อผิด</button><button id="resume" onclick="resumeQuiz()">ทำต่อ</button><button id="last" onclick="reviewLast()">ผลรอบล่าสุด</button></nav><small>สถิติชุดเสริมไม่รวมกับข้อสอบหลักและไม่ส่งขึ้น Firebase</small><div id="byTopic"></div></section>
 <details id="tips"><summary>อ่านสรุปบทเรียน</summary></details>
 </main>
@@ -314,6 +314,27 @@ function weight(h){
  return .3+4*(bad+.55)/(total+1.3)
 }
 function weighted(ids,h){return ids.map(i=>[i,-Math.log(1-Math.random())/weight(h(i))]).sort((a,b)=>a[1]-b[1]).map(r=>r[0])}
+function balancedQuiz(ids,size,history,seen,previous){
+ const n=Math.min(size,ids.length)
+ if(n===ids.length)return mixed(ids)
+ const lastRound=new Set(previous||[])
+ const bins=[[],[],[]],deferred=[[],[],[]]
+ for(const i of ids){
+ const group=!seen(i)?0:history(i).at(-1)===false?1:2
+ ;(lastRound.has(i)?deferred:bins)[group].push(i)
+ }
+ const picked=[]
+ function take(groups){
+ const fresh=mixed(groups[0]),wrong=weighted(groups[1],history),other=weighted(groups[2],history)
+ const add=(arr,k)=>picked.push(...arr.splice(0,Math.min(k,n-picked.length)))
+ const first=Math.round(.6*n),review=Math.floor(.3*n+.5)
+ add(fresh,first);add(wrong,review);add(other,n-first-review)
+ add(fresh,n);add(other,n);add(wrong,n)
+ }
+ take(bins)
+ if(picked.length<n)take(deferred)
+ return mixed(picked)
+}
 function protectedOrder(q){
  return !q.statements?.length&&[q.prompt,...q.options].some(t=>/(?<!เกี่ยว)(?:ข้อ|ตัวเลือก|ถูกทั้ง|ทั้งข้อ)\s*(?:ที่\s*)?[กขคงA-E1-5](?:[ .),/]|$)|(?:^|\s)[กขคง1-5]\s*(?:และ|กับ|\/|\+)\s*[กขคง1-5](?:\s|$)|ข้างต้น|ข้างบน|ที่กล่าวมา/.test(t))
 }
@@ -389,7 +410,7 @@ function browse(start){
 function pool(wrong=false){return items.map((_,i)=>i).filter(i=>(!$('topic').value||items[i].topic===$('topic').value)&&(!wrong||state.records[i]?.ok===false))}
 function counts(){
  const ids=pool(),seen=ids.filter(i=>state.records[i]),bad=pool(true)
- $('overview').textContent='ทำแล้ว '+seen.length+'/'+ids.length+' · ล่าสุดถูก '+(seen.length-bad.length)+' · พลาด '+bad.length+' · มั่นใจแต่ผิด '+bad.filter(i=>state.records[i].confidence===3).length
+ $('overview').textContent='ทำแล้ว '+seen.length+'/'+ids.length+' · ยังไม่เคยทำ '+(ids.length-seen.length)+' · ล่าสุดถูก '+(seen.length-bad.length)+' · พลาด '+bad.length+' · มั่นใจแต่ผิด '+bad.filter(i=>state.records[i].confidence===3).length
  $('begin').textContent='เริ่ม '+Math.min(ids.length,+$('sizeSet').value)+' ข้อ';$('fix').hidden=!bad.length;$('resume').hidden=!state.active;$('last').hidden=!state.last
  $('byTopic').replaceChildren()
  for(const t of new Set(seen.map(i=>items[i].topic))){const a=seen.filter(i=>items[i].topic===t);$('byTopic').append(node('p',t+' · ถูก '+a.filter(i=>state.records[i].ok).length+'/'+a.length+' · เฉลี่ย '+Math.round(a.reduce((s,i)=>s+state.records[i].ms,0)/a.length/1000)+' วิ','dim'))}
@@ -398,7 +419,7 @@ function start(wrong){
  if(items.some(q=>q.answerIndex==null))return
  const ids=pool(wrong);if(!ids.length||state.active&&!confirm('เริ่มใหม่แทนรอบที่พักไว้ในชุดนี้?'))return
  const count=+$('sizeSet').value
- let chosen=$('adaptive').checked?weighted(ids,prior).slice(0,count):($('shuffle').checked?mixed(ids):ids).slice(0,count)
+ let chosen=$('adaptive').checked?balancedQuiz(ids,count,prior,i=>!!state.records[i],state.last?.ids):($('shuffle').checked?mixed(ids):ids).slice(0,count)
  if(!$('shuffle').checked)chosen.sort((a,b)=>a-b)
  state.active={ids:chosen,at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};prepare(state.active,items,$('mixAnswers').checked);saveLocal();resumeQuiz()
 }
@@ -473,7 +494,7 @@ for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(n
 switchSet(1);setInterval(tick,500)
 </script><script>(()=>{
 const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคงจ'
-let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=false
+let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=true
 const el=(p,t,v)=>{let b=document.createElement(t);b.textContent=v;p.append(b);return b}
 const btn=(p,t,f)=>{let b=el(p,'button',t);b.type='button';b.onclick=f;return b}
 const read=()=>JSON.parse(localStorage.getItem(k)||'{"history":[]}')
@@ -506,12 +527,13 @@ function home(){
  for(let n of [5,10,20,bank.length])num.add(new Option(n===bank.length?'ทุกข้อ':n+' ข้อ',n))
  num.value=size;num.onchange=()=>size=+num.value
  function check(t,v,f){let b=el(nav,'label',''),c=el(b,'input','');c.type='checkbox';c.checked=v;c.onchange=()=>f(c.checked);b.append(t)}
- check('สลับช้อยส์',shuffle,v=>shuffle=v);check('เน้นข้อผิด',adaptive,v=>adaptive=v)
+ check('สลับช้อยส์',shuffle,v=>shuffle=v);check('สุ่มสมดุล',adaptive,v=>adaptive=v)
+ el(P,'small','เป้าหมายต่อชุด · ใหม่ 60% · ผิดล่าสุด 30% · ทบทวนอื่น 10% เลี่ยงข้อจากรอบก่อนเมื่อมีข้ออื่นพอ และเติมจากกลุ่มที่เหลือจนครบ')
  el(P,'p','ทำครบแล้วกดส่งเพื่อดูเฉลยตามเอกสาร ข้อที่อ้างถึงตัวเลือกอื่นจะคงลำดับเดิม')
  btn(P,'เริ่มทำข้อสอบ',()=>{
  let ids=pool(scope);if(!ids.length)return alert('ยังไม่มีข้อในกลุ่มนี้')
  if(state.active&&!confirm('แทนที่รอบที่พักไว้?'))return
- ids=(adaptive?weighted(ids,i=>recent[i]||[]):mixed(ids)).slice(0,size)
+ ids=adaptive?balancedQuiz(ids,size,i=>recent[i]||[],i=>seen.has(i),state.history.at(-1)?.ids):mixed(ids).slice(0,size)
  run={ids,a:{},orders:{},times:{},conf:{},at:0,name:sets[scope]}
  for(let i of ids){let seq=bank[i].options.map((_,j)=>j);run.orders[i]=shuffle&&!bank[i].lock?mixed(seq):seq}
  state.active=run;if(save(state))show()
@@ -527,7 +549,7 @@ function home(){
  if(!state.history.length)return
  let h=el(P,'details','');el(h,'summary','ประวัติชุดติว · '+state.history.length+' รอบ')
  btn(h,'ส่งออกประวัติชุดติว',()=>{let b=el(h,'a','');b.download='tutor-history.json';b.href=URL.createObjectURL(new Blob([JSON.stringify(state.history)]));b.click();setTimeout(()=>URL.revokeObjectURL(b.href),3000)})
- for(let r of state.history.reverse())btn(el(h,'p',''),new Date(r.date).toLocaleString('th-TH')+' · '+r.name+' · '+stats(r),()=>{run=r;view=true;show()})
+ for(let r of state.history.slice().reverse())btn(el(h,'p',''),new Date(r.date).toLocaleString('th-TH')+' · '+r.name+' · '+stats(r),()=>{run=r;view=true;show()})
 }
 function lap(){if(stamp&&run&&!view){let i=run.ids[run.at];run.times[i]=(run.times[i]||0)+Date.now()-stamp;stamp=0}}
 function sync(){if(!view&&run){let s=read();s.active=run;save(s)}}
