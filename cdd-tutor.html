@@ -283,8 +283,8 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <input type="file" aria-label="นำเข้าชุดติว" accept=".json" id="import8">
 <p id="message8" role="status"></p><div id="panel8"></div>
 </section>
-<nav><button id="bookTab" onclick="switchSet(1)">4 ตัวเลือก · เล่มส่วนตัว</button></nav>
-<section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
+<nav><button id="bookTab" onclick="switchSet(1)">4 ตัวเลือก · เล่มส่วนตัว</button><button id="opTab" onclick="switchSet(2)">OPINION · 62 ข้อ</button></nav>
+<section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json หรือ CDD-OPINION-62.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
 <section id="studyOnly" hidden><h2>รอตรวจ · ไม่คิดคะแนน</h2><select id="holding" onchange="browse(0)"></select><p id="waitCount"></p><div id="held"></div><nav><button id="older" onclick="browse(offset-10)">ก่อนหน้า</button><button id="later" onclick="browse(offset+10)">ถัดไป</button></nav></section><section id="config"><h2 id="titleSet"></h2><p id="overview" class="summary"></p><nav><select id="topic" aria-label="หัวข้อ" onchange="counts()"></select><select id="sizeSet" aria-label="จำนวนข้อ" onchange="counts()"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>50</option><option>100</option><option value="9999">ทั้งหมด</option></select></nav>
 <nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label></nav><p class="dim">เป้าหมายต่อชุด · ใหม่ 60% · ผิดล่าสุด 30% · ทบทวนอื่น 10% เลี่ยงข้อจากรอบก่อนเมื่อมีข้ออื่นพอ และเติมจากกลุ่มที่เหลือจนครบ</p>
@@ -359,18 +359,21 @@ let storageId=0,offset=0,waiting=[]
 const labels={analysis:'คำวิเคราะห์เพิ่มเติม',checked:'เทียบแหล่งทางการ',book:'เฉลยตามเล่ม',pending:'รอตรวจ'}
 const links=['https://otop.cdd.go.th/products','https://namon.cdd.go.th/th/content/category/detail/id/213/iid/199955','https://www.tpmap.in.th/about_en']
 function valid(p){
- return p&&Array.isArray(p.items)&&((p.version==='cdd-private-1'&&p.items.length===100)||(p.version==='cdd-private-2'&&p.items.length===852))&&p.items.every(q=>typeof q.prompt==='string'&&typeof q.topic==='string'&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(t=>typeof t==='string'&&t.trim())&&new Set(q.options).size===4&&Number.isInteger(q.page)&&Number.isInteger(q.number)&&Number.isInteger(q.keyPage)&&(q.status==='pending'?q.answerIndex===null:Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<4))
+ return p&&Array.isArray(p.items)&&((p.version==='opinion-62-v1'&&p.items.length===62)||(p.version==='cdd-private-1'&&p.items.length===100)||(p.version==='cdd-private-2'&&p.items.length===852))&&p.items.every(q=>typeof q.prompt==='string'&&typeof q.topic==='string'&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(t=>typeof t==='string'&&t.trim())&&new Set(q.options).size===4&&Number.isInteger(q.page)&&Number.isInteger(q.number)&&Number.isInteger(q.keyPage)&&(q.status==='pending'?q.answerIndex===null:Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<4))
 }
-const cache=readLocal('questions');if(valid(cache))personal=cache
-$('loadPack').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1800000)throw Error();const p=JSON.parse(await f.text());if(!valid(p))throw Error();personal=p;$('hint').textContent='';write('questions',p);switchSet(1)}catch{$('hint').textContent='ไฟล์ไม่ตรงรูปแบบ กรุณาเลือก CDD-4.json'}finally{e.target.value=''}}
-function forgetPack(){if(confirm('เอาไฟล์ออกจากเบราว์เซอร์นี้? คะแนนยังคงอยู่สำหรับไฟล์เดิม')){localStorage.removeItem(key+'questions');personal=null;switchSet(1)}}
-function switchSet(n){
+const bookKey=n=>n===2?'opinion62':'questions'
+$('loadPack').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1800000)throw Error();const p=JSON.parse(await f.text());if(!valid(p))throw Error();const n=p.version==='opinion-62-v1'?2:1;$('hint').textContent='';write(bookKey(n),p);switchSet(n,p)}catch{$('hint').textContent='ไฟล์ไม่ตรงรูปแบบ กรุณาเลือก CDD-4.json หรือ CDD-OPINION-62.json'}finally{e.target.value=''}}
+function forgetPack(){if(confirm('เอาไฟล์ออกจากเบราว์เซอร์นี้? คะแนนยังคงอยู่สำหรับไฟล์เดิม')){localStorage.removeItem(key+bookKey(selected));switchSet(selected)}}
+function switchSet(n,pack){
  selected=n
+ const cached=pack||readLocal(bookKey(n))
+ personal=valid(cached)?cached:null
+ $('opTab').setAttribute('aria-pressed',String(n===2))
  $('privateBox').hidden=!n;$('forget').hidden=!personal
  $('privateStatus').textContent=personal?'นำเข้าแล้ว '+personal.items.length+' ข้อ · '+new Set(personal.items.map(q=>q.topic)).size+' หัวข้อ'+(personal.items.length===100?' · ไฟล์เก่า เลือก CDD-4.json เพื่อเปิดชุดขยาย':''):'ยังไม่ได้เลือกไฟล์'
- $('bookTab').setAttribute('aria-pressed',String(!!n))
+ $('bookTab').setAttribute('aria-pressed',String(n===1))
  $('scope').replaceChildren()
- const choices=personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
+ const choices=n===2?[['opinion62','OPINION · ชุดที่ 1 · 62 ข้อ']]:personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
  choices.forEach(([v,t])=>$('scope').add(new Option(t,v)))
  $('scope').value=choices[0][0];$('which').hidden=!!n&&!personal
  changeScope()
@@ -378,13 +381,13 @@ function switchSet(n){
 function changeScope(){
  const v=$('scope').value
  const source=personal?.items||[]
- items=source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):v==='legacy'?true:q.status===v)
+ items=source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):(v==='opinion62'||v==='legacy')?true:q.status===v)
  storageId=v==='legacy'?1:!selected?0:'pack2-'+v
  state=readLocal(storageId)||{records:{}}
  $('config').hidden=!items.length||v==='pending';$('studyOnly').hidden=v!=='pending'
  $('tips').hidden=!!0
  $('titleSet').textContent=(selected?'ก–ง':'A–E')+' · '+items.length+' ข้อ'
- $('detail').textContent=({verified:'แสดงที่มาหลังตอบ · คำวิเคราะห์เป็นการตีความเพิ่มเติม แยกจากเฉลยของผู้สอน',book:'ตรวจตามตารางท้ายบทเท่านั้น ยังไม่ได้ยืนยันความถูกต้องรายข้อกับแหล่งปัจจุบัน',pending:'ไม่มีเฉลยที่ชัดเจน ข้อมูลอาจเปลี่ยน หรือยังต้องตรวจตัวบท',legacy:'ไฟล์เดิมใช้เฉลยตามเล่ม',all:'ชุดใหม่ 20 ข้อ + ชุดเสริมเดิม 20 ข้อ + ชุดพื้นฐาน 20 ข้อ · เก็บคะแนนแยกตามชุด'})[v]||''
+ $('detail').textContent=({opinion62:'โจทย์จาก S_27806.pdf · ใช้เฉลยวิเคราะห์เพื่อฝึก ยังไม่มีเฉลยสำนักพิมพ์ · แยกสถิติจากเล่มเดิม',verified:'แสดงที่มาหลังตอบ · คำวิเคราะห์เป็นการตีความเพิ่มเติม แยกจากเฉลยของผู้สอน',book:'ตรวจตามตารางท้ายบทเท่านั้น ยังไม่ได้ยืนยันความถูกต้องรายข้อกับแหล่งปัจจุบัน',pending:'ไม่มีเฉลยที่ชัดเจน ข้อมูลอาจเปลี่ยน หรือยังต้องตรวจตัวบท',legacy:'ไฟล์เดิมใช้เฉลยตามเล่ม',all:'ชุดใหม่ 20 ข้อ + ชุดเสริมเดิม 20 ข้อ + ชุดพื้นฐาน 20 ข้อ · เก็บคะแนนแยกตามชุด'})[v]||''
  state=readLocal(storageId)||{records:{}}
  const sel=$(v==='pending'?'holding':'topic')
  sel.replaceChildren(new Option('ทุกหัวข้อ',''))
@@ -491,7 +494,7 @@ function draw(scroll=true){
 document.addEventListener('visibilitychange',()=>{if(!session||locked())return;if(document.hidden){lap();saveLocal()}else stamp=now()})
 window.addEventListener('pagehide',()=>{if(session&&!view){lap();saveLocal()}})
 for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(node('summary',name),node('p',body),node('p','จุดสับสน · '+trap,'warn'),node('small',ref));$('tips').append(t)}
-switchSet(1);setInterval(tick,500)
+switchSet(location.hash==='#opinion'?2:1);setInterval(tick,500)
 </script><script>(()=>{
 const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคงจ'
 let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=true
