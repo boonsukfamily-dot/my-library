@@ -60,7 +60,7 @@ body:has(#taking:not([hidden]))>:not(#taking){display:none!important}#taking:not
 .weakPane .weakMore{width:100%;font-size:14px;margin:5px 0}
 .weakPane .weakRepeat p{padding:12px 0;margin:0;border-top:1px solid #344153}
 .weakRepeat b{color:#ffab61}
-.editDlg{background:#151c25;color:#f3f5fa;width:min(95vw,620px);max-height:90dvh;border:1px solid #435268;border-radius:18px;padding:18px;overscroll-behavior:contain}.editDlg::backdrop{background:#000b}.editDlg label{display:block;color:#ffb26e;margin:10px 0}.editDlg textarea{display:block;width:100%;font:16px/1.5 system-ui;color:#fff;background:#0c1118;border:1px solid #475366;border-radius:10px;padding:9px;resize:vertical}.editDlg button,.editQ{margin:6px 5px 0 0}.editQ{color:#ffbb80}.editDlg div{position:sticky;bottom:0;background:#151c25;padding:6px 0}</style></head><body><script>
+.editDlg{background:#151c25;color:#f3f5fa;width:min(95vw,620px);max-height:90dvh;border:1px solid #435268;border-radius:18px;padding:18px;overscroll-behavior:contain}.editDlg::backdrop{background:#000b}.editDlg label{display:block;color:#ffb26e;margin:10px 0}.editDlg textarea{display:block;width:100%;font:16px/1.5 system-ui;color:#fff;background:#0c1118;border:1px solid #475366;border-radius:10px;padding:9px;resize:vertical}.editDlg button,.editQ{margin:6px 5px 0 0}.editQ{color:#ffbb80}.editDlg div{position:sticky;bottom:0;background:#151c25;padding:6px 0}.memoBox{margin:16px 0 8px;border-top:1px solid #987c5166;padding-top:12px}.memoBox button{color:#ffbe61}.memoBox textarea,#memoList input{width:100%;display:block;background:#10151b;color:#f7f7f7;padding:12px;border:1px solid #495667;border-radius:10px;font:16px/1.6 system-ui;margin:9px 0;resize:vertical}.memoBox textarea:focus{outline:2px solid #ffad5d}#memoCount{color:#ffbb72;font-weight:bold}#memoList summary{overflow-wrap:anywhere}</style></head><body><script>
 (()=>{
 const put=(p,tag,text)=>{const e=document.createElement(tag);e.textContent=text;p.append(e);return e}
 function fixKey(q){
@@ -68,6 +68,57 @@ function fixKey(q){
  let a=7,b=13
  for(let i=0;i<str.length;i++){a=Math.imul(a^str.charCodeAt(i),16777619);b=Math.imul(b,31)+str.charCodeAt(i)|0}
  return 'cddTypo1:'+a+':'+b
+}
+window.noteID=q=>fixKey(q).replace('cddTypo1:','cddMemo1:')
+function memoList(){
+ const root=document.getElementById('memoList')
+ if(!root)return
+ root.replaceChildren()
+ const records=[]
+ try{for(const k of Object.keys(localStorage).filter(k=>k.startsWith('cddMemo1:'))){
+ const m=JSON.parse(localStorage.getItem(k));if(m)records.push([k,m])
+ }}catch{put(root,'p','อ่านโน้ตไม่ได้');return}
+ document.getElementById('memoCount').textContent='★ ข้อที่มาร์คและโน้ต · '+records.length
+ put(root,'small','เก็บในเบราว์เซอร์นี้เท่านั้น · แยกจากธงระหว่างสอบ')
+ if(!records.length){put(root,'p','เปิดหน้าเฉลยแล้วกดดาวหรือพิมพ์โน้ตได้เลย');return}
+ const input=put(root,'input','');input.type='search';input.placeholder='ค้นหาโจทย์หรือโน้ต';input.setAttribute('aria-label',input.placeholder)
+ const list=put(root,'div','')
+ for(const [k,m] of records.sort((a,b)=>b[1].at-a[1].at)){
+ const d=put(list,'details','')
+ const head=put(d,'summary',(m.star?'★ ':'')+m.src+' · '+m.prompt.slice(0,55))
+ put(d,'p',m.prompt)
+ for(const [j,t] of (m.opts||[]).entries())put(d,'p','กขคงจ'[j]+'. '+t)
+ memoControls(d,k,m,()=>{if(!m.star&&!m.text.trim())memoList();else head.textContent=(m.star?'★ ':'')+m.src+' · '+m.prompt.slice(0,55)})
+ d.filterText=()=>[m.src,m.prompt,m.text].join(' ').toLowerCase()
+ }
+ input.oninput=()=>{for(const d of list.children)d.hidden=!d.filterText().includes(input.value.trim().toLowerCase())}
+}
+function memoControls(parent,k,m,changed){
+ const wrap=put(parent,'div','');wrap.className='memoBox'
+ const star=put(wrap,'button','');star.type='button'
+ const field=put(wrap,'textarea','');field.rows=2;field.value=m.text;field.placeholder='จดจุดที่พลาด หรือเหตุผลที่สงสัยเฉลย…';field.setAttribute('aria-label','โน้ตส่วนตัวรายข้อ')
+ const state=put(wrap,'small','บันทึกอัตโนมัติในเครื่อง');state.setAttribute('role','status')
+ function paint(){star.textContent=m.star?'★ มาร์คแล้ว':'☆ มาร์คข้อนี้';star.setAttribute('aria-pressed',String(m.star))}
+ function save(){
+ m.text=field.value;m.at=Date.now()
+ try{
+ if(m.star||m.text.trim()){localStorage.setItem(k,JSON.stringify(m));state.textContent='บันทึกในเครื่องแล้ว'}
+ else{localStorage.removeItem(k);state.textContent='ไม่มีโน้ตหรือดาว'}
+ }catch{state.textContent='บันทึกไม่ได้ โปรดคัดลอกโน้ตไว้ก่อน';return}
+ changed()
+ }
+ field.oninput=save;star.onclick=()=>{m.star=!m.star;paint();save()};paint()
+}
+window.memoList=memoList
+document.addEventListener('DOMContentLoaded',memoList)
+window.addMemo=addMemo
+function addMemo(host,raw,q,order){
+ const k=raw.memoKey||window.noteID(raw)
+ let old
+ try{old=JSON.parse(localStorage.getItem(k))}catch{}
+ const m={star:old?.star||false,text:old?.text||'',src:[q.source||q.origin||q.topic,'หน้า '+q.page,'ข้อ '+(q.number??q.n)].join(' · '),prompt:q.prompt,opts:order.map(i=>q.options[i])}
+ if(old?.opts)m.opts=old.opts
+ memoControls(host,k,m,()=>{if(host.classList.contains("roundLine"))memoList()})
 }
 window.cddText=q=>{
  try{
@@ -84,6 +135,7 @@ window.cddText=q=>{
  }catch{return q}
 }
 window.cddEdit=(host,raw,q,order,letters,refresh)=>{
+ addMemo(host,raw,q,order)
  const changed=raw!==q,key=fixKey(raw)
  const open=put(host,'button',changed?'✎ แก้ไขแล้วในเครื่อง · จัดการ':'✎ แก้คำผิด / คัดลอกข้อ')
  open.type='button';open.className='editQ'
@@ -168,7 +220,7 @@ window.cddArchive=(name,mode,ids,get,ans,times={},conf={},orders={})=>{
  const date=Date.now(),id=date+'-'+Math.random().toString(36).slice(2)
  const rows=ids.map(i=>{
  const q=get(i),a=ans[i]??-1,b=q.answerIndex,o=orders?.[i]||q.options.map((_,j)=>j)
- return {i,topic:q.topic||q.tag||name,prompt:q.prompt,statements:q.statements,options:q.options,order:o,selected:a,correct:b,ms:times?.[i]??null,confidence:conf?.[i]||0,reference:q.reference||q.ref||''}
+ return {i,memoKey:window.noteID(q),page:q.page,number:q.number??q.n,source:q.source,topic:q.topic||q.tag||name,prompt:q.prompt,statements:q.statements,options:q.options,order:o,selected:a,correct:b,ms:times?.[i]??null,confidence:conf?.[i]||0,reference:q.reference||q.ref||''}
  })
  const r={date,id,name,mode,rows}
  try{localStorage.setItem(prefix+id,JSON.stringify(r))}catch{}
@@ -268,6 +320,7 @@ async function draw(){
  el(d,'b',(j+1)+'. '+(x.selected<0?'เว้น':x.selected===x.correct?'ถูก':'ผิด')+' · '+x.prompt)
  if(x.statements?.length)el(d,'p',x.statements.map((v,k)=>'กขคงจ'[k]+'. '+v).join(' · '))
  el(d,'p','ตอบ '+(x.selected<0?'—':letter(x.selected)+' '+x.options[x.selected])+' · เฉลย '+letter(x.correct)+' '+x.options[x.correct]+(x.ms==null?'':' · '+Math.round(x.ms/1000)+' วินาที')+' '+(['','เดา','ลังเล','มั่นใจ'][x.confidence]||''))
+ if(x.memoKey)window.addMemo(d,x,x,x.order)
  })}
  }
 }
@@ -276,7 +329,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <a href="./cdd.html">← หลักสูตรพัฒนากร</a>
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
-<main id="setup"><section id="packs">
+<main id="setup"><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section id="packs">
 <small>พัฒนากร / คลังเอกสารติวส่วนตัว</small>
 <h2>สนามฝึกจากต้นฉบับ</h2>
 <p>เลือกไฟล์ CDD-Tutor-315.json ในเครื่อง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น</p>
@@ -314,7 +367,8 @@ function weight(h){
  return .3+4*(bad+.55)/(total+1.3)
 }
 function weighted(ids,h){return ids.map(i=>[i,-Math.log(1-Math.random())/weight(h(i))]).sort((a,b)=>a[1]-b[1]).map(r=>r[0])}
-function balancedQuiz(ids,size,history,seen,previous){
+function balancedQuiz(ids,size,history,seen,previous,group){
+ const mix=a=>group?interleave(a,group):a
  const n=Math.min(size,ids.length)
  if(n===ids.length)return mixed(ids)
  const lastRound=new Set(previous||[])
@@ -325,7 +379,7 @@ function balancedQuiz(ids,size,history,seen,previous){
  }
  const picked=[]
  function take(groups){
- const fresh=mixed(groups[0]),wrong=weighted(groups[1],history),other=weighted(groups[2],history)
+ const fresh=mix(mixed(groups[0])),wrong=mix(weighted(groups[1],history)),other=mix(weighted(groups[2],history))
  const add=(arr,k)=>picked.push(...arr.splice(0,Math.min(k,n-picked.length)))
  const first=Math.round(.6*n),review=Math.floor(.3*n+.5)
  add(fresh,first);add(wrong,review);add(other,n-first-review)
@@ -342,8 +396,9 @@ function orderOf(s,id,q){return s.orders?.[id]||q.options.map((_,i)=>i)}
 function prepare(s,bank,enabled){
  s.orders={}
  if(!enabled)return
- const ids=s.ids.filter(i=>!protectedOrder(bank[i]))
- if(!ids.length)return
+ for(const len of [4,5]){
+ const ids=s.ids.filter(i=>bank[i].options.length===len&&!bank[i].lock&&!protectedOrder(bank[i]))
+ if(!ids.length)continue
  const seq=bank[ids[0]].options.map((_,i)=>i)
  const slots=mixed(Array.from({length:Math.ceil(ids.length/seq.length)},()=>mixed(seq)).flat().slice(0,ids.length))
  ids.forEach((id,j)=>{
@@ -352,6 +407,7 @@ function prepare(s,bank,enabled){
  if(a.every((v,i)=>v===i)){const [x,y]=seq.filter(i=>i!==right);[a[x],a[y]]=[a[y],a[x]]}
  s.orders[id]=a
  })
+ }
 }
 function prior(i){const r=state.records[i];return r?.recent||(r?[r.ok]:[])}
 function saveLocal(){write(storageId,state)}
@@ -364,16 +420,43 @@ function valid(p){
 const bookKey=n=>n===2?'opinion62':'questions'
 $('loadPack').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1800000)throw Error();const p=JSON.parse(await f.text());if(!valid(p))throw Error();const n=p.version==='opinion-62-v1'?2:1;$('hint').textContent='';write(bookKey(n),p);switchSet(n,p)}catch{$('hint').textContent='ไฟล์ไม่ตรงรูปแบบ กรุณาเลือก CDD-4.json หรือ CDD-OPINION-62.json'}finally{e.target.value=''}}
 function forgetPack(){if(confirm('เอาไฟล์ออกจากเบราว์เซอร์นี้? คะแนนยังคงอยู่สำหรับไฟล์เดิม')){localStorage.removeItem(key+bookKey(selected));switchSet(selected)}}
+function combinedBank(){
+ const sources=[['เล่มส่วนตัว',readLocal('questions')],['OPINION',readLocal('opinion62')],['ชุดติว',window.mixTutor]]
+ const used=new Set(),all=[]
+ for(const [title,pack] of sources){
+ if(!pack||(title!=='ชุดติว'&&!valid(pack)))continue
+ pack.items.forEach((q,index)=>{
+ const answerIndex=q.answerIndex??q.key
+ if(!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>=q.options.length||q.status==='pending'||q.duplicate||q.options.some(t=>typeof t!=='string'))return
+ const signature=JSON.stringify([q.prompt.trim(),q.options.map(t=>t.trim()).sort()])
+ if(used.has(signature))return
+ used.add(signature)
+ all.push({...q,number:q.number??q.n,answerIndex,origin:title,sourceIndex:index})
+ })
+ }
+ return all
+}
+function interleave(arr,group){
+ const groups=new Map()
+ for(const i of arr){
+ const key=group(i);if(!groups.has(key))groups.set(key,[])
+ groups.get(key).push(i)
+ }
+ const lists=mixed([...groups.values()]),out=[]
+ for(let j=0;out.length<arr.length;j++)for(const a of lists)if(j<a.length)out.push(a[j])
+ return out
+}
 function switchSet(n,pack){
+ $('mixTab').setAttribute('aria-pressed',String(n===3))
  selected=n
  const cached=pack||readLocal(bookKey(n))
- personal=valid(cached)?cached:null
+ personal=n===3?{items:combinedBank()}:valid(cached)?cached:null
  $('opTab').setAttribute('aria-pressed',String(n===2))
- $('privateBox').hidden=!n;$('forget').hidden=!personal
+ $('privateBox').hidden=!n||n===3;$('forget').hidden=!personal
  $('privateStatus').textContent=personal?'นำเข้าแล้ว '+personal.items.length+' ข้อ · '+new Set(personal.items.map(q=>q.topic)).size+' หัวข้อ'+(personal.items.length===100?' · ไฟล์เก่า เลือก CDD-4.json เพื่อเปิดชุดขยาย':''):'ยังไม่ได้เลือกไฟล์'
  $('bookTab').setAttribute('aria-pressed',String(n===1))
  $('scope').replaceChildren()
- const choices=n===2?[['opinion62','OPINION · ชุดที่ 1 · 62 ข้อ']]:personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
+ const choices=n===3?[['mixed','คละทุกชุด · '+personal.items.length+' ข้อ']]:n===2?[['opinion62','OPINION · ชุดที่ 1 · 62 ข้อ']]:personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
  choices.forEach(([v,t])=>$('scope').add(new Option(t,v)))
  $('scope').value=choices[0][0];$('which').hidden=!!n&&!personal
  changeScope()
@@ -381,13 +464,17 @@ function switchSet(n,pack){
 function changeScope(){
  const v=$('scope').value
  const source=personal?.items||[]
- items=source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):(v==='opinion62'||v==='legacy')?true:q.status===v)
- storageId=v==='legacy'?1:!selected?0:'pack2-'+v
+ items=v==='mixed'?source:source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):(v==='opinion62'||v==='legacy')?true:q.status===v)
+ storageId=v==='mixed'?'mixedV1-'+window.noteID({prompt:items.map(q=>window.noteID(q)+q.answerIndex).join('|')}):v==='legacy'?1:!selected?0:'pack2-'+v
  state=readLocal(storageId)||{records:{}}
  $('config').hidden=!items.length||v==='pending';$('studyOnly').hidden=v!=='pending'
  $('tips').hidden=!!0
- $('titleSet').textContent=(selected?'ก–ง':'A–E')+' · '+items.length+' ข้อ'
+ $('titleSet').textContent=(selected===3?'คละทุกชุด':selected?'ก–ง':'A–E')+' · '+items.length+' ข้อ'
  $('detail').textContent=({opinion62:'โจทย์จาก S_27806.pdf · ใช้เฉลยวิเคราะห์เพื่อฝึก ยังไม่มีเฉลยสำนักพิมพ์ · แยกสถิติจากเล่มเดิม',verified:'แสดงที่มาหลังตอบ · คำวิเคราะห์เป็นการตีความเพิ่มเติม แยกจากเฉลยของผู้สอน',book:'ตรวจตามตารางท้ายบทเท่านั้น ยังไม่ได้ยืนยันความถูกต้องรายข้อกับแหล่งปัจจุบัน',pending:'ไม่มีเฉลยที่ชัดเจน ข้อมูลอาจเปลี่ยน หรือยังต้องตรวจตัวบท',legacy:'ไฟล์เดิมใช้เฉลยตามเล่ม',all:'ชุดใหม่ 20 ข้อ + ชุดเสริมเดิม 20 ข้อ + ชุดพื้นฐาน 20 ข้อ · เก็บคะแนนแยกตามชุด'})[v]||''
+ if(v==='mixed'){
+ const info=[...new Set(items.map(q=>q.origin))].map(name=>name+' '+items.filter(q=>q.origin===name).length)
+ $('detail').textContent=info.length?info.join(' · ')+' ข้อ • เฉพาะข้อมีเฉลย สถิติการสุ่มแยกจากชุดเดี่ยว'+(info.length===1?' • นำเข้าไฟล์อื่นเพื่อคละข้ามคลัง':''):'ยังไม่มีข้อที่ใช้ได้ เลือกไฟล์ชุดติว เล่มส่วนตัว หรือ OPINION แล้วกดคละทุกชุดอีกครั้ง'
+ }
  state=readLocal(storageId)||{records:{}}
  const sel=$(v==='pending'?'holding':'topic')
  sel.replaceChildren(new Option('ทุกหัวข้อ',''))
@@ -422,7 +509,7 @@ function start(wrong){
  if(items.some(q=>q.answerIndex==null))return
  const ids=pool(wrong);if(!ids.length||state.active&&!confirm('เริ่มใหม่แทนรอบที่พักไว้ในชุดนี้?'))return
  const count=+$('sizeSet').value
- let chosen=$('adaptive').checked?balancedQuiz(ids,count,prior,i=>!!state.records[i],state.last?.ids):($('shuffle').checked?mixed(ids):ids).slice(0,count)
+ let chosen=$('adaptive').checked?balancedQuiz(ids,count,prior,i=>!!state.records[i],state.last?.ids,selected===3?i=>items[i].origin:null):($('shuffle').checked?mixed(ids):ids).slice(0,count)
  if(!$('shuffle').checked)chosen.sort((a,b)=>a-b)
  state.active={ids:chosen,at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};prepare(state.active,items,$('mixAnswers').checked);saveLocal();resumeQuiz()
 }
@@ -439,7 +526,7 @@ function rate(k){if(locked())return;lap();session.conf[id()]=k;saveLocal();draw(
 function pick(k){if(locked())return;lap();session.ans[id()]=k;if(!session.exam)log(id());saveLocal();draw(false)}
 function goto(i){if(i<0||i>=session.ids.length)return;lap();session.at=i;if(!view)saveLocal();draw()}
 function move(d){goto(session.at+d)}
-function leave(){lap();if(!view)saveLocal();session=null;$('taking').hidden=true;$('setup').hidden=false;counts();window.scrollTo(0,0)}
+function leave(){window.memoList();lap();if(!view)saveLocal();session=null;$('taking').hidden=true;$('setup').hidden=false;counts();window.scrollTo(0,0)}
 function finish(){
  if(view)return
  lap();const missed=session.ids.filter(i=>session.ans[i]==null)
@@ -451,7 +538,7 @@ function finish(){
 }
 function draw(scroll=true){
  $('setup').hidden=true;$('taking').hidden=false
- const i=id(),q=window.cddText(items[i]),a=session.ans[i],closed=locked(),ids=session.ids,letters=selected?'กขคง':'ABCDE'
+ const i=id(),q=window.cddText(items[i]),a=session.ans[i],closed=locked(),ids=session.ids,letters=selected?'กขคงจ':'ABCDE'
  stamp=closed||document.hidden?0:now();tick()
  $('counter').textContent=(view?'คะแนน '+ids.filter(j=>session.ans[j]===items[j].answerIndex).length+'/'+ids.length+' · ':'')+'ข้อ '+(session.at+1)+'/'+ids.length
   
@@ -462,6 +549,10 @@ function draw(scroll=true){
  const b=node('button',k+1,color+(i===j?' current':''));b.onclick=()=>goto(k);$('map').append(b)})
  if(scroll&&ids.length>40&&$('map').children[session.at])$('map').scrollTop=Math.max(0,$('map').children[session.at].offsetTop-$('map').offsetTop-45)
  $('stem').textContent=q.prompt+(q.statements?.length?'\n\n'+q.statements.map((t,k)=>'กขคงจ'[k]+'. '+t).join('\n')+'\n\nเลือกชุดข้อความที่ถูกต้องครบทั้งหมด':'')
+ $('stem').querySelector('img')?.remove()
+ if(q.pic&&window.mixTutor?.pics?.[q.pic]){
+ const img=document.createElement('img');img.src='data:image/jpeg;base64,'+window.mixTutor.pics[q.pic];img.alt='ภาพประกอบโจทย์';img.style.cssText='display:block;width:100%;margin-top:10px';$('stem').append(img)
+ }
  $('conf').hidden=closed;$('confidenceLabel').textContent=['','เดา','ลังเล','มั่นใจ'][session.conf[i]||0]
  Array.from($('conf').children).slice(1).forEach((b,k)=>b.setAttribute('aria-pressed',String(session.conf[i]===k+1)))
  $('answers').replaceChildren()
@@ -476,7 +567,8 @@ function draw(scroll=true){
  const hist=prior(i)
  if(hist.length)$('why').append(node('p','ประวัติข้อนี้ · ถูก '+hist.filter(Boolean).length+' / '+hist.length+' ครั้งล่าสุด','dim'))
  if(selected){
-  $('why').append(node('p',q.topic+' · ข้อเดิม '+q.number+' · PDF หน้า '+q.page),node('b',labels[q.status]||'ตามเล่มเดิม'))
+  if(q.origin)$('why').append(node('small',q.source||q.origin))
+  $('why').append(node('p',q.topic+' · ข้อเดิม '+q.number+' · PDF หน้า '+q.page),node('b',labels[q.status]||(q.origin==='ชุดติว'?'ตามชุดติว':'ตามเล่มเดิม')))
   if(q.keyPage)$('why').append(node('p','ตารางเฉลย PDF หน้า '+q.keyPage))
   if(q.why)$('why').append(node('p',q.why))
   if(q.status==='checked'&&links[q.ref]){const a=node('a','ดูแหล่งข้อมูล');a.href=links[q.ref];a.target='_blank';a.rel='noopener';$('why').append(a)}
@@ -494,7 +586,7 @@ function draw(scroll=true){
 document.addEventListener('visibilitychange',()=>{if(!session||locked())return;if(document.hidden){lap();saveLocal()}else stamp=now()})
 window.addEventListener('pagehide',()=>{if(session&&!view){lap();saveLocal()}})
 for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(node('summary',name),node('p',body),node('p','จุดสับสน · '+trap,'warn'),node('small',ref));$('tips').append(t)}
-switchSet(location.hash==='#opinion'?2:1);setInterval(tick,500)
+switchSet(location.hash==='#mix'?3:location.hash==='#opinion'?2:1);setInterval(tick,500)
 </script><script>(()=>{
 const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคงจ'
 let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=true
@@ -506,12 +598,12 @@ function cache(v){return new Promise((resolve,reject)=>{let req=indexedDB.open('
 function load(d){
  if(!d||d.version!=='tutor8-v1'||![133,315].includes(d.items.length)||!d.items.every(q=>q.prompt&&[4,5].includes(q.options.length)&&(q.key===null||[0,1,2,3].includes(q.key))))throw Error()
  if(d.items.length===133 && (bank?.length===315||[...read().history,read().active].some(r=>r?.ids.some(i=>i>=133))))throw Error()
- data=d;bank=d.items;scope='';let count=bank.filter(q=>q.key!=null).length;msg.textContent='พร้อมฝึก '+bank.length+' ข้อ · เฉลยตามเอกสาร '+count+' · รอเฉลย '+(bank.length-count);home()
+ data=d;bank=d.items;window.mixTutor=d;if(selected===3&&!session) switchSet(3);scope='';let count=bank.filter(q=>q.key!=null).length;msg.textContent='พร้อมฝึก '+bank.length+' ข้อ · เฉลยตามเอกสาร '+count+' · รอเฉลย '+(bank.length-count);home()
 }
 $('import8').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());load(d);try{await cache(d)}catch{msg.textContent='เปิดได้ชั่วคราว เลือกไฟล์อีกครั้งเมื่อกลับมา'}}catch{msg.textContent='ตรวจสอบไฟล์ CDD-Tutor-315.json อีกครั้ง'}}
 function stats(r){let ok=0,count=0,done=0;for(let i of r.ids){if(r.a[i]!=null)done++;if(bank[i].key!=null){count++;if(r.a[i]===bank[i].key)ok++}}return 'ตอบ '+done+'/'+r.ids.length+(count?' · คะแนน '+ok+'/'+count:'')+(count<r.ids.length?' · รอเฉลย '+(r.ids.length-count):'')}
 function home(){
- document.body.classList.remove('playing');msg.textContent='พร้อมฝึก '+bank.length+' ข้อ · มีเฉลย '+bank.filter(q=>q.key!=null).length+' ข้อ'
+ window.memoList();document.body.classList.remove('playing');msg.textContent='พร้อมฝึก '+bank.length+' ข้อ · มีเฉลย '+bank.filter(q=>q.key!=null).length+' ข้อ'
  stamp=0;run=null;view=false;P.replaceChildren();$('import8').hidden=false
  let state=read()
  if(state.active)btn(P,'ทำต่อจากรอบที่พักไว้',()=>{run=state.active;show()})
