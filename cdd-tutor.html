@@ -340,8 +340,8 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json หรือ CDD-OPINION-62.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
 <section id="studyOnly" hidden><h2>รอตรวจ · ไม่คิดคะแนน</h2><select id="holding" onchange="browse(0)"></select><p id="waitCount"></p><div id="held"></div><nav><button id="older" onclick="browse(offset-10)">ก่อนหน้า</button><button id="later" onclick="browse(offset+10)">ถัดไป</button></nav></section><section id="config"><h2 id="titleSet"></h2><p id="overview" class="summary"></p><nav><select id="topic" aria-label="หัวข้อ" onchange="counts()"></select><select id="sizeSet" aria-label="จำนวนข้อ" onchange="counts()"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>50</option><option>100</option><option value="9999">ทั้งหมด</option></select></nav>
-<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label></nav><p class="dim">เป้าหมายต่อชุด · ใหม่ 60% · ผิดล่าสุด 30% · ทบทวนอื่น 10% เลี่ยงข้อจากรอบก่อนเมื่อมีข้ออื่นพอ และเติมจากกลุ่มที่เหลือจนครบ</p>
-<nav><button id="begin" class="main" onclick="start(false)"></button><button id="fix" onclick="start(true)">ฝึกข้อผิด</button><button id="resume" onclick="resumeQuiz()">ทำต่อ</button><button id="last" onclick="reviewLast()">ผลรอบล่าสุด</button></nav><small>สถิติชุดเสริมไม่รวมกับข้อสอบหลักและไม่ส่งขึ้น Firebase</small><div id="byTopic"></div></section>
+<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label></nav><p class="dim">สุ่มสมดุลเฉลี่ย · ใหม่ 60% · ผิดล่าสุด 25% · ลังเล 10% · อื่น ๆ 5% ลดโอกาสเจอข้อมั่นใจที่ไม่เคยผิด โดยเฉพาะเมื่อถูกครบ 5 ครั้ง เลี่ยงข้อรอบก่อนและเติมจากกลุ่มอื่นเมื่อข้อไม่พอ</p>
+<nav><button id="begin" class="main" onclick="start(false)"></button><button id="fix" onclick="start(true)">ฝึกข้อผิด</button><button id="unsureOnly" onclick="start('unsure')">ฝึกข้อลังเล</button><button id="resume" onclick="resumeQuiz()">ทำต่อ</button><button id="last" onclick="reviewLast()">ผลรอบล่าสุด</button></nav><small>สถิติชุดเสริมไม่รวมกับข้อสอบหลักและไม่ส่งขึ้น Firebase</small><div id="byTopic"></div></section>
 <details id="tips"><summary>อ่านสรุปบทเรียน</summary></details>
 </main>
 <section id="taking" hidden><div class="row"><b id="counter"></b><button id="pause" onclick="leave()">พักไว้</button></div><progress id="progress"></progress><div id="map"></div><div class="row"><small id="clock"></small><small id="confidenceLabel"></small></div><h2 id="stem"></h2>
@@ -366,24 +366,33 @@ function weight(h){
  for(const hit of h.slice(-12)){bad=.8*bad+(hit?0:1);total=.8*total+1}
  return .3+4*(bad+.55)/(total+1.3)
 }
-function weighted(ids,h){return ids.map(i=>[i,-Math.log(1-Math.random())/weight(h(i))]).sort((a,b)=>a[1]-b[1]).map(r=>r[0])}
-function balancedQuiz(ids,size,history,seen,previous,group){
+function weighted(ids,h,factor=()=>1){return ids.map(i=>[i,-Math.log(1-Math.random())/(weight(h(i))*factor(i))]).sort((a,b)=>a[1]-b[1]).map(r=>r[0])}
+function balancedQuiz(ids,size,history,seen,previous,group,record){
  const mix=a=>group?interleave(a,group):a
  const n=Math.min(size,ids.length)
  if(n===ids.length)return mixed(ids)
  const lastRound=new Set(previous||[])
- const bins=[[],[],[]],deferred=[[],[],[]]
+ const bins=[[],[],[],[]],deferred=[[],[],[],[]]
+ const discount=new Map()
  for(const i of ids){
- const group=!seen(i)?0:history(i).at(-1)===false?1:2
- ;(lastRound.has(i)?deferred:bins)[group].push(i)
+ const h=history(i),r=record(i)||{}
+ const kind=!seen(i)?0:h.at(-1)===false?1:r.confidence===2?2:3
+ if(kind===3&&r.confidence===3&&h.length&&!r.everWrong&&!h.includes(false))
+ discount.set(i,h.length>=5 ? .05 : .25)
+ ;(lastRound.has(i)?deferred:bins)[kind].push(i)
  }
  const picked=[]
  function take(groups){
- const fresh=mix(mixed(groups[0])),wrong=mix(weighted(groups[1],history)),other=mix(weighted(groups[2],history))
+ const fresh=mix(mixed(groups[0])),wrong=mix(weighted(groups[1],history))
+ const unsure=mix(weighted(groups[2],history)),other=mix(weighted(groups[3],history,i=>discount.get(i)??1))
  const add=(arr,k)=>picked.push(...arr.splice(0,Math.min(k,n-picked.length)))
- const first=Math.round(.6*n),review=Math.floor(.3*n+.5)
- add(fresh,first);add(wrong,review);add(other,n-first-review)
- add(fresh,n);add(other,n);add(wrong,n)
+ add(fresh,Math.round(.6*n))
+ const slots=n-picked.length
+ // Random rounding preserves the review ratios across short quizzes.
+ const offset=Math.random()
+ const w=Math.floor(slots*.625+offset),u=Math.floor(slots*.875+offset)-w
+ add(wrong,w);add(unsure,u);add(other,slots-w-u)
+ add(fresh,n);add(wrong,n);add(unsure,n);add(other,n)
  }
  take(bins)
  if(picked.length<n)take(deferred)
@@ -497,11 +506,15 @@ function browse(start){
  }
  $('older').disabled=!offset;$('later').disabled=offset+10>=list.length
 }
-function pool(wrong=false){return items.map((_,i)=>i).filter(i=>(!$('topic').value||items[i].topic===$('topic').value)&&(!wrong||state.records[i]?.ok===false))}
+function pool(wrong=false){return items.map((_,i)=>i).filter(i=>(!$('topic').value||items[i].topic===$('topic').value)&&(wrong==='unsure'?state.records[i]?.confidence===2:!wrong||state.records[i]?.ok===false))}
 function counts(){
  const ids=pool(),seen=ids.filter(i=>state.records[i]),bad=pool(true)
  $('overview').textContent='ทำแล้ว '+seen.length+'/'+ids.length+' · ยังไม่เคยทำ '+(ids.length-seen.length)+' · ล่าสุดถูก '+(seen.length-bad.length)+' · พลาด '+bad.length+' · มั่นใจแต่ผิด '+bad.filter(i=>state.records[i].confidence===3).length
- $('begin').textContent='เริ่ม '+Math.min(ids.length,+$('sizeSet').value)+' ข้อ';$('fix').hidden=!bad.length;$('resume').hidden=!state.active;$('last').hidden=!state.last
+ $('begin').textContent='เริ่ม '+Math.min(ids.length,+$('sizeSet').value)+' ข้อ';$('fix').hidden=!bad.length;
+ const uncertain=pool('unsure').length
+ $('unsureOnly').disabled=!uncertain
+ $('unsureOnly').textContent='ฝึกข้อลังเล · '+uncertain
+ $('resume').hidden=!state.active;$('last').hidden=!state.last
  $('byTopic').replaceChildren()
  for(const t of new Set(seen.map(i=>items[i].topic))){const a=seen.filter(i=>items[i].topic===t);$('byTopic').append(node('p',t+' · ถูก '+a.filter(i=>state.records[i].ok).length+'/'+a.length+' · เฉลี่ย '+Math.round(a.reduce((s,i)=>s+state.records[i].ms,0)/a.length/1000)+' วิ','dim'))}
 }
@@ -509,7 +522,7 @@ function start(wrong){
  if(items.some(q=>q.answerIndex==null))return
  const ids=pool(wrong);if(!ids.length||state.active&&!confirm('เริ่มใหม่แทนรอบที่พักไว้ในชุดนี้?'))return
  const count=+$('sizeSet').value
- let chosen=$('adaptive').checked?balancedQuiz(ids,count,prior,i=>!!state.records[i],state.last?.ids,selected===3?i=>items[i].origin:null):($('shuffle').checked?mixed(ids):ids).slice(0,count)
+ let chosen=$('adaptive').checked?balancedQuiz(ids,count,prior,i=>!!state.records[i],state.last?.ids,selected===3?i=>items[i].origin:null,i=>state.records[i]):($('shuffle').checked?mixed(ids):ids).slice(0,count)
  if(!$('shuffle').checked)chosen.sort((a,b)=>a-b)
  state.active={ids:chosen,at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};prepare(state.active,items,$('mixAnswers').checked);saveLocal();resumeQuiz()
 }
@@ -521,7 +534,8 @@ function lap(){if(!session||!stamp)return;const i=id();session.times[i]=(session
 function tick(){if(!session)return;$('clock').textContent='ข้อนี้ '+Math.floor(((session.times[id()]||0)+(stamp?now()-stamp:0))/1000)+' วิ · ตอบแล้ว '+Object.keys(session.ans).length+'/'+session.ids.length}
 function log(i){
  const hit=session.ans[i]===items[i].answerIndex
- state.records[i]={ok:hit,recent:prior(i).concat(hit).slice(-12),confidence:session.conf[i]||0,ms:session.times[i]||0}}
+ const past=prior(i)
+ state.records[i]={everWrong:!hit||!!state.records[i]?.everWrong||past.includes(false),ok:hit,recent:past.concat(hit).slice(-12),confidence:session.conf[i]||0,ms:session.times[i]||0}}
 function rate(k){if(locked())return;lap();session.conf[id()]=k;saveLocal();draw(false)}
 function pick(k){if(locked())return;lap();session.ans[id()]=k;if(!session.exam)log(id());saveLocal();draw(false)}
 function goto(i){if(i<0||i>=session.ids.length)return;lap();session.at=i;if(!view)saveLocal();draw()}
@@ -608,14 +622,17 @@ function home(){
  let state=read()
  if(state.active)btn(P,'ทำต่อจากรอบที่พักไว้',()=>{run=state.active;show()})
  let sel=el(P,'select','');sel.setAttribute('aria-label','ชุดติว')
- let sets={'':'รวมทุกชุด',new:'ยังไม่เคยส่ง',key:'เฉพาะข้อมีเฉลย',wait:'ฝึกโดยไม่คิดคะแนน',plan:'แผน 2570 ครบทุกด้าน',wrong:'แก้ข้อที่ผิดล่าสุด'}
+ let sets={'':'รวมทุกชุด',new:'ยังไม่เคยส่ง',key:'เฉพาะข้อมีเฉลย',wait:'ฝึกโดยไม่คิดคะแนน',plan:'แผน 2570 ครบทุกด้าน',wrong:'แก้ข้อที่ผิดล่าสุด',unsure:'ลังเลครั้งล่าสุด'}
  if(bank.length>133)Object.assign(sets,{added:'เพิ่มจาก 9 ไฟล์',unique:'เพิ่มใหม่ · ตัดข้อที่ตรงกับเล่มเดิมทุกคำ',four:'เฉพาะ 4 ตัวเลือก',five:'เฉพาะ 5 ตัวเลือก'})
  for(let t of new Set(bank.map(q=>q.topic)))sets[t]=t
- let last={},seen=new Set(),recent={}
- for(let r of state.history)for(let i of r.ids){if(r.a[i]==null)continue;seen.add(i);if(bank[i].key!=null){last[i]=r.a[i]===bank[i].key;recent[i]=[...(recent[i]||[]),last[i]].slice(-12)}}
+ let last={},seen=new Set(),recent={},ratings={}
+ for(let r of state.history)for(let i of r.ids){if(r.a[i]==null)continue;seen.add(i)
+ const rating=ratings[i]??={}
+ rating.confidence=r.conf?.[i]||0
+ if(bank[i].key!=null){last[i]=r.a[i]===bank[i].key;if(!last[i])rating.everWrong=true;recent[i]=[...(recent[i]||[]),last[i]].slice(-12)}}
  sets.flags='ปักธงทบทวน'
  let flags=JSON.parse(localStorage.getItem(k+'-flags')||'{}')
- let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='flags'&&flags[i]||t==='added'&&i>=133||t==='unique'&&i>=133&&!bank[i].repeat||t==='four'&&bank[i].options.length===4||t==='five'&&bank[i].options.length===5||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
+ let pool=t=>bank.map((q,i)=>i).filter(i=>!t||t==='flags'&&flags[i]||t==='added'&&i>=133||t==='unique'&&i>=133&&!bank[i].repeat||t==='four'&&bank[i].options.length===4||t==='five'&&bank[i].options.length===5||t==='new'&&!seen.has(i)||t==='wrong'&&last[i]===false||t==='unsure'&&ratings[i]?.confidence===2||t==='plan'&&bank[i].file===7||t==='key'&&bank[i].key!=null||t==='wait'&&bank[i].key==null||bank[i].topic===t)
  for(let t in sets)sel.add(new Option(sets[t]+' · '+pool(t).length,t))
  sel.value=scope;sel.onchange=()=>scope=sel.value
  let nav=el(P,'nav',''),num=el(nav,'select','');num.setAttribute('aria-label','จำนวนข้อ')
@@ -623,12 +640,12 @@ function home(){
  num.value=size;num.onchange=()=>size=+num.value
  function check(t,v,f){let b=el(nav,'label',''),c=el(b,'input','');c.type='checkbox';c.checked=v;c.onchange=()=>f(c.checked);b.append(t)}
  check('สลับช้อยส์',shuffle,v=>shuffle=v);check('สุ่มสมดุล',adaptive,v=>adaptive=v)
- el(P,'small','เป้าหมายต่อชุด · ใหม่ 60% · ผิดล่าสุด 30% · ทบทวนอื่น 10% เลี่ยงข้อจากรอบก่อนเมื่อมีข้ออื่นพอ และเติมจากกลุ่มที่เหลือจนครบ')
+ el(P,'small','สุ่มสมดุลเฉลี่ย · ใหม่ 60% · ผิดล่าสุด 25% · ลังเล 10% · อื่น ๆ 5% ลดโอกาสเจอข้อมั่นใจที่ไม่เคยผิด โดยเฉพาะเมื่อถูกครบ 5 ครั้ง เลี่ยงข้อรอบก่อนและเติมจากกลุ่มอื่นเมื่อข้อไม่พอ')
  el(P,'p','ทำครบแล้วกดส่งเพื่อดูเฉลยตามเอกสาร ข้อที่อ้างถึงตัวเลือกอื่นจะคงลำดับเดิม')
  btn(P,'เริ่มทำข้อสอบ',()=>{
  let ids=pool(scope);if(!ids.length)return alert('ยังไม่มีข้อในกลุ่มนี้')
  if(state.active&&!confirm('แทนที่รอบที่พักไว้?'))return
- ids=adaptive?balancedQuiz(ids,size,i=>recent[i]||[],i=>seen.has(i),state.history.at(-1)?.ids):mixed(ids).slice(0,size)
+ ids=adaptive?balancedQuiz(ids,size,i=>recent[i]||[],i=>seen.has(i),state.history.at(-1)?.ids,null,i=>ratings[i]):mixed(ids).slice(0,size)
  run={ids,a:{},orders:{},times:{},conf:{},at:0,name:sets[scope]}
  for(let i of ids){let seq=bank[i].options.map((_,j)=>j);run.orders[i]=shuffle&&!bank[i].lock?mixed(seq):seq}
  state.active=run;if(save(state))show()
