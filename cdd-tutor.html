@@ -332,12 +332,12 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <main id="setup"><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section id="packs">
 <small>พัฒนากร / คลังเอกสารติวส่วนตัว</small>
 <h2>สนามฝึกจากต้นฉบับ</h2>
-<p>เลือกไฟล์ CDD-Tutor-315.json ในเครื่อง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น</p>
+<p>โหลดชุดติว 315 ข้อจาก GitHub อัตโนมัติ หรือเลือกไฟล์ JSON สำรองจากเครื่องได้ ประวัติการฝึกยังเก็บในเบราว์เซอร์นี้</p>
 <input type="file" aria-label="นำเข้าชุดติว" accept=".json" id="import8">
 <p id="message8" role="status"></p><div id="panel8"></div>
 </section>
 <nav><button id="bookTab" onclick="switchSet(1)">4 ตัวเลือก · เล่มส่วนตัว</button><button id="opTab" onclick="switchSet(2)">OPINION · 62 ข้อ</button><button id="focusTab" onclick="switchSet(4)">ชุดไทย / CDD Focus · 15 ข้อ</button></nav>
-<section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>เลือกไฟล์ CDD-4.json หรือ CDD-OPINION-62.json ครั้งแรกในแต่ละเบราว์เซอร์ ข้อสอบและผลฝึกชุดเสริมเก็บในเครื่องนี้เท่านั้น</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">เอาไฟล์ออกจากเครื่อง</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
+<section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>โหลดคลังข้อสอบจาก GitHub อัตโนมัติ หรือเลือกไฟล์ JSON สำรองได้ ผลฝึกและโน้ตยังเก็บในเครื่องนี้</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">ใช้คลังจาก GitHub แทนไฟล์ที่นำเข้า</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
 <section id="studyOnly" hidden><h2>รอตรวจ · ไม่คิดคะแนน</h2><select id="holding" onchange="browse(0)"></select><p id="waitCount"></p><div id="held"></div><nav><button id="older" onclick="browse(offset-10)">ก่อนหน้า</button><button id="later" onclick="browse(offset+10)">ถัดไป</button></nav></section><section id="config"><h2 id="titleSet"></h2><p id="overview" class="summary"></p><nav><select id="topic" aria-label="หัวข้อ" onchange="counts()"></select><select id="sizeSet" aria-label="จำนวนข้อ" onchange="counts()"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>50</option><option>100</option><option value="9999">ทั้งหมด</option></select></nav>
 <nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label></nav><p class="dim">สุ่มสมดุลเฉลี่ย · ใหม่ 60% · ผิดล่าสุด 25% · ลังเล 10% · อื่น ๆ 5% ลดโอกาสเจอข้อมั่นใจที่ไม่เคยผิด โดยเฉพาะเมื่อถูกครบ 5 ครั้ง เลี่ยงข้อรอบก่อนและเติมจากกลุ่มอื่นเมื่อข้อไม่พอ</p>
@@ -429,10 +429,27 @@ function valid(p){
 const focusData={version:'focus2570-v1',items:[{"number":1,"prompt":"ชุดไทยได้รับการขึ้นทะเบียนโดย UNESCO ในเดือนธันวาคม 2569 ตามข้อใด","options":["เป็นมรดกประจำชาติที่ควรค่าแก่การอนุรักษ์","เป็นมรดกวัฒนธรรมที่จับต้องไม่ได้ของมนุษยชาติ","เป็นมรดกทางวัฒนธรรมที่จับต้องได้และมีความสำคัญต่อเศรษฐกิจ","เป็นมรดกด้านวัฒนธรรมที่งดงามอันสามารถสืบสานต่อยอดอย่างยั่งยืน"],"answerIndex":1,"why":"UNESCO รับรองชุดไทยในบัญชีตัวแทนมรดกวัฒนธรรมที่จับต้องไม่ได้ของมนุษยชาติ เมื่อ 2 ธันวาคม 2569 ครอบคลุมความรู้ งานช่างฝีมือ และวิถีปฏิบัติที่เกี่ยวข้อง ไม่ใช่การขึ้นทะเบียนผ้าไหมไทยโดยลำพัง","refs":["https://ich.unesco.org/en/RL/chud-thai-knowledge-craftsmanship-and-practices-of-the-thai-national-costume-02321","https://thailand.prd.go.th/en/content/category/detail/id/48/iid/565529"],"note":"แก้คำว่า “ผ้าไหมไทย” และ “มรดกโลก” ในโจทย์เดิมให้ตรงกับรายการที่รับรองจริง","page":1,"keyPage":0,"topic":"ชุดไทย · UNESCO","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":2,"prompt":"ข้อใดเป็นรายการที่ได้รับการรับรองการขึ้นทะเบียนมรดกภูมิปัญญาทางวัฒนธรรมในเดือนธันวาคม 2569","options":["ชุดไทยและผ้าไทย","ชุดประจำชาติไทย และผ้าไหมไทย 8 ประเภท","ชุดประจำชาติไทย และการแต่งกายในแบบไทยร่วมสมัย","ชุดไทย ความรู้ งานช่างฝีมือ และแนวปฏิบัติการแต่งกายชุดไทยประจำชาติ"],"answerIndex":3,"why":"รายการตามมติ 21.COM 7.B.27 ครอบคลุมชุดไทยและองค์ความรู้ ทักษะช่าง และการปฏิบัติที่เกี่ยวข้อง ชุดสตรี 8 แบบและเสื้อพระราชทานบุรุษ 3 แบบ เป็นส่วนสำคัญของการรับรอง","refs":["https://ich.unesco.org/en/RL/chud-thai-knowledge-craftsmanship-and-practices-of-the-thai-national-costume-02321","https://thailand.prd.go.th/en/content/category/detail/id/48/iid/565529"],"note":"","page":1,"keyPage":0,"topic":"ชุดไทย · UNESCO","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":3,"prompt":"ข้อใดไม่ใช่รายการมรดกวัฒนธรรมที่จับต้องไม่ได้ของไทยที่ได้รับการขึ้นทะเบียนโดย UNESCO (ณ ธันวาคม 2569)","options":["ผ้าลายไทย","สงกรานต์","นวดไทย","ต้มยำกุ้ง"],"answerIndex":0,"why":"บัญชีของ UNESCO ระบุรายการสงกรานต์ (2566) นวดไทย (2562) และต้มยำกุ้ง (2567) ส่วน “ผ้าลายไทย” ไม่ปรากฏเป็นรายการแยกภายใต้ชื่อนี้ แม้ชุดไทยจะได้รับการรับรองแล้ว","refs":["https://ich.unesco.org/en/state/thailand-TH","https://ich.unesco.org/en/RL/chud-thai-knowledge-craftsmanship-and-practices-of-the-thai-national-costume-02321"],"note":"","page":1,"keyPage":0,"topic":"ชุดไทย · UNESCO","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":4,"prompt":"ข้อใดไม่ใช่ชุดไทยพระราชนิยม 8 แบบ","options":["ชุดไทยอมรินทร์","ชุดไทยศิวาลัย","ชุดไทยนารีรัตน์","ชุดไทยจิตรลดา"],"answerIndex":2,"why":"ชุดไทยพระราชนิยมมี เรือนต้น จิตรลดา อมรินทร์ บรมพิมาน จักรี ดุสิต จักรพรรดิ และศิวาลัย ไม่มีแบบนารีรัตน์","refs":["https://foreign.prd.go.th/th/content/category/detail/id/2881/iid/571772","https://thailand.prd.go.th/en/content/category/detail/id/48/iid/565529"],"note":"","page":1,"keyPage":0,"topic":"ชุดไทย · UNESCO","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":5,"prompt":"ข้อใดไม่ใช่เสื้อพระราชทาน 3 แบบ","options":["เสื้อไทยพระราชทานแขนสั้น","เสื้อไทยพระราชทานแขนยาว","เสื้อไทยแขนยาวคาดเอว","เสื้อไทยพระราชทานลายกนก"],"answerIndex":3,"why":"แบ่งแบบตามลักษณะแขนและผ้าคาดเอว ได้แก่ แขนสั้น แขนยาว และแขนยาวมีผ้าคาดเอว ไม่ได้แบ่งเป็นแบบลายกนก","refs":["https://foreign.prd.go.th/th/content/category/detail/id/2881/iid/571772","https://thailand.prd.go.th/en/content/category/detail/id/48/iid/565529"],"note":"","page":2,"keyPage":0,"topic":"ชุดไทย · UNESCO","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":6,"prompt":"สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าสิริวัณณวรีฯ พระราชทานผ้าลายใดเป็นลายแรกในชุดผ้าลายพระราชทานที่เผยแพร่ผ่านกรมการพัฒนาชุมชน","options":["ผ้าขิดลายนารีรัตนราชกัญญา","ผ้าลายสิริวชิราภรณ์","ผ้าขิดลายสมเด็จ","ผ้ามัดหมี่ลายขอเจ้าฟ้าสิริวัณณวรีฯ"],"answerIndex":3,"why":"ลายปฐมฤกษ์คือผ้ามัดหมี่ลายขอเจ้าฟ้าสิริวัณณวรีฯ ในปี 2563 จำตัว S และสัญลักษณ์รัชกาลที่ 10 ส่วนลายนารีรัตนราชกัญญาและสิริวชิราภรณ์เกิดภายหลัง","refs":["https://samutprakan.cdd.go.th/th/content/page/index/id/422265","https://qsds.go.th/newqsscmdh/wp-content/uploads/sites/110/2021/05/laikor.pdf#page=4"],"note":"ต้นฉบับระบุว่าเคยออกสอบจริง แต่ยังไม่พบเอกสารข้อสอบราชการต้นฉบับยืนยัน","page":2,"keyPage":0,"topic":"ผ้าลายพระราชทาน","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":7,"prompt":"ข้อใดคือผ้าลายพระราชทานประจำปี พ.ศ. 2567","options":["ผ้าลายสิริวชิราภรณ์","ผ้าลายดอกรักราชกัญญา","ผ้าขิดลายนารีรัตนราชกัญญา","ผ้าขิดลายสมเด็จ"],"answerIndex":0,"why":"สิริวชิราภรณ์พระราชทานในโอกาสรัชกาลที่ 10 ทรงเจริญพระชนมพรรษา 6 รอบ ในปี 2567 ดอกรักราชกัญญาเป็นลายที่พระราชทานในปี 2566","refs":["https://phon.cdd.go.th/th/file/get/file/1062.2025043010cd928a821fae4299048c9bd076de7f103310.pdf#page=18","https://samutprakan.cdd.go.th/th/content/page/index/id/422265"],"note":"ต้นฉบับระบุว่าเคยออกสอบจริง แต่ยังไม่พบเอกสารข้อสอบราชการต้นฉบับยืนยัน","page":2,"keyPage":0,"topic":"ผ้าลายพระราชทาน","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":8,"prompt":"ข้อใดไม่ใช่ชื่อผ้าลายพระราชทานในชุดดังกล่าว","options":["ผ้ามัดหมี่ลายขอเจ้าฟ้าสิริวัณณวรีฯ","ผ้าขิดลายนารีรัตนราชกัญญา","ผ้าลายดอกรักราชกัญญา","ผ้าหม้อห้อมเมืองแพร่"],"answerIndex":3,"why":"สามตัวเลือกแรกเป็นชื่อลายที่เผยแพร่ในโครงการผ้าลายพระราชทาน ส่วนหม้อห้อมเมืองแพร่เป็นผ้าภูมิปัญญาพื้นถิ่น ไม่ใช่ชื่อแบบลายในชุดพระราชทานนี้","refs":["https://samutprakan.cdd.go.th/th/content/page/index/id/422265"],"note":"","page":2,"keyPage":0,"topic":"ผ้าลายพระราชทาน","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":9,"prompt":"ข้อใดไม่ใช่หนึ่งใน 4 ลายพระราชทานหลักของผ้าลายสิริวชิราภรณ์ ปี พ.ศ. 2567","options":["ลายวชิรภักดิ์","ลายขอเจ้าฟ้าสิริวัณณวรีฯ 2567","ลายหัวใจ","ลายดอกรักราชกัญญา"],"answerIndex":0,"why":"เอกสารกรมระบุ 4 ลายคือ ขอสิริกิติ์ ขอเจ้าฟ้าสิริวัณณวรีฯ 2567 หัวใจ และดอกรักราชกัญญา จึงไม่มีลายวชิรภักดิ์อยู่ในรายชื่อ 4 ลายหลัก","refs":["https://phon.cdd.go.th/th/file/get/file/1062.2025043010cd928a821fae4299048c9bd076de7f103310.pdf#page=18","https://samutprakan.cdd.go.th/th/content/page/index/id/422265"],"note":"ต้นฉบับระบุ 3 ลาย แก้เป็น 4 ลาย และแก้ชื่อตัวเลือก ง ให้ตรงกับชื่อทางการ","page":2,"keyPage":0,"topic":"ผ้าลายพระราชทาน","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":10,"prompt":"ข้อใดคือผ้าลายพระราชทานประจำปี พ.ศ. 2569","options":["ผ้าลายสิริวชิราภรณ์","ผ้าลายสิริราชพัสตราภรณ์","ผ้าลายบุปผาบรมราชินีนาถ","ผ้าขิดลายนารีรัตนราชกัญญา"],"answerIndex":2,"why":"บุปผาบรมราชินีนาถพระราชทานเมื่อ 20 กุมภาพันธ์ 2569 ที่มหาวิทยาลัยราชภัฏสุราษฎร์ธานี โดยต่อยอดจากดอกไม้พระนามาภิไธยของสมเด็จพระบรมราชชนนีพันปีหลวง อีกชุดที่เผยแพร่ร่วมกันในปีนี้คือ ลายขอสมเด็จฯ–เจ้าฟ้าฯ","refs":["https://pakkret.cdd.go.th/th/content/category/detail/id/8/iid/329571","https://buengkan.cdd.go.th/th/content/category/detail/id/74/iid/370926"],"note":"","page":2,"keyPage":0,"topic":"ผ้าลายพระราชทาน","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":11,"prompt":"ข้อใดไม่ใช่ CDD Focus ปีงบประมาณ พ.ศ. 2570","options":["OTOP One Stop Service","กข.คจ.","กองทุนผู้สูงวัยและกลุ่มเปราะบาง","โคก หนอง นา Next Step"],"answerIndex":2,"why":"กรมกำหนด 5 ด้าน ได้แก่ บริการ OTOP แบบจุดเดียว การยกระดับหมู่บ้าน กข.คจ. โคก หนอง นา จากแปลงเรียนรู้สู่ท่องเที่ยว การจัดเก็บ จปฐ. และกองทุนพัฒนาบทบาทสตรี จึงไม่มีกองทุนผู้สูงวัยและกลุ่มเปราะบางในรายการนี้","refs":["https://www3.cdd.go.th/th/content/category/detail/id/8/iid/440541","https://secr.cdd.go.th/file/get/file/111.20261204d0b731f6a46b3a34be752085e249b720124940.pdf#page=9"],"note":"","page":3,"keyPage":0,"topic":"CDD Focus 2570","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":12,"prompt":"CDD Focus ของกรมการพัฒนาชุมชนหมายถึงข้อใด","options":["เป็นชุดโครงการและกิจกรรมที่จะต้องทำร่วมกับชุมชนประจำปี","เป็นกรอบนโยบายที่ระบุเป้าหมาย ตัวชี้วัด และระบบติดตามประเมินผลภารกิจสำคัญ","เป็นโครงการใหม่ทางเทคโนโลยีดิจิทัลที่นำมาใช้ในการบริหารจัดการร่วมพื้นที่ชุมชน","เป็นโครงการหรือกิจกรรมที่ต้องทำให้บรรลุเป้าหมายตามที่วางไว้ประจำปีงบประมาณ"],"answerIndex":1,"why":"CDD Focus เป็นเครื่องมือกำหนดทิศทางร่วม ผลลัพธ์ ตัวชี้วัดและการติดตามภารกิจของกรม เพื่อให้บรรลุผลในพื้นที่ จึงเป็นกรอบการขับเคลื่อนงานในภาพรวม","refs":["https://www3.cdd.go.th/th/content/category/detail/id/8/iid/440541","https://secr.cdd.go.th/file/get/file/111.20261204d0b731f6a46b3a34be752085e249b720124940.pdf#page=9"],"note":"","page":3,"keyPage":0,"topic":"CDD Focus 2570","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":13,"prompt":"TIS ที่กรมการพัฒนาชุมชนนำมาใช้ในปีงบประมาณ พ.ศ. 2570 คือข้อใด","options":["ระบบสารสนเทศเพื่อการวิเคราะห์ข้อมูลชุมชน","ระบบการลงข้อมูลโครงการและกิจกรรมของชุมชน","ระบบตรวจสอบการทุจริตในการดำเนินโครงการกิจกรรม","ระบบตรวจสอบความถูกต้องของ จปฐ. และข้อมูลชุมชนแบบดิจิทัล"],"answerIndex":0,"why":"TIS ย่อจาก Tambon Information System ใช้เชื่อมโยงข้อมูลระดับตำบล เช่น จปฐ. กชช. 2ค และทุนชุมชน เพื่อวิเคราะห์ศักยภาพและวางแผนพัฒนา มีการอบรมใช้งานตั้งแต่ปี 2568 และใช้ต่อในปีงบ 2570","refs":["https://itcenter.cdd.go.th/th/content/category/detail/id/47/iid/290780","https://angthong.cdd.go.th/th/content/category/detail/id/8/iid/437469","https://live.cdd.go.th/"],"note":"","page":3,"keyPage":0,"topic":"CDD Focus 2570","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":14,"prompt":"ข้อใดเป็นประเด็นภารกิจสำคัญลำดับที่ 1 ตามรายการ CDD Focus ปีงบประมาณ พ.ศ. 2570 ที่ขับเคลื่อนในระยะเวลา 10 เดือน","options":["Digital platform ของ จปฐ.","เกษตรทฤษฎีใหม่","OTOP One Stop Service","การส่งเสริมผ้าไทยสู่สากล"],"answerIndex":2,"why":"รายการลำดับที่ 1 คือการยกระดับการให้บริการผู้ผลิตและผู้ประกอบการ OTOP แบบจุดเดียว รอบดำเนินงาน 10 เดือนตั้งแต่ พฤศจิกายน 2569 ถึง สิงหาคม 2570 ลำดับรายการไม่จำเป็นต้องหมายถึงความสำคัญที่สูงกว่าประเด็นอื่น","refs":["https://www3.cdd.go.th/th/content/category/detail/id/8/iid/440541","https://secr.cdd.go.th/file/get/file/111.20261204d0b731f6a46b3a34be752085e249b720124940.pdf#page=9"],"note":"ปรับจาก “หลักแรกสุด” เป็น “ลำดับที่ 1 ตามรายการ” ให้ชัดเจน","page":3,"keyPage":0,"topic":"CDD Focus 2570","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"},{"number":15,"prompt":"มุ่งเน้นการเบิกจ่ายงบประมาณตามเป้าหมาย การขับเคลื่อนกลุ่มอาชีพ และการบริหารจัดการลูกหนี้อย่างมีประสิทธิภาพ เป็นการขับเคลื่อน CDD Focus ด้านใด","options":["ยกระดับผู้ผลิต OTOP","ยกระดับหมู่บ้านโครงการแก้ความยากจน","บริหารการจัดเก็บ จปฐ.","บริหารจัดการกองทุนพัฒนาบทบาทสตรี"],"answerIndex":3,"why":"ตรงกับตัวชี้วัดของภารกิจด้านกองทุนพัฒนาบทบาทสตรี ซึ่งอยู่ในรายการลำดับที่ 5 โดยให้ความสำคัญกับเงินกองทุน กลุ่มอาชีพ และการดูแลลูกหนี้","refs":["https://www3.cdd.go.th/th/content/category/detail/id/8/iid/440541","https://secr.cdd.go.th/file/get/file/111.20261204d0b731f6a46b3a34be752085e249b720124940.pdf#page=9"],"note":"","page":3,"keyPage":0,"topic":"CDD Focus 2570","status":"checked","source":"ชุดภาพข้อสอบ 27 ธ.ค. 2569 · ตรวจเฉลยจากแหล่งทางการ","file":"focus2570-v1"}]}
 const focusName='ชุดไทย / CDD Focus 2570'
 const bookKey=n=>n===2?'opinion62':'questions'
+const hostedPacks={}
+const localPack=n=>readLocal(bookKey(n))
+function activePack(n){
+ const local=localPack(n)
+ return valid(local)?local:hostedPacks[n]
+}
+async function fetchBank(path){
+ const r=await fetch('./'+path)
+ if(!r.ok)throw Error('โหลดคลังไม่สำเร็จ')
+ return r.json()
+}
+async function loadHostedPacks(){
+ await Promise.all([[1,'CDD-4.json'],[2,'CDD-OPINION-62.json']].map(async([n,path])=>{
+  try{const p=await fetchBank(path);if(valid(p))hostedPacks[n]=p}catch{}
+ }))
+ if(!session&&selected!==4)switchSet(selected)
+}
 $('loadPack').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1800000)throw Error();const p=JSON.parse(await f.text());if(!valid(p))throw Error();const n=p.version==='opinion-62-v1'?2:1;$('hint').textContent='';write(bookKey(n),p);switchSet(n,p)}catch{$('hint').textContent='ไฟล์ไม่ตรงรูปแบบ กรุณาเลือก CDD-4.json หรือ CDD-OPINION-62.json'}finally{e.target.value=''}}
-function forgetPack(){if(confirm('เอาไฟล์ออกจากเบราว์เซอร์นี้? คะแนนยังคงอยู่สำหรับไฟล์เดิม')){localStorage.removeItem(key+bookKey(selected));switchSet(selected)}}
-function combinedBank(includeFocus=true){
- const sources=[['เล่มส่วนตัว',readLocal('questions')],['OPINION',readLocal('opinion62')],['ชุดติว',window.mixTutor]]
+function forgetPack(){if(confirm('ใช้คลังจาก GitHub แทนไฟล์ที่นำเข้าเอง? คะแนนเดิมยังคงเก็บไว้')){localStorage.removeItem(key+bookKey(selected));switchSet(selected)}}
+function combinedBank(includeFocus=true,packs=[activePack(1),activePack(2),window.mixTutor]){
+ const sources=[['เล่มส่วนตัว',packs[0]],['OPINION',packs[1]],['ชุดติว',packs[2]]]
  if(includeFocus)sources.push([focusName,focusData])
  const used=new Set(),all=[]
  for(const [title,pack] of sources){
@@ -461,11 +478,11 @@ function interleave(arr,group){
 function switchSet(n,pack){
  $('mixTab').setAttribute('aria-pressed',String(n===3))
  selected=n
- const cached=pack||readLocal(bookKey(n))
+ const cached=pack||activePack(n)
  personal=n===3?{items:combinedBank()}:n===4?focusData:valid(cached)?cached:null
  $('opTab').setAttribute('aria-pressed',String(n===2));$('focusTab').setAttribute('aria-pressed',String(n===4))
- $('privateBox').hidden=!n||n===3||n===4;$('forget').hidden=!personal||n===4
- $('privateStatus').textContent=personal?'นำเข้าแล้ว '+personal.items.length+' ข้อ · '+new Set(personal.items.map(q=>q.topic)).size+' หัวข้อ'+(personal.items.length===100?' · ไฟล์เก่า เลือก CDD-4.json เพื่อเปิดชุดขยาย':''):'ยังไม่ได้เลือกไฟล์'
+ $('privateBox').hidden=!n||n===3||n===4;$('forget').hidden=n===3||n===4||!valid(localPack(n))
+ $('privateStatus').textContent=personal?(valid(localPack(n))?'ไฟล์ในเครื่อง · ':'โหลดจาก GitHub · ')+personal.items.length+' ข้อ · '+new Set(personal.items.map(q=>q.topic)).size+' หัวข้อ'+(personal.items.length===100?' · ไฟล์เก่า กดใช้คลังจาก GitHub เพื่อเปิดชุดขยาย':''):'กำลังโหลดคลัง หรือเลือกไฟล์ JSON จากเครื่อง'
  $('bookTab').setAttribute('aria-pressed',String(n===1))
  $('scope').replaceChildren()
  const choices=n===3?[['mixed','คละทุกชุด · '+personal.items.length+' ข้อ']]:n===4?[['focus2570',focusName+' · 15 ข้อ']]:n===2?[['opinion62','OPINION · ชุดที่ 1 · 62 ข้อ']]:personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
@@ -479,11 +496,37 @@ function changeScope(){
  const source=personal?.items||[]
  items=v==='mixed'?source:source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):(v==='opinion62'||v==='legacy'||v==='focus2570')?true:q.status===v)
  storageId=v==='mixed'?mixedStorageId(items):v==='legacy'?1:!selected?0:'pack2-'+v
- // New questions are appended, so the old indexes, answer orders and saved rounds remain valid.
+ // Uploading additional banks must not erase prior mixed practice. Keep old keys intact.
  if(v==='mixed'&&!readLocal(storageId)){
-  const oldItems=combinedBank(false),oldKey=mixedStorageId(oldItems)
-  const oldState=oldKey!==storageId&&readLocal(oldKey)
-  if(oldState&&oldItems.every((q,i)=>window.noteID(q)===window.noteID(items[i])&&q.answerIndex===items[i].answerIndex))write(storageId,oldState)
+  const current=[activePack(1),activePack(2),window.mixTutor],identity=q=>window.noteID(q)+'|'+q.answerIndex
+  const indexes=new Map(items.map((q,i)=>[identity(q),i]))
+  const choices=[]
+  for(const tutor of [current[2],current[2]?.items.length===315?{...current[2],items:current[2].items.slice(0,133)}:null]){
+   for(let mask=0;mask<16;mask++){
+    const oldItems=combinedBank(!!(mask&8),[mask&1?current[0]:null,mask&2?current[1]:null,mask&4?tutor:null])
+    if(!oldItems.length)continue
+    const oldKey=mixedStorageId(oldItems)
+    if(oldKey===storageId)continue
+    const oldState=readLocal(oldKey)
+    if(!oldState)continue
+    const map=oldItems.map(q=>indexes.get(identity(q)))
+    if(map.some(i=>i==null))continue
+    choices.push({oldState,map})
+   }
+  }
+  choices.sort((a,b)=>Number(!!b.oldState.active)-Number(!!a.oldState.active)||Object.keys(b.oldState.records||{}).length-Object.keys(a.oldState.records||{}).length)
+  if(choices.length){
+   const {oldState,map}=choices[0]
+   const remap=obj=>Object.fromEntries(Object.entries(obj||{}).filter(([i])=>map[i]!=null).map(([i,val])=>[map[i],val]))
+   const migrated={...oldState,records:remap(oldState.records)}
+   for(const k of ['last','active'])if(oldState[k]){
+    const r=oldState[k]
+    if(!r.ids.every(i=>map[i]!=null)){delete migrated[k];continue}
+    migrated[k]={...r,ids:r.ids.map(i=>map[i])}
+    for(const p of ['ans','conf','times','orders'])if(r[p])migrated[k][p]=remap(r[p])
+   }
+   write(storageId,migrated)
+  }
  }
  state=readLocal(storageId)||{records:{}}
  $('config').hidden=!items.length||v==='pending';$('studyOnly').hidden=v!=='pending'
@@ -612,7 +655,7 @@ function draw(scroll=true){
 document.addEventListener('visibilitychange',()=>{if(!session||locked())return;if(document.hidden){lap();saveLocal()}else stamp=now()})
 window.addEventListener('pagehide',()=>{if(session&&!view){lap();saveLocal()}})
 for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(node('summary',name),node('p',body),node('p','จุดสับสน · '+trap,'warn'),node('small',ref));$('tips').append(t)}
-switchSet(location.hash==='#mix'?3:location.hash==='#focus'?4:location.hash==='#opinion'?2:1);setInterval(tick,500)
+switchSet(location.hash==='#mix'?3:location.hash==='#focus'?4:location.hash==='#opinion'?2:1);setInterval(tick,500);loadHostedPacks()
 </script><script>(()=>{
 const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคงจ'
 let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=true
@@ -749,6 +792,18 @@ function show(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){lap();sync()}else if(run&&!view)stamp=Date.now()})
 window.addEventListener('pagehide',()=>{lap();sync()})
-if(window.localTutorPack)load(window.localTutorPack)
-else cache().then(d=>{if(d&&!bank)load(d)}).catch(()=>{})
+async function initTutor(){
+ if(window.localTutorPack){load(window.localTutorPack);return}
+ msg.textContent='กำลังโหลดชุดติวจาก GitHub…'
+ // Restore previous cached packs where possible, but use the complete pack on new devices.
+ try{const d=await cache();if(d&&!bank)load(d)}catch{}
+ if(bank?.length===315)return
+ try{
+  const d=await fetchBank('CDD-Tutor-315.json')
+  if(run||bank?.length===315)return
+  load(d)
+  try{await cache(d)}catch{}
+ }catch{if(!bank)msg.textContent='ยังโหลดชุดติวไม่ได้ กรุณารีเฟรชหรือเลือกไฟล์ CDD-Tutor-315.json'}
+}
+initTutor()
 })()</script></body></html>
