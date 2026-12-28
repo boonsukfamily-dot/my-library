@@ -340,7 +340,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <section id="privateBox" hidden><h2>แบบทดสอบจากเล่มที่ซื้อ</h2><p>โหลดคลังข้อสอบจาก GitHub อัตโนมัติ หรือเลือกไฟล์ JSON สำรองได้ ผลฝึกและโน้ตยังเก็บในเครื่องนี้</p><input type="file" id="loadPack" accept=".json"><p id="privateStatus"></p><button id="forget" onclick="forgetPack()">ใช้คลังจาก GitHub แทนไฟล์ที่นำเข้า</button><p class="warn">แยกเฉลยตามเล่ม คำวิเคราะห์ และข้อรอตรวจออกจากกัน ข้อที่อิงข้อมูลตามปีควรเปิดต้นฉบับเทียบก่อนจำ</p></section>
 <section id="which"><label>เลือกชุด <select id="scope" onchange="changeScope()"></select></label><p id="detail" class="dim"></p></section>
 <section id="studyOnly" hidden><h2>รอตรวจ · ไม่คิดคะแนน</h2><select id="holding" onchange="browse(0)"></select><p id="waitCount"></p><div id="held"></div><nav><button id="older" onclick="browse(offset-10)">ก่อนหน้า</button><button id="later" onclick="browse(offset+10)">ถัดไป</button></nav></section><section id="config"><h2 id="titleSet"></h2><p id="overview" class="summary"></p><nav><select id="topic" aria-label="หัวข้อ" onchange="counts()"></select><select id="sizeSet" aria-label="จำนวนข้อ" onchange="counts()"><option>5</option><option>10</option><option selected>20</option><option>40</option><option>50</option><option>100</option><option value="9999">ทั้งหมด</option></select></nav>
-<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label></nav><p class="dim">สุ่มสมดุลเฉลี่ย · ใหม่ 60% · ผิดล่าสุด 25% · ลังเล 10% · อื่น ๆ 5% ลดโอกาสเจอข้อมั่นใจที่ไม่เคยผิด โดยเฉพาะเมื่อถูกครบ 5 ครั้ง เลี่ยงข้อรอบก่อนและเติมจากกลุ่มอื่นเมื่อข้อไม่พอ</p>
+<nav><select id="modeSet" aria-label="รูปแบบ"><option value="practice">ฝึก · เฉลยทันที</option><option value="exam">สอบ · เฉลยหลังส่ง</option></select><label><input type="checkbox" id="shuffle" checked> สุ่มลำดับข้อ</label></nav><nav><label><input type="checkbox" id="mixAnswers" checked> สลับช้อยส์</label><label><input type="checkbox" id="adaptive" checked> สุ่มสมดุล</label><label><input type="checkbox" id="autoNextSet"> ไปข้อถัดไปอัตโนมัติ</label></nav><p class="dim" id="autoNextHint"></p><p class="dim">สุ่มสมดุลเฉลี่ย · ใหม่ 60% · ผิดล่าสุด 25% · ลังเล 10% · อื่น ๆ 5% ลดโอกาสเจอข้อมั่นใจที่ไม่เคยผิด โดยเฉพาะเมื่อถูกครบ 5 ครั้ง เลี่ยงข้อรอบก่อนและเติมจากกลุ่มอื่นเมื่อข้อไม่พอ</p>
 <nav><button id="begin" class="main" onclick="start(false)"></button><button id="fix" onclick="start(true)">ฝึกข้อผิด</button><button id="unsureOnly" onclick="start('unsure')">ฝึกข้อลังเล</button><button id="resume" onclick="resumeQuiz()">ทำต่อ</button><button id="last" onclick="reviewLast()">ผลรอบล่าสุด</button></nav><small>สถิติชุดเสริมไม่รวมกับข้อสอบหลักและไม่ส่งขึ้น Firebase</small><div id="byTopic"></div></section>
 <details id="tips"><summary>อ่านสรุปบทเรียน</summary></details>
 </main>
@@ -355,6 +355,17 @@ function node(tag,t,cls=''){const n=document.createElement(tag);n.textContent=t;
 function readLocal(k){try{return JSON.parse(localStorage.getItem(key+k))}catch{return null}}
 function write(k,v){try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{$('hint').textContent='บันทึกในเครื่องไม่สำเร็จ อย่าเพิ่งปิดหน้า';return false}}
 
+function autoAdvanceEnabled(mode){const saved=readLocal('auto-next-'+mode);return typeof saved==='boolean'?saved:mode==='exam'}
+function refreshAutoAdvance(){
+ const mode=$('modeSet').value,enabled=autoAdvanceEnabled(mode)
+ $('autoNextSet').checked=enabled
+ $('autoNextHint').textContent=enabled?'เลือกความมั่นใจก่อนตอบ · เลือกช้อยส์แล้วไปข้อถัดไป · ข้อสุดท้ายกดส่งเอง':mode==='practice'?'อ่านเฉลยก่อนกดถัดไป (เปิดอัตโนมัติได้หากต้องการข้ามเฉลยระหว่างฝึก)':'เลือกช้อยส์แล้วกดถัดไปเอง'
+ const tutor=$('autoNextTutor');if(tutor)tutor.checked=autoAdvanceEnabled('exam')
+}
+function setAutoAdvance(mode,enabled){write('auto-next-'+mode,enabled);refreshAutoAdvance()}
+$('modeSet').addEventListener('change',refreshAutoAdvance)
+$('autoNextSet').addEventListener('change',()=>setAutoAdvance($('modeSet').value,$('autoNextSet').checked))
+refreshAutoAdvance()
 function mixed(a){
  a=a.slice()
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -419,7 +430,7 @@ function prepare(s,bank,enabled){
  }
 }
 function prior(i){const r=state.records[i];return r?.recent||(r?[r.ok]:[])}
-function saveLocal(){write(storageId,state)}
+function saveLocal(){return write(storageId,state)}
 let storageId=0,offset=0,waiting=[]
 const labels={analysis:'คำวิเคราะห์เพิ่มเติม',checked:'เทียบแหล่งทางการ',book:'เฉลยตามเล่ม',pending:'รอตรวจ'}
 const links=['https://otop.cdd.go.th/products','https://namon.cdd.go.th/th/content/category/detail/id/213/iid/199955','https://www.tpmap.in.th/about_en']
@@ -590,7 +601,14 @@ function log(i){
  const past=prior(i)
  state.records[i]={everWrong:!hit||!!state.records[i]?.everWrong||past.includes(false),ok:hit,recent:past.concat(hit).slice(-12),confidence:session.conf[i]||0,ms:session.times[i]||0}}
 function rate(k){if(locked())return;lap();session.conf[id()]=k;saveLocal();draw(false)}
-function pick(k){if(locked())return;lap();session.ans[id()]=k;if(!session.exam)log(id());saveLocal();draw(false)}
+function pick(k){
+ if(locked())return
+ lap();session.ans[id()]=k;if(!session.exam)log(id())
+ const at=session.at,advance=autoAdvanceEnabled(session.exam?'exam':'practice')&&at+1<session.ids.length
+ if(advance)session.at=at+1
+ if(!saveLocal()){session.at=at;draw(false);return}
+ draw(advance)
+}
 function goto(i){if(i<0||i>=session.ids.length)return;lap();session.at=i;if(!view)saveLocal();draw()}
 function move(d){goto(session.at+d)}
 function leave(){window.memoList();lap();if(!view)saveLocal();session=null;$('taking').hidden=true;$('setup').hidden=false;counts();window.scrollTo(0,0)}
@@ -695,6 +713,7 @@ function home(){
  num.value=size;num.onchange=()=>size=+num.value
  function check(t,v,f){let b=el(nav,'label',''),c=el(b,'input','');c.type='checkbox';c.checked=v;c.onchange=()=>f(c.checked);b.append(t)}
  check('สลับช้อยส์',shuffle,v=>shuffle=v);check('สุ่มสมดุล',adaptive,v=>adaptive=v)
+ let al=el(nav,'label',''),ac=el(al,'input','');ac.type='checkbox';ac.id='autoNextTutor';ac.checked=autoAdvanceEnabled('exam');ac.onchange=()=>setAutoAdvance('exam',ac.checked);al.append('ไปข้อถัดไปอัตโนมัติ')
  el(P,'small','สุ่มสมดุลเฉลี่ย · ใหม่ 60% · ผิดล่าสุด 25% · ลังเล 10% · อื่น ๆ 5% ลดโอกาสเจอข้อมั่นใจที่ไม่เคยผิด โดยเฉพาะเมื่อถูกครบ 5 ครั้ง เลี่ยงข้อรอบก่อนและเติมจากกลุ่มอื่นเมื่อข้อไม่พอ')
  el(P,'p','ทำครบแล้วกดส่งเพื่อดูเฉลยตามเอกสาร ข้อที่อ้างถึงตัวเลือกอื่นจะคงลำดับเดิม')
  btn(P,'เริ่มทำข้อสอบ',()=>{
@@ -719,7 +738,7 @@ function home(){
  for(let r of state.history.slice().reverse())btn(el(h,'p',''),new Date(r.date).toLocaleString('th-TH')+' · '+r.name+' · '+stats(r),()=>{run=r;view=true;show()})
 }
 function lap(){if(stamp&&run&&!view){let i=run.ids[run.at];run.times[i]=(run.times[i]||0)+Date.now()-stamp;stamp=0}}
-function sync(){if(!view&&run){let s=read();s.active=run;save(s)}}
+function sync(){if(!view&&run){let s=read();s.active=run;return save(s)}return true}
 function pic(p,id){let img=el(p,'img','');img.style.width='100%';img.alt='เอกสารประกอบ';img.src='data:image/jpeg;base64,'+data.pics[id]}
 function show(){
  const entering=!document.body.classList.contains('playing');if(entering)window.scrollTo(0,0)
@@ -745,8 +764,16 @@ function show(){
  });flag.className='flag8'+(marks[i]?' marked':'');flag.setAttribute('aria-pressed',String(!!marks[i]))
  if(q.pic)pic(card,q.pic)
  el(card,'h3',q.prompt)
+ if(!view){let c=el(card,'nav','');el(c,'small',autoAdvanceEnabled('exam')?'ความมั่นใจ (เลือกก่อนตอบ)':'ความมั่นใจ');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,v,()=>{lap();run.conf[i]=j+1;sync();show()}).setAttribute('aria-pressed',String(run.conf[i]===j+1)))}
  run.orders[i].forEach((v,j)=>{
- let b=btn(card,'',()=>{if(!view){lap();run.a[i]=a===v?null:v;sync();show()}})
+ let b=btn(card,'',()=>{
+ if(view||run.ids[run.at]!==i)return
+ lap();run.a[i]=a===v?null:v
+ const at=run.at,advance=run.a[i]!=null&&autoAdvanceEnabled('exam')&&at+1<run.ids.length
+ if(advance)run.at=at+1
+ if(sync()===false){run.at=at;return}
+ show();if(advance)window.scrollTo(0,0)
+ })
  let result=view&&q.key===v?'yes':view&&q.key!=null&&a===v?'no':a===v?'chosen':''
  b.className='choice8 '+result;b.disabled=view;b.setAttribute('aria-pressed',String(a===v))
  el(b,'i',L[j]);el(b,'span',q.options[v])
@@ -764,7 +791,7 @@ function show(){
  window.cddEdit(why,bank[i],q,run.orders[i],L,show)
  if(q.repeat)el(why,'small','ตรงกับข้อในหนังสือเล่มเดิม หน้า '+q.repeat)
  if(q.file===8){let d=el(card,'details','');el(d,'summary','ดูหน้าโจทย์และสรุปพัสดุต้นฉบับ');d.ontoggle=()=>{if(d.open&&d.children.length===1)for(let x of [q.page,1,2,3,4])pic(d,'8-'+x)}}
- }else{let c=el(card,'nav','');el(c,'small','ความมั่นใจ');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,v,()=>{lap();run.conf[i]=j+1;sync();show()}).setAttribute('aria-pressed',String(run.conf[i]===j+1)))}
+ }
  let tray=el(P,'div','');tray.className='tray8'
  let grid=el(tray,'div','');grid.className='grid8'
  run.ids.forEach((v,j)=>{
