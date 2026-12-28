@@ -198,7 +198,7 @@ async function persist(r){
  try{await dbio(r)}catch{try{if(localStorage.getItem(prefix+r.id))return}catch{}alert('บันทึกประวัติรอบนี้ไม่ได้ โปรดตรวจพื้นที่ว่าง');return}
  try{localStorage.removeItem(prefix+r.id)}catch{}
 }
-window.showRoundScore=(host,name,ids,answers,key,jump,exit)=>{
+window.showRoundScore=(host,name,ids,answers,key,jump,exit,summary)=>{
  const rated=ids.filter(i=>key(i)!=null),total=rated.length,ok=rated.filter(i=>answers[i]===key(i)).length
  const blank=rated.filter(i=>answers[i]==null).length,first=ids.findIndex(i=>key(i)!=null&&answers[i]!=null&&answers[i]!==key(i))
  const d=document.createElement('dialog')
@@ -208,6 +208,7 @@ window.showRoundScore=(host,name,ids,answers,key,jump,exit)=>{
  d.querySelector('strong').textContent=total?Math.round(ok*100/total)+'%':'รอเฉลย'
  d.querySelector('.scoreCard div').textContent=total?'ตอบถูก '+ok+' จาก '+total+' ข้อที่คิดคะแนน':'ยังไม่คิดคะแนนรอบนี้'
  d.querySelector('p').textContent='ผิด '+(total-ok-blank)+' · เว้นในข้อที่คิดคะแนน '+blank+' · รอเฉลย '+(ids.length-total)
+ if(summary){const p=document.createElement('p');p.textContent=summary;d.querySelector('p').after(p)}
  const [close,review,wrong,history]=d.querySelectorAll('button')
  close.onclick=()=>d.close()
  review.textContent=total?'ทบทวนคำตอบและเฉลย':'ทบทวนคำตอบ'
@@ -329,7 +330,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <a href="./cdd.html">← หลักสูตรพัฒนากร</a>
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
-<main id="setup"><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section id="packs">
+<main id="setup"><section id="recallBox"><label style="font-weight:bold;color:#ffab61"><input type="checkbox" id="recallOn"> Active Recall · นึกก่อนเปิดช้อยส์</label><p class="dim">ใช้กับรอบใหม่ทุกชุด · ลองตอบในใจก่อนเปิดตัวเลือก ถ้าโจทย์ต้องดูช้อยส์ ให้เลือก “ต้องดูตัวเลือก”</p><p id="recallStats" aria-live="polite"></p><button id="dueBtn" class="main">ทบทวนข้อที่ถึงกำหนด</button><small id="dueNote"></small></section><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section id="packs">
 <small>พัฒนากร / คลังเอกสารติวส่วนตัว</small>
 <h2>สนามฝึกจากต้นฉบับ</h2>
 <p>โหลดชุดติว 315 ข้อจาก GitHub อัตโนมัติ หรือเลือกไฟล์ JSON สำรองจากเครื่องได้ ประวัติการฝึกยังเก็บในเบราว์เซอร์นี้</p>
@@ -346,7 +347,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 </main>
 <section id="taking" hidden><div class="row"><b id="counter"></b><button id="pause" onclick="leave()">พักไว้</button></div><progress id="progress"></progress><div id="map"></div><div class="row"><small id="clock"></small><small id="confidenceLabel"></small></div><h2 id="stem"></h2>
 <nav id="conf"><small>ความมั่นใจ</small><button onclick="rate(1)">เดา</button><button onclick="rate(2)">ลังเล</button><button onclick="rate(3)">มั่นใจ</button></nav>
-<div id="answers"></div><div id="why" hidden></div><nav><button id="prev" onclick="move(-1)">← ก่อนหน้า</button><button id="next" onclick="move(1)">ถัดไป →</button><button id="submit" class="main" onclick="finish()">ส่งคำตอบ</button></nav></section>
+<div id="recallGate"></div><div id="answers"></div><div id="why" hidden></div><nav><button id="prev" onclick="move(-1)">← ก่อนหน้า</button><button id="next" onclick="move(1)">ถัดไป →</button><button id="submit" class="main" onclick="finish()">ส่งคำตอบ</button></nav></section>
 <script>
 const lessons=[["บัตรคำและการฟังคนที่ไม่ค่อยพูด","EP 39 · PDF 387","เมื่อคนไม่กล้าแย้งประธาน ให้แต่ละคนคิดและเขียนคำตอบก่อนเห็นความเห็นกลุ่ม แยกบัตรตามประเด็นแล้วให้เจ้าของความคิดตรวจความหมาย คนเขียนไม่ได้อาจบอกผู้ช่วยเป็นการส่วนตัว","จำนวนบัตรเป็นจำนวนความคิด คนหนึ่งเขียนได้หลายใบ จึงใช้แทนจำนวนคนเห็นชอบไม่ได้"],["แผนที่เดินดิน","EP 39 · PDF 391","เดินกับคนพื้นที่เพื่อดูทั้งสถานที่ เส้นทาง และความสัมพันธ์ ถามคนต่างกลุ่มว่าจุดเดียวกันมีความหมายอย่างไรในแต่ละช่วงเวลา แล้วคืนแผนที่ให้ช่วยกันแก้","ระยะทางตามแผนที่สั้นไม่ได้รับประกันการเข้าถึง เช่น ถนนถูกน้ำตัดเมื่อถึงฤดูฝน"],["วางแผนด้วย AIC","EP 39 · PDF 392","A มองสภาพปัจจุบันและสร้างภาพที่อยากเห็นร่วมกัน • I เสนอและคัดเลือกแนวทาง • C ตกลงความรับผิดชอบและจัดทำแผนปฏิบัติ","แยก “ทำอะไรดี” ออกจาก “ใครจะทำเมื่อไร” โดยดูสิ่งที่ได้จากการประชุม"],["ถอดบทเรียนด้วย AAR","EP 39 · PDF 390","เทียบสิ่งที่คาดกับผลที่เกิดขึ้นจริง ถามเหตุของช่องว่างและสิ่งที่ควรทำต่างออกไปในรอบถัดไป เปิดพื้นที่ให้ทั้งผู้จัดและผู้ลงมือเล่าประสบการณ์","การรายงานจำนวนคนและงบที่ใช้เป็นเพียงข้อมูลตั้งต้น ยังต้องแปลงเป็นข้อปรับปรุงที่ทำได้"],["จากข้อมูลสู่การตัดสินใจ","EP 44 · PDF 409–411 และ EP 56 · PDF 428–436","แยกข้อมูลที่เห็นออกจากข้อสันนิษฐาน ตรวจหน่วยนับ ช่วงเวลา และผู้ที่อาจตกหล่น นำผลกลับไปให้ชุมชนช่วยตรวจและตัดสินใจ","จำนวนกิจกรรมบอกว่างานเกิดขึ้น ส่วนผลลัพธ์ต้องดูความเปลี่ยนแปลงของคนกลุ่มเป้าหมาย"],["TPMAP และการใช้ข้อมูล","PDF 412–415 · ตรวจเพิ่มที่ tpmap.in.th","TPMAP เชื่อมข้อมูลหลายแหล่งเพื่อมองปัญหาความยากจนหลายมิติ ใช้เป็นจุดเริ่มสำรวจความต้องการจริง ช่วยเลือกหน่วยงานและติดตามการเปลี่ยนแปลง","อย่าใช้ตัวเลขรวมเพียงค่าเดียวออกแบบความช่วยเหลือเหมือนกันทุกครัวเรือน ควรตรวจปีข้อมูลและบริบทก่อน"],["จปฐ. · อ่านข้อมูลครัวเรือน แผนฯ 13","กรมการพัฒนาชุมชน · พ.ศ. 2566–2570","จำช่วงเลข 1–12 สุขภาพ • 13–21 มาตรฐานความเป็นอยู่ • 22–26 การศึกษา • 27–30 เศรษฐกิจ • 31–38 การคุ้มครองทางสังคมและการมีส่วนร่วม รวม 38 ตัวชี้วัด บ้านเดียวอาจมีหลายครัวเรือน ให้ถามว่าอยู่กินและใช้จ่ายร่วมกันหรือไม่","อายุ 59 ดูข้อ 27 อายุ 60 ดูข้อ 28 ส่วนข้อ 29 หารรายได้ทั้งปีด้วยจำนวนสมาชิกทุกคน ข้อ 30 ถามการออมแยกต่างหาก"]]
 const $=id=>document.getElementById(id),key='cdd-tutor-v1-',now=()=>Date.now()
@@ -355,6 +356,61 @@ function node(tag,t,cls=''){const n=document.createElement(tag);n.textContent=t;
 function readLocal(k){try{return JSON.parse(localStorage.getItem(key+k))}catch{return null}}
 function write(k,v){try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{$('hint').textContent='บันทึกในเครื่องไม่สำเร็จ อย่าเพิ่งปิดหน้า';return false}}
 
+const recallOn=$('recallOn'),memory=readLocal('memory2')||{}
+recallOn.checked=readLocal('recallOn')!==false
+recallOn.onchange=()=>write('recallOn',recallOn.checked)
+const recallID=q=>window.noteID({...q,number:q.number??q.n})
+function needsChoices(q){return !!(q.statements?.length||/ข้อใด|ข้อไหน|ต่อไปนี้|ดังต่อไป|ต่อไปนี|ตัวเลือก|ข้อความใด|คู่ใด|คำใด|สิ่งใดต่อไป|จากข้อ/.test(q.prompt))}
+function recallGate(host,r,i,q,ans,review,save,refresh){
+ host.replaceChildren()
+ if(!r.recall)return false
+ const label={own:'นึกออกเอง',forgot:'นึกไม่ออก',hint:'เปิดดูช้อยส์',skip:'ต้องดูตัวเลือก'}
+ if(!r.recall[i]&&needsChoices(q))r.recall[i]='skip'
+ if(r.recall[i]||review||ans!=null){
+ if(r.recall[i])host.append(node('small','Active Recall · '+label[r.recall[i]]))
+ return false
+ }
+ host.append(node('p','ลองพูดคำตอบในใจก่อนเปิดช้อยส์'))
+ const nav=node('nav','')
+ for(const [v,t] of Object.entries(label)){
+ const b=node('button',t,v==='own'?'main':'')
+ b.onclick=()=>{if(r.recall[i]||r.ids[r.at]!==i)return;r.recall[i]=v;save();refresh()}
+ nav.append(b)
+ }
+ host.append(nav);return true
+}
+function recallStats(){
+ const rows=Object.values(memory),due=rows.filter(x=>x.due<=Date.now()).length
+ $('recallStats').textContent=rows.length?'ผลล่าสุดรายข้อ · นึกเองแล้วถูก '+rows.filter(x=>x.kind==='own').length+'/'+rows.length+' · มั่นใจแต่ผิด '+rows.filter(x=>x.kind==='mis').length:'เริ่มจากชุดที่ต้องการ แล้วดูผลความจำหลังส่งคำตอบ'
+ $('dueBtn').textContent='ทบทวนข้อที่ถึงกำหนด · '+due
+ $('dueBtn').disabled=!due
+}
+function recordRecall(r,bank,answers){
+ if(!r.recall)return ''
+ const counts={own:0,help:0,unsure:0,wrong:0,mis:0}
+ for(const i of r.ids){
+ const q=bank[i],a=answers[i],correct=q.answerIndex??q.key,mode=r.recall[i]
+ if(!mode||mode==='skip'||a==null||correct==null)continue
+ const id=recallID(q),old=memory[id],confidence=r.conf?.[i]
+ const kind=a!==correct?(confidence===3?'mis':'wrong'):confidence===2?'unsure':mode==='own'&&confidence!==1?'own':'help'
+ counts[kind]++
+ const streak=kind==='own'?(old?.streak||0)+1:0
+ const minutes={mis:10,wrong:30,help:1440,unsure:2880,own:1440*[4,7,14,30][Math.min(3,Math.max(0,streak-1))]}[kind]
+ memory[id]={kind,streak,due:Date.now()+minutes*60000}
+ }
+ const ok=write('memory2',memory);recallStats()
+ return 'นึกเองแล้วถูก '+counts.own+' · อาศัยช้อยส์หรือเดาถูก '+counts.help+' · ลังเลแต่ถูก '+counts.unsure+' · ผิด '+counts.wrong+' · มั่นใจแต่ผิด '+counts.mis+' (ไม่นับข้อที่ต้องดูตัวเลือก ข้อเว้น และข้อรอเฉลย)'+(ok?'':' · บันทึกสถิติไม่ได้')
+}
+$('dueBtn').onclick=()=>{
+ const list=combinedBank()
+ const due=list.map((q,i)=>i).filter(i=>memory[recallID(list[i])]?.due<=Date.now()).sort((a,b)=>memory[recallID(list[a])].due-memory[recallID(list[b])].due)
+ if(!due.length){$('dueNote').textContent='ยังไม่พบข้อที่ถึงกำหนดในคลังคละ ลองอีกครั้งเมื่อโหลดครบ หรือเปิดชุดเดิม';return}
+ switchSet(3)
+ if(state.active){alert('มีรอบคละค้างอยู่ กรุณาทำต่อให้เสร็จก่อนทบทวน');return}
+ state.active={ids:due.slice(0,20),at:0,ans:{},conf:{},times:{},exam:false,recall:{},daily:true}
+ prepare(state.active,items,true);saveLocal();resumeQuiz()
+}
+recallStats();setInterval(recallStats,60000)
 function autoAdvanceEnabled(mode){const saved=readLocal('auto-next-'+mode);return typeof saved==='boolean'?saved:mode==='exam'}
 function refreshAutoAdvance(){
  const mode=$('modeSet').value,enabled=autoAdvanceEnabled(mode)
@@ -534,7 +590,7 @@ function changeScope(){
     const r=oldState[k]
     if(!r.ids.every(i=>map[i]!=null)){delete migrated[k];continue}
     migrated[k]={...r,ids:r.ids.map(i=>map[i])}
-    for(const p of ['ans','conf','times','orders'])if(r[p])migrated[k][p]=remap(r[p])
+    for(const p of ['ans','conf','times','orders','recall'])if(r[p])migrated[k][p]=remap(r[p])
    }
    write(storageId,migrated)
   }
@@ -588,7 +644,7 @@ function start(wrong){
  const count=+$('sizeSet').value
  let chosen=$('adaptive').checked?balancedQuiz(ids,count,prior,i=>!!state.records[i],state.last?.ids,selected===3?i=>items[i].origin:null,i=>state.records[i]):($('shuffle').checked?mixed(ids):ids).slice(0,count)
  if(!$('shuffle').checked)chosen.sort((a,b)=>a-b)
- state.active={ids:chosen,at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};prepare(state.active,items,$('mixAnswers').checked);saveLocal();resumeQuiz()
+ state.active={recall:recallOn.checked?{}:null,ids:chosen,at:0,ans:{},conf:{},times:{},exam:$('modeSet').value==='exam'};prepare(state.active,items,$('mixAnswers').checked);saveLocal();resumeQuiz()
 }
 function resumeQuiz(){session=state.active;view=false;draw()}
 function reviewLast(){session=structuredClone(state.last);view=true;draw()}
@@ -604,7 +660,7 @@ function rate(k){if(locked())return;lap();session.conf[id()]=k;saveLocal();draw(
 function pick(k){
  if(locked())return
  lap();session.ans[id()]=k;if(!session.exam)log(id())
- const at=session.at,advance=autoAdvanceEnabled(session.exam?'exam':'practice')&&at+1<session.ids.length
+ const at=session.at,advance=!session.daily&&autoAdvanceEnabled(session.exam?'exam':'practice')&&at+1<session.ids.length
  if(advance)session.at=at+1
  if(!saveLocal()){session.at=at;draw(false);return}
  draw(advance)
@@ -619,7 +675,7 @@ function finish(){
  session.ids.forEach(i=>{if(session.exam||session.ans[i]==null)log(i)});session.at=Math.max(0,session.ids.findIndex(i=>!state.records[i].ok))
  cddArchive($('scope').selectedOptions[0].textContent,session.exam?'สอบ':'ฝึก',session.ids,i=>items[i],session.ans,session.times,session.conf,session.orders)
  state.last=session;delete state.active;saveLocal();reviewLast()
- window.showRoundScore($('taking'),$('scope').selectedOptions[0].textContent,session.ids,session.ans,i=>items[i].answerIndex,j=>{session.at=j;draw()},leave)
+ window.showRoundScore($('taking'),$('scope').selectedOptions[0].textContent,session.ids,session.ans,i=>items[i].answerIndex,j=>{session.at=j;draw()},leave,recordRecall(session,items,session.ans))
 }
 function draw(scroll=true){
  $('setup').hidden=true;$('taking').hidden=false
@@ -641,8 +697,10 @@ function draw(scroll=true){
  $('conf').hidden=closed;$('confidenceLabel').textContent=['','เดา','ลังเล','มั่นใจ'][session.conf[i]||0]
  Array.from($('conf').children).slice(1).forEach((b,k)=>b.setAttribute('aria-pressed',String(session.conf[i]===k+1)))
  $('answers').replaceChildren()
+ const gated=recallGate($('recallGate'),session,i,q,a,view,saveLocal,()=>draw(false))
+ $('conf').hidden=closed||gated
  const order=orderOf(session,i,q)
- order.forEach((k,pos)=>{const v=q.options[k];let b=node('button',letters[pos]+'. '+(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':''))
+ if(!gated)order.forEach((k,pos)=>{const v=q.options[k];let b=node('button',letters[pos]+'. '+(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':''))
  b.textContent='';b.append(node('i',letters[pos]),node('span',(q.statements?.length?[...v].join(' · '):v)+(a===k?'  • เลือกแล้ว':'')))
  b.disabled=closed;if(closed){if(k===q.answerIndex)b.className='yes';else if(a===k)b.className='no'}else b.setAttribute('aria-pressed',String(a===k))
  b.onclick=()=>pick(k);$('answers').append(b)})
@@ -720,7 +778,7 @@ function home(){
  let ids=pool(scope);if(!ids.length)return alert('ยังไม่มีข้อในกลุ่มนี้')
  if(state.active&&!confirm('แทนที่รอบที่พักไว้?'))return
  ids=adaptive?balancedQuiz(ids,size,i=>recent[i]||[],i=>seen.has(i),state.history.at(-1)?.ids,null,i=>ratings[i]):mixed(ids).slice(0,size)
- run={ids,a:{},orders:{},times:{},conf:{},at:0,name:sets[scope]}
+ run={recall:recallOn.checked?{}:null,ids,a:{},orders:{},times:{},conf:{},at:0,name:sets[scope]}
  for(let i of ids){let seq=bank[i].options.map((_,j)=>j);run.orders[i]=shuffle&&!bank[i].lock?mixed(seq):seq}
  state.active=run;if(save(state))show()
  }).className='main'
@@ -764,8 +822,9 @@ function show(){
  });flag.className='flag8'+(marks[i]?' marked':'');flag.setAttribute('aria-pressed',String(!!marks[i]))
  if(q.pic)pic(card,q.pic)
  el(card,'h3',q.prompt)
- if(!view){let c=el(card,'nav','');el(c,'small',autoAdvanceEnabled('exam')?'ความมั่นใจ (เลือกก่อนตอบ)':'ความมั่นใจ');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,v,()=>{lap();run.conf[i]=j+1;sync();show()}).setAttribute('aria-pressed',String(run.conf[i]===j+1)))}
- run.orders[i].forEach((v,j)=>{
+ const gated=recallGate(el(card,'div',''),run,i,q,a,view,sync,show)
+ if(!view&&!gated){let c=el(card,'nav','');el(c,'small',autoAdvanceEnabled('exam')?'ความมั่นใจ (เลือกก่อนตอบ)':'ความมั่นใจ');['เดา','ลังเล','มั่นใจ'].forEach((v,j)=>btn(c,v,()=>{lap();run.conf[i]=j+1;sync();show()}).setAttribute('aria-pressed',String(run.conf[i]===j+1)))}
+ if(!gated)run.orders[i].forEach((v,j)=>{
  let b=btn(card,'',()=>{
  if(view||run.ids[run.at]!==i)return
  lap();run.a[i]=a===v?null:v
@@ -814,7 +873,7 @@ function show(){
  view=true;let ids=run.ids.filter(j=>bank[j].key!=null)
  if(ids.length)window.cddArchive?.('ติวเตอร์ · '+run.name,'สอบ',ids,j=>({...bank[j],answerIndex:bank[j].key,reference:bank[j].source}),run.a,run.times,run.conf,run.orders)
  go(0)
- window.showRoundScore(P,run.name,run.ids,run.a,i=>bank[i].key,go,back)
+ window.showRoundScore(P,run.name,run.ids,run.a,i=>bank[i].key,go,back,recordRecall(run,bank,run.a))
  }
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){lap();sync()}else if(run&&!view)stamp=Date.now()})
