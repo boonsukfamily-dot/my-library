@@ -330,7 +330,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <a href="./cdd.html">← หลักสูตรพัฒนากร</a>
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
-<main id="setup"><section id="recallBox"><label style="font-weight:bold;color:#ffab61"><input type="checkbox" id="recallOn"> Active Recall · นึกก่อนเปิดช้อยส์</label><p class="dim">ใช้กับรอบใหม่ทุกชุด · ลองตอบในใจก่อนเปิดตัวเลือก ถ้าโจทย์ต้องดูช้อยส์ ให้เลือก “ต้องดูตัวเลือก”</p><p id="recallStats" aria-live="polite"></p><button id="dueBtn" class="main">ทบทวนข้อที่ถึงกำหนด</button><small id="dueNote"></small></section><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section><h2>พัฒนากร · เล่ม 2 ปี 2569</h2><p>เฉลยตามเล่ม อาจมีข้อมูลเก่า · นำเข้า CDD-Vol2.json ครั้งแรกในแต่ละเบราว์เซอร์</p><input type="file" id="volFile" accept=".json"><button id="volTab" class="main">ฝึกเล่ม 2</button><p role="status" id="volMsg"></p></section><section id="packs">
+<main id="setup"><section id="recallBox"><label style="font-weight:bold;color:#ffab61"><input type="checkbox" id="recallOn"> Active Recall · นึกก่อนเปิดช้อยส์</label><p class="dim">ใช้กับรอบใหม่ทุกชุด · ลองตอบในใจก่อนเปิดตัวเลือก ถ้าโจทย์ต้องดูช้อยส์ ให้เลือก “ต้องดูตัวเลือก”</p><p id="recallStats" aria-live="polite"></p><button id="dueBtn" class="main">ทบทวนข้อที่ถึงกำหนด</button><small id="dueNote"></small></section><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section><h2>พัฒนากร · เล่ม 2 ปี 2569</h2><p>เฉลยตามเล่ม อาจมีข้อมูลเก่า · โหลดอัตโนมัติจาก GitHub</p><details><summary>นำเข้าไฟล์สำรอง</summary><input type="file" id="volFile" accept=".json"></details><button id="volTab" class="main">ฝึกเล่ม 2</button><p role="status" id="volMsg"></p></section><section id="packs">
 <small>พัฒนากร / คลังเอกสารติวส่วนตัว</small>
 <h2>สนามฝึกจากต้นฉบับ</h2>
 <p>โหลดชุดติว 315 ข้อจาก GitHub อัตโนมัติ หรือเลือกไฟล์ JSON สำรองจากเครื่องได้ ประวัติการฝึกยังเก็บในเบราว์เซอร์นี้</p>
@@ -511,17 +511,32 @@ async function loadHostedPacks(){
  await Promise.all([[1,'CDD-4.json'],[2,'CDD-OPINION-62.json']].map(async([n,path])=>{
   try{const p=await fetchBank(path);if(valid(p))hostedPacks[n]=p}catch{}
  }))
- if(!session&&selected!==4)switchSet(selected)
+ if(!session&&selected!==4&&selected!==5)switchSet(selected)
 }
 $('loadPack').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1800000)throw Error();const p=JSON.parse(await f.text());if(!valid(p))throw Error();const n=p.version==='opinion-62-v1'?2:1;$('hint').textContent='';write(bookKey(n),p);switchSet(n,p)}catch{$('hint').textContent='ไฟล์ไม่ตรงรูปแบบ กรุณาเลือก CDD-4.json หรือ CDD-OPINION-62.json'}finally{e.target.value=''}}
 function forgetPack(){if(confirm('ใช้คลังจาก GitHub แทนไฟล์ที่นำเข้าเอง? คะแนนเดิมยังคงเก็บไว้')){localStorage.removeItem(key+bookKey(selected));switchSet(selected)}}
 let vol=readLocal('vol2')
+if(!validVol(vol))vol=null
 function validVol(v){return v?.version==='vol2-69'&&v.items?.length===748&&v.items.every(q=>q.file==='vol2'&&typeof q.prompt==='string'&&q.prompt.trim()&&q.options?.length===4&&q.options.every(t=>typeof t==='string'&&t.trim())&&Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<4)}
 function volReady(){ $('volTab').disabled=!vol;$('volMsg').textContent=vol?'พร้อมฝึก 748 ข้อ · เลือกชุดในเมนูหัวข้อได้':'' }
 function openVol(){switchSet(5);$('which').scrollIntoView()}
 $('volTab').onclick=openVol
 $('volFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!validVol(v))throw Error();vol=v;volReady();if(!write('vol2',vol))$('volMsg').textContent='เปิดใช้ชั่วคราว พื้นที่ไม่พอบันทึก';openVol()}catch{$('volMsg').textContent='กรุณาเลือกไฟล์ CDD-Vol2.json'}finally{e.target.value=''}}
 volReady()
+async function initVolume(){
+ if(!vol){
+  $('volMsg').textContent='กำลังโหลดเล่ม 2…'
+  try{
+   const pack=await fetchBank('CDD-Vol2.json')
+   if(!validVol(pack))throw Error()
+   if(vol)return
+   vol=pack;volReady()
+  }catch{if(!vol)$('volMsg').textContent='โหลดไม่สำเร็จ ลองรีเฟรชหรือนำเข้าไฟล์สำรอง';return}
+ }
+ if(session)return
+ if(selected===3)switchSet(3)
+ else if(location.hash==='#vol2'&&selected===1)openVol()
+}
 function combinedBank(includeFocus=true,packs=[activePack(1),activePack(2),window.mixTutor,vol]){
  const sources=[['เล่มส่วนตัว',packs[0]],['OPINION',packs[1]],['ชุดติว',packs[2]]]
  if(includeFocus)sources.push([focusName,focusData])
@@ -741,7 +756,7 @@ function draw(scroll=true){
 document.addEventListener('visibilitychange',()=>{if(!session||locked())return;if(document.hidden){lap();saveLocal()}else stamp=now()})
 window.addEventListener('pagehide',()=>{if(session&&!view){lap();saveLocal()}})
 for(const [name,ref,body,trap] of lessons){const t=node('details','');t.append(node('summary',name),node('p',body),node('p','จุดสับสน · '+trap,'warn'),node('small',ref));$('tips').append(t)}
-switchSet(location.hash==='#mix'?3:location.hash==='#focus'?4:location.hash==='#opinion'?2:1);setInterval(tick,500);loadHostedPacks()
+switchSet(location.hash==='#mix'?3:location.hash==='#focus'?4:location.hash==='#opinion'?2:1);setInterval(tick,500);loadHostedPacks();initVolume()
 </script><script>(()=>{
 const $=id=>document.getElementById(id),P=$('panel8'),msg=$('message8'),k='cdd8-v1',L='กขคงจ'
 let data,bank,run,view=false,stamp=0,scope='',size=10,shuffle=true,adaptive=true
