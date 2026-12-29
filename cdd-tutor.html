@@ -330,7 +330,7 @@ box.ontoggle=()=>{if(box.open)draw()};sel.onchange=draw
 <a href="./cdd.html">← หลักสูตรพัฒนากร</a>
 <header><small>พัฒนากร · คลังแยกตามรูปแบบ</small><h1>คลังข้อสอบพัฒนากร</h1>ฝึกทีละข้อหรือสอบโดยเปิดเฉลยหลังส่ง</header>
 <p id="hint" role="status"></p>
-<main id="setup"><section id="recallBox"><label style="font-weight:bold;color:#ffab61"><input type="checkbox" id="recallOn"> Active Recall · นึกก่อนเปิดช้อยส์</label><p class="dim">ใช้กับรอบใหม่ทุกชุด · ลองตอบในใจก่อนเปิดตัวเลือก ถ้าโจทย์ต้องดูช้อยส์ ให้เลือก “ต้องดูตัวเลือก”</p><p id="recallStats" aria-live="polite"></p><button id="dueBtn" class="main">ทบทวนข้อที่ถึงกำหนด</button><small id="dueNote"></small></section><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section id="packs">
+<main id="setup"><section id="recallBox"><label style="font-weight:bold;color:#ffab61"><input type="checkbox" id="recallOn"> Active Recall · นึกก่อนเปิดช้อยส์</label><p class="dim">ใช้กับรอบใหม่ทุกชุด · ลองตอบในใจก่อนเปิดตัวเลือก ถ้าโจทย์ต้องดูช้อยส์ ให้เลือก “ต้องดูตัวเลือก”</p><p id="recallStats" aria-live="polite"></p><button id="dueBtn" class="main">ทบทวนข้อที่ถึงกำหนด</button><small id="dueNote"></small></section><nav><button id="mixTab" class="main" onclick="switchSet(3);document.getElementById('which').scrollIntoView()">⤨ คละทุกชุด</button></nav><details id="memoShelf" ontoggle="if(this.open)window.memoList()"><summary id="memoCount">★ ข้อที่มาร์คและโน้ต</summary><div id="memoList"></div></details><section><h2>พัฒนากร · เล่ม 2 ปี 2569</h2><p>เฉลยตามเล่ม อาจมีข้อมูลเก่า · นำเข้า CDD-Vol2.json ครั้งแรกในแต่ละเบราว์เซอร์</p><input type="file" id="volFile" accept=".json"><button id="volTab" class="main">ฝึกเล่ม 2</button><p role="status" id="volMsg"></p></section><section id="packs">
 <small>พัฒนากร / คลังเอกสารติวส่วนตัว</small>
 <h2>สนามฝึกจากต้นฉบับ</h2>
 <p>โหลดชุดติว 315 ข้อจาก GitHub อัตโนมัติ หรือเลือกไฟล์ JSON สำรองจากเครื่องได้ ประวัติการฝึกยังเก็บในเบราว์เซอร์นี้</p>
@@ -515,12 +515,20 @@ async function loadHostedPacks(){
 }
 $('loadPack').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>1800000)throw Error();const p=JSON.parse(await f.text());if(!valid(p))throw Error();const n=p.version==='opinion-62-v1'?2:1;$('hint').textContent='';write(bookKey(n),p);switchSet(n,p)}catch{$('hint').textContent='ไฟล์ไม่ตรงรูปแบบ กรุณาเลือก CDD-4.json หรือ CDD-OPINION-62.json'}finally{e.target.value=''}}
 function forgetPack(){if(confirm('ใช้คลังจาก GitHub แทนไฟล์ที่นำเข้าเอง? คะแนนเดิมยังคงเก็บไว้')){localStorage.removeItem(key+bookKey(selected));switchSet(selected)}}
-function combinedBank(includeFocus=true,packs=[activePack(1),activePack(2),window.mixTutor]){
+let vol=readLocal('vol2')
+function validVol(v){return v?.version==='vol2-69'&&v.items?.length===748&&v.items.every(q=>q.file==='vol2'&&typeof q.prompt==='string'&&q.prompt.trim()&&q.options?.length===4&&q.options.every(t=>typeof t==='string'&&t.trim())&&Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<4)}
+function volReady(){ $('volTab').disabled=!vol;$('volMsg').textContent=vol?'พร้อมฝึก 748 ข้อ · เลือกชุดในเมนูหัวข้อได้':'' }
+function openVol(){switchSet(5);$('which').scrollIntoView()}
+$('volTab').onclick=openVol
+$('volFile').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!validVol(v))throw Error();vol=v;volReady();if(!write('vol2',vol))$('volMsg').textContent='เปิดใช้ชั่วคราว พื้นที่ไม่พอบันทึก';openVol()}catch{$('volMsg').textContent='กรุณาเลือกไฟล์ CDD-Vol2.json'}finally{e.target.value=''}}
+volReady()
+function combinedBank(includeFocus=true,packs=[activePack(1),activePack(2),window.mixTutor,vol]){
  const sources=[['เล่มส่วนตัว',packs[0]],['OPINION',packs[1]],['ชุดติว',packs[2]]]
  if(includeFocus)sources.push([focusName,focusData])
+ if(packs[3])sources.push(['เล่ม 2',packs[3]])
  const used=new Set(),all=[]
  for(const [title,pack] of sources){
- if(!pack||(title!=='ชุดติว'&&title!==focusName&&!valid(pack)))continue
+ if(!pack||(title!=='เล่ม 2'&&title!=='ชุดติว'&&title!==focusName&&!valid(pack)))continue
  pack.items.forEach((q,index)=>{
  const answerIndex=q.answerIndex??q.key
  if(!Number.isInteger(answerIndex)||answerIndex<0||answerIndex>=q.options.length||q.status==='pending'||q.duplicate||q.options.some(t=>typeof t!=='string'))return
@@ -546,13 +554,14 @@ function switchSet(n,pack){
  $('mixTab').setAttribute('aria-pressed',String(n===3))
  selected=n
  const cached=pack||activePack(n)
- personal=n===3?{items:combinedBank()}:n===4?focusData:valid(cached)?cached:null
+ $('volTab').setAttribute('aria-pressed',String(n===5))
+ personal=n===5?vol:n===3?{items:combinedBank()}:n===4?focusData:valid(cached)?cached:null
  $('opTab').setAttribute('aria-pressed',String(n===2));$('focusTab').setAttribute('aria-pressed',String(n===4))
- $('privateBox').hidden=!n||n===3||n===4;$('forget').hidden=n===3||n===4||!valid(localPack(n))
+ $('privateBox').hidden=!n||n===3||n===4||n===5;$('forget').hidden=n===3||n===4||!valid(localPack(n))
  $('privateStatus').textContent=personal?(valid(localPack(n))?'ไฟล์ในเครื่อง · ':'โหลดจาก GitHub · ')+personal.items.length+' ข้อ · '+new Set(personal.items.map(q=>q.topic)).size+' หัวข้อ'+(personal.items.length===100?' · ไฟล์เก่า กดใช้คลังจาก GitHub เพื่อเปิดชุดขยาย':''):'กำลังโหลดคลัง หรือเลือกไฟล์ JSON จากเครื่อง'
  $('bookTab').setAttribute('aria-pressed',String(n===1))
  $('scope').replaceChildren()
- const choices=n===3?[['mixed','คละทุกชุด · '+personal.items.length+' ข้อ']]:n===4?[['focus2570',focusName+' · 15 ข้อ']]:n===2?[['opinion62','OPINION · ชุดที่ 1 · 62 ข้อ']]:personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
+ const choices=n===5?[['vol2','เล่ม 2 · 748 ข้อ']]:n===3?[['mixed','คละทุกชุด · '+personal.items.length+' ข้อ']]:n===4?[['focus2570',focusName+' · 15 ข้อ']]:n===2?[['opinion62','OPINION · ชุดที่ 1 · 62 ข้อ']]:personal?.version==='cdd-private-2'?[['verified','เทียบแหล่งทางการและวิเคราะห์ · 84'],['book','ฝึกตามเฉลยในหนังสือ · 323'],['pending','อ่านข้อรอตรวจ · 445 ไม่คิดคะแนน']]:[['legacy','ชุดเก่า 100 ข้อ']]
  choices.forEach(([v,t])=>$('scope').add(new Option(t,v)))
  $('scope').value=choices[0][0];$('which').hidden=!!n&&!personal
  changeScope()
@@ -561,7 +570,7 @@ function mixedStorageId(list){return 'mixedV1-'+window.noteID({prompt:list.map(q
 function changeScope(){
  const v=$('scope').value
  const source=personal?.items||[]
- items=v==='mixed'?source:source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):(v==='opinion62'||v==='legacy'||v==='focus2570')?true:q.status===v)
+ items=(v==='mixed'||v==='vol2')?source:source.filter(q=>v==='verified'?['analysis','checked'].includes(q.status):(v==='opinion62'||v==='legacy'||v==='focus2570')?true:q.status===v)
  storageId=v==='mixed'?mixedStorageId(items):v==='legacy'?1:!selected?0:'pack2-'+v
  // Uploading additional banks must not erase prior mixed practice. Keep old keys intact.
  if(v==='mixed'&&!readLocal(storageId)){
@@ -599,7 +608,7 @@ function changeScope(){
  $('config').hidden=!items.length||v==='pending';$('studyOnly').hidden=v!=='pending'
  $('tips').hidden=!!0
  $('titleSet').textContent=(selected===3?'คละทุกชุด':selected===4?focusName:selected?'ก–ง':'A–E')+' · '+items.length+' ข้อ'
- $('detail').textContent=({focus2570:'ถอดจากภาพชุดข้อสอบ 15 ข้อ · ตรวจเฉลยกับราชการและ UNESCO ณ 27 ธ.ค. 2569 · ปรับคำถามที่คลาดเคลื่อนให้ตรงข้อมูลจริง · ไม่มีเฉลยจากผู้จัดทำข้อสอบ',opinion62:'โจทย์จาก S_27806.pdf · ใช้เฉลยวิเคราะห์เพื่อฝึก ยังไม่มีเฉลยสำนักพิมพ์ · แยกสถิติจากเล่มเดิม',verified:'แสดงที่มาหลังตอบ · คำวิเคราะห์เป็นการตีความเพิ่มเติม แยกจากเฉลยของผู้สอน',book:'ตรวจตามตารางท้ายบทเท่านั้น ยังไม่ได้ยืนยันความถูกต้องรายข้อกับแหล่งปัจจุบัน',pending:'ไม่มีเฉลยที่ชัดเจน ข้อมูลอาจเปลี่ยน หรือยังต้องตรวจตัวบท',legacy:'ไฟล์เดิมใช้เฉลยตามเล่ม',all:'ชุดใหม่ 20 ข้อ + ชุดเสริมเดิม 20 ข้อ + ชุดพื้นฐาน 20 ข้อ · เก็บคะแนนแยกตามชุด'})[v]||''
+ $('detail').textContent=({vol2:'ชุดฝึกตามเอกสารปี 2569 · ตรวจข้อมูลที่ขึ้นกับปีและกฎหมายก่อนจำ',focus2570:'ถอดจากภาพชุดข้อสอบ 15 ข้อ · ตรวจเฉลยกับราชการและ UNESCO ณ 27 ธ.ค. 2569 · ปรับคำถามที่คลาดเคลื่อนให้ตรงข้อมูลจริง · ไม่มีเฉลยจากผู้จัดทำข้อสอบ',opinion62:'โจทย์จาก S_27806.pdf · ใช้เฉลยวิเคราะห์เพื่อฝึก ยังไม่มีเฉลยสำนักพิมพ์ · แยกสถิติจากเล่มเดิม',verified:'แสดงที่มาหลังตอบ · คำวิเคราะห์เป็นการตีความเพิ่มเติม แยกจากเฉลยของผู้สอน',book:'ตรวจตามตารางท้ายบทเท่านั้น ยังไม่ได้ยืนยันความถูกต้องรายข้อกับแหล่งปัจจุบัน',pending:'ไม่มีเฉลยที่ชัดเจน ข้อมูลอาจเปลี่ยน หรือยังต้องตรวจตัวบท',legacy:'ไฟล์เดิมใช้เฉลยตามเล่ม',all:'ชุดใหม่ 20 ข้อ + ชุดเสริมเดิม 20 ข้อ + ชุดพื้นฐาน 20 ข้อ · เก็บคะแนนแยกตามชุด'})[v]||''
  if(v==='mixed'){
  const info=[...new Set(items.map(q=>q.origin))].map(name=>name+' '+items.filter(q=>q.origin===name).length)
  $('detail').textContent=info.length?info.join(' · ')+' ข้อ • เฉพาะข้อมีเฉลย สถิติการสุ่มแยกจากชุดเดี่ยว'+(info.length===1?' • นำเข้าไฟล์อื่นเพื่อคละข้ามคลัง':''):'ยังไม่มีข้อที่ใช้ได้ เลือกไฟล์ชุดติว เล่มส่วนตัว หรือ OPINION แล้วกดคละทุกชุดอีกครั้ง'
@@ -712,6 +721,7 @@ function draw(scroll=true){
  if(selected){
   if(q.origin)$('why').append(node('small',q.source||q.origin))
   $('why').append(node('p',q.topic+' · ข้อเดิม '+q.number+' · '+(q.file==='focus2570-v1'?'ภาพหน้า ':'PDF หน้า ')+q.page),node('b',labels[q.status]||(q.origin==='ชุดติว'?'ตามชุดติว':'ตามเล่มเดิม')))
+  if(q.file==='vol2')$('why').append(node('small','เล่ม 2 · เฉลยตามหนังสือ ยังไม่ได้ตรวจข้อมูลปัจจุบันรายข้อ'))
   if(q.keyPage)$('why').append(node('p','ตารางเฉลย PDF หน้า '+q.keyPage))
   if(q.why)$('why').append(node('p',q.why))
   if(q.note&&q.file==='focus2570-v1')$('why').append(node('p',q.note,'warn'))
