@@ -2325,3 +2325,10 @@
 - ตรวจ [NIDA รายงานเศรษฐกิจฐานรากและประชารัฐ ปี 2560 PDF36–38](https://cep.cdd.go.th/file/get/file/1.202412173fbb211a98bc78fed5e977f33f5df07a143158.pdf#page=36) และ [OECD 2025 Introduction](https://www.oecd.org/en/publications/starting-scaling-and-sustaining-social-innovation_ec1dfb67-en/full-report/component-6.html) โดยอ่านข้อความจริง ไม่ใช่ข้อกฎหมายหรือเงื่อนไขกำหนดสถานะวิสาหกิจ
 - คง 291 ทางอ่าน 22 บทหลัก (54/135/63/19/20); วันนี้ 29 รอบ (ใหม่ 3 ปรับเดิม 26) ไม่แก้ข้อสอบ/เฉลย/ข้อมูลผู้ใช้
 - Commit 506ee7039a464fe463a2771cbbc9edcdffe0d505 blob 9601272c4e804a2650777e02d684e600a964a28f; ตรวจขอบเขต HTML, 337 sections/623 IDs/255 aria/23 dialogs/7 scripts คงเดิมและ syntax ผ่าน; เว็บจริงตรงไฟล์ทดสอบ เปิดหมวด 5.1 ตาราง 4 แถว 579/579px ภาชนะ 647/647px แหล่งอ้างอิง 2 รายการปรากฏ Escape คืนโฟกัส; mobile viewport ยังไม่ได้ทดสอบจริง
+
+
+## 29 ธ.ค. 2569 · รอบ 14:30
+- ขยายบทเดิมหมวด 5.2 เศรษฐกิจฐานรากและประชารัฐ: ตาราง Ansoff 2×2 เดิม/ใหม่สินค้าและตลาด (Penetration, Product Development, Market Development, Diversification) พร้อมข้อแตกต่างช่องทางขายกับกลุ่มลูกค้าและข้อจำกัดความเสี่ยง; ระดับความร่วมมือข้ามภาคส่วน 4 (Philanthropic, Transactional, Integrative, Transformational), แยก 5 ภาคส่วน/5 กระบวนงาน และ MOU ไม่ยืนยันการเปลี่ยนแปลง
+- ตรวจภาพ [NIDA รายงานเศรษฐกิจฐานรากและประชารัฐ ปี 2560 PDF32–33 รูป 2-3](https://cep.cdd.go.th/file/get/file/1.202412173fbb211a98bc78fed5e977f33f5df07a143158.pdf#page=32) และข้อความหัวข้อ 2.4.5 PDF34–35 เทียบ [Cornell Ansoff Matrix](https://ecornell.cornell.edu/wp-content/uploads/sites/8/2013/07/Ansoffs-Growth-Strategy-Matrix1.pdf#page=1); ตัวอย่างคำนวณยอดขายเพิ่ม 4,000 บาท ส่วนเกินหลังต้นทุนผันแปรเพิ่ม 650 บาท ไม่ใช่กำไรสุทธิ
+- คง 291 ทางอ่าน 22 บทหลัก (54/135/63/19/20); วันนี้ 30 รอบ (ใหม่ 3 ปรับเดิม 27) ไม่แก้ข้อสอบ/เฉลย/ข้อมูลผู้ใช้
+- Commit 76ec86c1c10c431711538d354cdaedd080295f49 blob 7c44e726289f5274e56ea26607e293215c99eb5f; ตรวจขอบเขต HTML, 337 sections/623 IDs/255 aria/23 dialogs/7 scripts คงเดิมและ syntax ผ่าน; เว็บจริงตรงไฟล์ทดสอบ เปิดหมวด 5.2 ตาราง 2 และ 4 แถว 579/579px ภาชนะ 647/647px แหล่งอ้างอิง 3 รายการปรากฏ Escape คืนโฟกัส; mobile viewport ยังไม่ได้ทดสอบจริง
