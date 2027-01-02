@@ -3592,3 +3592,12 @@
 - [อุบลฯ PDF1–2](https://ubon.cdd.go.th/th/file/get/file/269.20261211e3273a79820efe27453f260af464d673172357.pdf#page=2) และ [ข่าวกรม 4 พ.ย.](https://www.cdd.go.th/th/content/category/detail/id/8/iid/437747) HTTP200 ภาพหนังสือและเนื้อหา HTML จริง. ไม่คัดแบบข้อมูลส่วนบุคคล.
 - 291 ทางอ่าน 22 บทหลัก (54/135/63/19/20); วันนี้ 16 รอบปรับบทอ่านและตรวจ live จาก 17 รอบกำหนด; เพิ่ม 0 ปรับเดิม 16 ตรวจ live 16; ไม่แตะข้อสอบหรือข้อมูลผู้ใช้.
 - Commit 39fe34ad6cddfa4cecb88a4b0c32d300660a4ae2 blob 196fadc5fec75e8f3fa4d8b7d59d916f1153bfeb; 337 sections/757 IDs ไม่ซ้ำ/23 dialogs/7 scripts/43 data-read; syntax 7/7, ย้อนแทรกตรงเดิม, GitHub readback/live SHA ตรง; เปิดเส้นทางจริง ตาราง 6/4/3 แถว 579 px ทั้งสาม ลิงก์ 3 Escape คืนโฟกัสผ่าน; mobile ยังไม่ได้ทดสอบจริง.
+
+
+### 2 ม.ค. 2570 08:30 น. — หมวด 5.1 WBS / Gantt / CPM / PERT
+- ขยาย cdd-project-design-evaluation (cdd-project-scheduling-gantt-cpm-pert): การแตกโครงสร้างงาน WBS, การแสดงกิจกรรมบนแกนเวลา Gantt, การหาเส้นทางวิกฤต CPM ด้วยเวลาประมาณค่าเดียว, PERT 3 ค่าสำหรับความไม่แน่นอน (O+4M+P)/6. แยกความสัมพันธ์งาน/ทรัพยากร/เวลาตามแผนจากผลจริง.
+- ตัวอย่างสมมติ A3, B4, C2, D2, E1 (D รอ B และ C): A-B-D-E 10 วันเป็น critical path; A-C-D-E 8 วัน; C มี slack 2 วันเมื่อทรัพยากรพอ. C ช้า 1 วันยังจบวัน10; B ช้า 1 วันจบวัน11; C ใช้5 วัน critical path เปลี่ยน. PERT O2/M5/P14 ได้ 6 วัน ไม่ใช่เฉลี่ยสามค่า 7 วัน. ตรวจเลขด้วยสคริปต์.
+- เชื่อมกรณีหนังสือเชียงราย ว4773 3 พ.ย. 2569 สำรวจเครื่องดื่ม OTOP ส่งจังหวัด 20 พ.ย. เป็นหมุดส่งมอบ ไม่ใช่ระยะดำเนินงานทุกอำเภอ; เวลา 10 วันข้างต้นเป็นตัวอย่างสมมติเท่านั้น.
+- [สกศ. 2562 PDF3–4](https://backoffice.onec.go.th/uploaded2/Category/201910/20191021_SumDoc_Infographic.pdf#page=3) และ [มรภ.สวนสุนันทา PDF132–133 หน้าเล่ม117–118](https://ssrudlp.ssru.ac.th/data-file/teacher_work/file/96d8a8d93721f24e5c8fc03da60e7df3.pdf#page=133) HTTP200 ตรวจข้อความ PDF จริง; [เชียงราย PDF1](https://chiangrai.cdd.go.th/th/file/get/file/270.2026110372adcaa8fb46a994cbb937d6504101d6094139.pdf#page=1) ภาพจริงที่ตรวจรอบ07:30. เอกสาร CPD ตอบ503 จึงไม่ใช้อ้างอิง.
+- 291 ทางอ่าน 22 บทหลัก (54/135/63/19/20); วันนี้ 17 รอบปรับบทอ่านและตรวจ live จาก 18 รอบกำหนด; เพิ่ม 0 ปรับเดิม 17 ตรวจ live 17; ไม่แตะข้อสอบหรือข้อมูลผู้ใช้.
+- Commit 240c72b7e4507992a466862d77e202a81382c3f2 blob b0a9733daed3c014113cd3f69ac1f716762915d6; 337 sections/758 IDs ไม่ซ้ำ/23 dialogs/7 scripts/43 data-read; syntax 7/7, ย้อนแทรกตรงเดิม, GitHub readback/live SHA ตรง; เปิดเส้นทางจริง ตาราง 4/5/2 แถว 579/560/512 px ลิงก์ 3 Escape คืนโฟกัสผ่าน; mobile ยังไม่ได้ทดสอบจริง.
