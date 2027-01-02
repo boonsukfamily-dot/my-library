@@ -1,13 +1,94 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>คลังข้อสอบพัฒนากร · พักการเข้าถึงชั่วคราว</title>
-<style>
-:root{color-scheme:light dark;font-family:system-ui,sans-serif}body{margin:0;padding:2rem 1rem;min-height:100vh;display:grid;place-items:center;background:#111827;color:#f9fafb;box-sizing:border-box}main{max-width:34rem;width:100%;padding:1.5rem;border:1px solid #374151;border-radius:1rem;background:#1f2937;box-sizing:border-box}h1{font-size:1.5rem;line-height:1.5;margin:.5rem 0;color:#fdba74}p{line-height:1.8}a{display:inline-block;border-radius:.6rem;background:#fdba74;color:#1f2937;padding:.8rem 1rem;font-weight:700;text-decoration:none}a:focus-visible{outline:3px solid #f9fafb;outline-offset:4px}
-</style>
-</head>
-<body><main><p>ห้องเรียนพัฒนากร</p><h1>พักการเข้าถึงคลังข้อสอบสาธารณะชั่วคราว</h1><p>กำลังเตรียมระบบส่วนตัวสำหรับผู้ได้รับอนุญาต ข้อสอบเดิมได้รับการสำรองไว้แล้ว ไม่มีการลบประวัติการฝึกที่บันทึกในเครื่องของคุณ</p><p>บทเรียนยังอ่านได้ตามปกติ</p><a href="./cdd.html#readingTopics">กลับไปอ่านบทเรียนพัฒนากร</a></main></body>
-</html>
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>คลังข้อสอบพัฒนากรส่วนตัว</title><style>html,body{margin:0;font-family:system-ui,sans-serif;color:#f9fafb;background:#111827}header{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;padding:1rem;background:#1f2937}a,button{color:#111827;background:#fdba74;padding:.65rem .8rem;border:0;border-radius:.5rem;font-weight:700;text-decoration:none}#status{flex:1;min-width:190px}iframe{display:block;width:100%;height:calc(100dvh - 90px);border:0;background:#111827}button[hidden]{display:none}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:3px}</style></head><body><header><a href="./cdd.html#readingTopics">กลับบทอ่าน</a><div id="status" role="status">กำลังเชื่อมต่อ…</div><button id="login" hidden>เข้าสู่ระบบด้วย Google</button><button id="logout" hidden>ออกจากระบบ</button></header><main id="app"></main><script type="module">
+const config={apiKey:'AIzaSyAtDVJ5j2U8Cfma6Ei3PBXPkMLzaUZhlHA',authDomain:'exam-3d32f.firebaseapp.com',projectId:'exam-3d32f',storageBucket:'exam-3d32f.firebasestorage.app',messagingSenderId:'717488689884',appId:'1:717488689884:web:27cfa8d14e624ea8c85a19'};
+const $ = id=>document.getElementById(id);
+const base = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
+let auth, db, epoch=0, inviteActive=false, manifest=null, cancelInviteWatch=null;
+let frame=null;
+function resetUI(message){
+  inviteActive=false;manifest=null;
+  if(frame){frame.remove();frame=null}
+  $('status').textContent=message;$('login').hidden=!!auth?.currentUser;$('logout').hidden=!auth?.currentUser;
+}
+function stillCurrent(stamp,uid){return stamp===epoch && inviteActive && auth?.currentUser?.uid===uid}
+function assertCurrent(stamp,uid){if(!stillCurrent(stamp,uid))throw new Error('สิทธิ์หรือบัญชีเปลี่ยนแล้ว')}
+const hex = v=>Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,'0')).join('');
+const hash = async bytes=>hex(await crypto.subtle.digest('SHA-256',bytes));
+const decode = b64=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+let app, A, F;
+try{
+  [app,A,F]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js')));
+  const instance=app.initializeApp(config,'cdd-private');
+  // Separate sign-in state from the existing reading and statistics apps.
+  auth=A.initializeAuth(instance,{persistence:A.browserLocalPersistence,popupRedirectResolver:A.browserPopupRedirectResolver});
+  // In-memory query cache only; every sensitive retrieval explicitly uses server.
+  db=F.initializeFirestore(instance,{localCache:F.memoryLocalCache()});
+  async function invite(uid){
+    const snap=await F.getDocFromServer(F.doc(db,'cddInvites',uid));
+    return snap.exists()&&snap.data().active===true&&snap.data().role==='owner';
+  }
+  async function getBytes(name,stamp,uid){
+    assertCurrent(stamp,uid);
+    if(!(await invite(uid)))throw new Error('บัญชีนี้ไม่ได้รับอนุญาต');
+    assertCurrent(stamp,uid);
+    if(!manifest){
+      const s=await F.getDocFromServer(F.doc(db,'cddPrivateBank','manifest-v1'));
+      if(!s.exists()||s.data().version!=='cdd-private-v1')throw new Error('ยังไม่พบคลัง');
+      manifest=s.data().files;
+    }
+    const spec=manifest[name];
+    if(!spec||!Array.isArray(spec.parts)||!Number.isInteger(spec.bytes)||spec.bytes>20000000||spec.parts.length>80||spec.parts.some(p=>!/^v1-[a-f0-9]{12}-\d{4}$/.test(p)))throw new Error('ไฟล์ไม่ถูกต้อง');
+    const bytes=new Uint8Array(spec.bytes);
+    let offset=0;
+    for(let i=0;i<spec.parts.length;i+=4){
+      const subset=spec.parts.slice(i,i+4);
+      const ss=await Promise.all(subset.map(id=>F.getDocFromServer(F.doc(db,'cddPrivateBank',id))));
+      assertCurrent(stamp,uid);
+      for(const s of ss){
+        if(!s.exists())throw new Error('ข้อมูลไม่ครบ');
+        const d=s.data(),chunk=decode(d.payload);
+        if(chunk.length!==d.bytes||await hash(chunk)!==d.sha256||offset+chunk.length>bytes.length)throw new Error('ข้อมูลไม่ตรงต้นฉบับ');
+        bytes.set(chunk,offset);offset+=chunk.length;
+      }
+    }
+    if(offset!==spec.bytes||await hash(bytes)!==spec.sha256)throw new Error('ไฟล์ไม่ตรงต้นฉบับ');
+    assertCurrent(stamp,uid);
+    return bytes;
+  }
+  const allowedNames=new Set(['CDD-4.json','CDD-Focus-15.json','CDD-OPINION-62.json','CDD-Private-100.json','CDD-Tutor-133.json','CDD-Tutor-315.json','CDD-Vol2.json']);
+  window.getPrivateCDDFile=async function(name){
+    if(!allowedNames.has(name)||!auth.currentUser)throw new Error('ไม่มีสิทธิ์');
+    const stamp=epoch, uid=auth.currentUser.uid;
+    return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await getBytes(name,stamp,uid)));
+  };
+  $('login').onclick=async()=>{try{const provider=new A.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await A.signInWithPopup(auth,provider)}catch{$('status').textContent='เข้าสู่ระบบไม่สำเร็จ กรุณาลองใหม่'}};
+  $('logout').onclick=async()=>{epoch++;cancelInviteWatch?.();cancelInviteWatch=null;resetUI('กำลังออกจากระบบ');try{await A.signOut(auth)}catch{$('status').textContent='ออกจากระบบไม่สำเร็จ แต่ปิดคลังในหน้านี้แล้ว'}};
+  A.onAuthStateChanged(auth,async user=>{
+    const stamp=++epoch;
+    cancelInviteWatch?.();cancelInviteWatch=null;
+    resetUI(user?'กำลังตรวจสิทธิ์จาก Firebase…':'เข้าสู่ระบบด้วยบัญชี Google ที่ได้รับเชิญเพื่อเปิดคลังข้อสอบส่วนตัว');
+    if(!user)return;
+    const uid=user.uid;
+    try{
+      if(!(await invite(uid))){if(epoch===stamp)resetUI('บัญชีนี้ยังไม่ได้รับสิทธิ์เจ้าของคลัง');return}
+      if(epoch!==stamp||auth.currentUser?.uid!==uid)return;
+      inviteActive=true;
+      cancelInviteWatch=F.onSnapshot(F.doc(db,'cddInvites',uid),{includeMetadataChanges:true},s=>{
+        if(epoch!==stamp||s.metadata.fromCache)return;
+        if(!s.exists()||s.data().active!==true||s.data().role!=='owner'){epoch++;cancelInviteWatch?.();cancelInviteWatch=null;resetUI('สิทธิ์ถูกถอนแล้ว')}
+      },()=>{if(epoch===stamp){epoch++;resetUI('ไม่สามารถยืนยันสิทธิ์ต่อเนื่องได้ จึงปิดคลัง')}})
+      $('status').textContent='ได้รับอนุญาต กำลังโหลดห้องข้อสอบ…';
+      const bytes=await getBytes('private-tutor.html',stamp,uid);
+      assertCurrent(stamp,uid);
+      const html=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+      frame=document.createElement('iframe');
+      frame.title='คลังข้อสอบพัฒนากรส่วนตัว';
+      frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads allow-modals allow-top-navigation-by-user-activation');
+      frame.srcdoc=html;
+      $('app').append(frame);
+      $('status').textContent='คลังส่วนตัว · เจ้าของที่ได้รับอนุญาต';
+    }catch(e){if(epoch===stamp)resetUI('ยังเปิดคลังไม่ได้ กรุณาตรวจสิทธิ์และการเชื่อมต่อ')}
+  });
+}catch(e){resetUI('ระบบยืนยันตัวตนยังเชื่อมต่อไม่ได้');$('login').hidden=true;}
+
+</script></body></html>
